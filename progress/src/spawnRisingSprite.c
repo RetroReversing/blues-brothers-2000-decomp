@@ -16,13 +16,13 @@ s16 coss(u16);                                      /* extern */
 s32 packDrawFlags(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 void *spawnEffectObj(M2C_UNK, s32, s32, s32);        /* extern */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
-M2C_UNK func_8002ADFC(M2C_UNK, M2C_UNK, void *);    /* extern */
+M2C_UNK playSpatialSound(M2C_UNK, M2C_UNK, void *);    /* extern */
 s16 sins(u16);                                      /* extern */
 extern s32 *gCameraTarget;
 extern s32 D_8014AB3C;
 extern s32 D_8014AB44;
 extern M2C_UNK drawImageSprite;
-extern M2C_UNK func_800677F8;
+extern M2C_UNK updateRisingSprite;
 typedef struct Obj {
     s32 id;
     f32 x;
@@ -82,7 +82,7 @@ void *spawnRisingSprite(Obj *owner, s32 special) {
     sprite->x = owner->x + (f32) rotPos[0];
     sprite->y = owner->y + (f32) rotPos[1];
     sprite->z = owner->z + (f32) rotPos[2];
-    sprite->f9C = &func_800677F8;
+    sprite->f9C = &updateRisingSprite;
     sprite->f70 = 0x64;
     sprite->f74 = 0;
     sprite->f78 = 0xFFFFFF;
@@ -108,6 +108,6 @@ void *spawnRisingSprite(Obj *owner, s32 special) {
         sprite->f70 = 0x4B;
         sprite->f60 = D_8014AB3C;
     }
-    func_8002ADFC(0xD5, 0x3E8, sprite);
+    playSpatialSound(0xD5, 0x3E8, sprite);
     return sprite;
 }
