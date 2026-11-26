@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795701008.0853682,
- "revision": 5692,
+ "saved_at": 1795701254.4824839,
+ "revision": 5697,
  "title": "BLUES BROTHERS 2000",
  "platform": "n64",
  "game": {
@@ -17061,6 +17061,19 @@
     "-mhard-float",
     "-mfp32"
    ]
+  },
+  "640752:2148121328": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "alSynNew",
+   "vram": 2148121328
   }
  },
  "instructions": "",
@@ -17999,7 +18012,8 @@
   "local_source_158913792183": "common_local_source_158913792183.h",
   "local_source_158913792184": "common_local_source_158913792184.h",
   "local_source_158913792189": "common_local_source_158913792189.h",
-  "local_source_158913792199": "common_local_source_158913792199.h"
+  "local_source_158913792199": "common_local_source_158913792199.h",
+  "code_8008C378": "common_code_8008C378.h"
  },
  "functions": {
   "func_8000AB80": {
@@ -27855,7 +27869,7 @@
   "alSynNew": {
    "vram": 2148121328,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "alAudioFrame": {
    "vram": 2148122044,

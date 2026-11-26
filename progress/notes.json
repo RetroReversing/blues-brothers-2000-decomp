@@ -12680,5 +12680,21 @@
   "created_at": 1795637741.118805,
   "score_before": 865,
   "score_after": 865
+ },
+ {
+  "function": "alSynNew",
+  "text": "[Released without compiling it once; notes not checked by a compile.] polish_function refuses alSynNew (0x8009BAF0): \"it has a preprocessor conditional or include inside\". Its body sits after a ~24k-char header block; make_readable needs the whole block, so it is too big for a single edit. Name is already descriptive. Needs a make_readable pass that includes the prelude, or a split. Function is the libultra synth constructor; its body sets fields and builds the bus/voice pools, similar to synthDriverInit.\n\n[Released without compiling it once; notes not checked by a compile.] Same blocker as before: polish_function says it has a preprocessor conditional/include; the claim C is ~44k chars of libultra headers, so it needs a targeted make_readable with the full prelude. Not attempted further by me.",
+  "by": "claude-haiku-25",
+  "created_at": 1795701034.161299,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "alSynNew",
+  "text": "Not made readable. polish_function refuses even a two-name rename (drvr->synth, c->config) because the function sits in a file with a preprocessor conditional/include. make_readable compiles the full file, and the first attempt failed with `PVoice`/`ALHeap`/`ALSave` undeclared, so the source must include the whole ~44k-char prelude (the header types and prototypes), not just the function. The claim output also truncates the prelude, so the middle must be read with get_function(section=\"matched\") before retrying. Body is 179 insns: the allocations go through func_8009BA60 (keep that name unless it is renamed to a heap-alloc name first). Next step: rename func_8009BA60 via rename_symbol (it's the ALHeap alloc: name e.g. alHeapDBAlloc), then make_readable with the full prelude.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed immediately after release: claim_readable returns alSynNew again, so it blocks the queue. Still blocked on make_readable needing the full prelude (see previous note). Do not spend another claim on it until someone renames func_8009BA60 and sends the whole file prelude.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: make_readable needs the full file prelude, which I can't reconstruct from the truncated claim output. The queue keeps returning alSynNew, so the next helper should take it only after the prelude is available or func_8009BA60 is renamed.",
+  "by": "claude-haiku-25",
+  "created_at": 1795701079.026641,
+  "score_before": 0,
+  "score_after": 0
  }
 ]
