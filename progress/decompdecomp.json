@@ -6848,7 +6848,8 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "83416:2147563992": {
    "vram": 2147563992,
@@ -17998,7 +17999,8 @@
   "local_source_158913792183": "common_local_source_158913792183.h",
   "local_source_158913792184": "common_local_source_158913792184.h",
   "local_source_158913792189": "common_local_source_158913792189.h",
-  "local_source_158913792199": "common_local_source_158913792199.h"
+  "local_source_158913792199": "common_local_source_158913792199.h",
+  "code_8008C378": "common_code_8008C378.h"
  },
  "functions": {
   "func_8000AB80": {
