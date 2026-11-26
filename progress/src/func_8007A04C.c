@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8001B990();
 void *findActor();
-s32 func_8002ADFC();
+s32 playSpatialSound();
 f32 func_800385AC();
 s32 animStepKeys();
 s32 actorSetAnim();
@@ -40,7 +40,7 @@ void func_8007A04C(void *arg0) {
     temp_fv1 = M2C_FIELD(temp_v0, f32 *, 4) - M2C_FIELD(arg0, f32 *, 4);
     temp_fv0 = M2C_FIELD(temp_v0, f32 *, 0xC) - M2C_FIELD(arg0, f32 *, 0xC);
     if (((temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0)) < D_800093FC) {
-        func_8002ADFC(0x6C, 0x7D0, arg0);
+        playSpatialSound(0x6C, 0x7D0, arg0);
         M2C_FIELD(arg0, s32 **, 0x9C) = &func_80079EF0;
         func_8001B990(0x200, 0x1E);
         actorSetAnim(arg0, 0x102, 0x100);

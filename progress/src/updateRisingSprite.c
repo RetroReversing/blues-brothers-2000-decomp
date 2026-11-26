@@ -16,7 +16,7 @@ s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_8002DA80();                            /* extern */
 extern f32 D_80008D24;
 
-void func_800677F8(void *arg0) {
+void updateRisingSprite(void *arg0) {
     f32 temp_fv1;
 
     func_8002DA80();

@@ -1,5 +1,5 @@
 s32 packDrawFlags(s32, s32, s32, s32, s32, s32, s32, s32);
-void func_8002ADFC(s32, s32, void *);
+void playSpatialSound(s32, s32, void *);
 s32 func_8002D260(s32);
 void actorSetAnim(void *, s32, s32);
 s32 updateDistanceCull(void *);
@@ -92,7 +92,7 @@ void func_800764B8(Obj *arg0) {
             s->f58 = packDrawFlags(0, 1, 0, 3, D_800B7B0C, 0, 1, 0);
             arg0->fA8 = s;
             arg0->f68 = -1;
-            func_8002ADFC(0x7F, 4000, arg0);
+            playSpatialSound(0x7F, 4000, arg0);
         }
     }
 }

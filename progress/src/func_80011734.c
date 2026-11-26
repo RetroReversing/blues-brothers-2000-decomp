@@ -1,5 +1,5 @@
 void func_8000C5B4(void);
-void func_8002ADFC(s32, s32, void *);
+void playSpatialSound(s32, s32, void *);
 f32 func_8002DD60(f32);
 extern s32 D_800A9540;
 extern void *gCameraTarget;
@@ -26,7 +26,7 @@ void func_80011734(void *arg0)
     if (D_800A9540 < D_800BD0E0.value) {
       D_800BD0E0.value = D_800A9540;
     }
-    func_8002ADFC(1, 0x3E8, arg0);
+    playSpatialSound(1, 0x3E8, arg0);
     sub = *(void **)((s8 *)arg0 + 0xA8);
     if (sub != NULL) {
       (*(void (**)(void *))((s8 *)sub + 0xA0))(sub);

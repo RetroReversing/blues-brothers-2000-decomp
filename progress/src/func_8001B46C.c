@@ -2,7 +2,7 @@ extern s32 D_800A9548;
 void func_8002D604(void *a);
 f32 getCameraTargetDist(void *a, f32 b, s32 c);
 void func_8003CCB4(void);
-void func_8002ADFC(s32 a, s32 b, void *c);
+void playSpatialSound(s32 a, s32 b, void *c);
 
 void func_8001B46C(void *arg0) {
     s32 s0;
@@ -35,7 +35,7 @@ void func_8001B46C(void *arg0) {
         break;
     }
     func_8003CCB4();
-    func_8002ADFC(s0, 0x3E8, arg0);
+    playSpatialSound(s0, 0x3E8, arg0);
     fn = *(void (**)(void *)) ((char *) arg0 + 0xA0);
     D_800A9548 |= 1 << *(s32 *) ((char *) arg0 + 0x70);
     fn(arg0);

@@ -39,7 +39,7 @@ s32 animStepKeys(void *arg0_in);
 s32 enemyTakeHit(void *o, s32 arg1);
 s16 sins(u16);
 s16 coss(u16);
-void func_8002ADFC(s32 ch, s32 range, void *src);
+void playSpatialSound(s32 ch, s32 range, void *src);
 void sendCommand(s32, s32);
 void func_8002D124(void);
 void func_80043328(void *arg0, s32 arg1, s32 arg2);
@@ -76,7 +76,7 @@ void updateChaseEnemy(Unk800579E0 *enemy) {
         enemy->unkC += (f32)((coss(gCameraTarget->unk12) * 5) >> 14);
         enemy->unk7C = hitResult;
         if (flags & 0x40) {
-            func_8002ADFC(0xAE, 6000, enemy);
+            playSpatialSound(0xAE, 6000, enemy);
         } else {
             sendCommand(12, 0x80);
             sendCommand(8, 0x2E);

@@ -46,7 +46,7 @@ s32 animStepKeys(void *arg0_in);
 s32 enemyTakeHit(void *o, s32 arg1);
 s16 sins(u16);
 s16 coss(u16);
-void func_8002ADFC(s32 ch, s32 range, void *src);
+void playSpatialSound(s32 ch, s32 range, void *src);
 void sendCommand(s32, s32);
 void func_8002D124(void);
 void func_80043328(void *arg0, s32 arg1, s32 arg2);
@@ -101,7 +101,7 @@ void updateTargetPatrol(Unk80057CCC *arg0) {
     case 1:
         arg0->unk74 = stepResult;
         if (flagBits & 0x40) {
-            func_8002ADFC(0xAE, 6000, arg0);
+            playSpatialSound(0xAE, 6000, arg0);
         } else {
             sendCommand(12, 0x80);
             sendCommand(8, 0x2E);
@@ -154,7 +154,7 @@ void updateTargetPatrol(Unk80057CCC *arg0) {
     }
     if (tickActorTimer(arg0) != 0) {
         if ((func_8002444C() & 1) && arg0->unk80 == 0) {
-            func_8002ADFC(0x4C, 3000, arg0);
+            playSpatialSound(0x4C, 3000, arg0);
             arg0->unk80 = 1;
         }
         arg0->unk64 = randomRange(100, 300);

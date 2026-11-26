@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8002492C(f32, f32);                        /* extern */
-M2C_UNK func_8002ADFC(M2C_UNK, M2C_UNK, void *);    /* extern */
+M2C_UNK playSpatialSound(M2C_UNK, M2C_UNK, void *);    /* extern */
 s32 func_8002D260(s32);                             /* extern */
 s32 tickActorTimer(void *);                          /* extern */
 f32 getCameraTargetDist(void *, M2C_UNK, s32 *);          /* extern */
@@ -64,7 +64,7 @@ void func_800607B0(void *arg0) {
                 var_v0 = -var_v0;
             }
             if ((var_v0 < 0x1000) && (func_8005FD88(gCameraTarget, arg0) != 0)) {
-                func_8002ADFC(0x25, 0x1F4, arg0);
+                playSpatialSound(0x25, 0x1F4, arg0);
                 M2C_FIELD(arg0, void (**)(void *), 0xD8) = func_800607B0;
                 M2C_FIELD(arg0, void (**)(void *), 0x9C) = func_8007631C;
                 actorSetAnim(arg0, 0x56, 0x100);

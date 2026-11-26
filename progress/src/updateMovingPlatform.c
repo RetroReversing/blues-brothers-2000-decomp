@@ -20,7 +20,7 @@ typedef struct Obj72DA4 {
 } Obj72DA4;
 
 s32 randomRange(s32, s32);
-void func_8002ADFC(s32, s32, Obj72DA4 *);
+void playSpatialSound(s32, s32, Obj72DA4 *);
 s32 tickActorTimer(Obj72DA4 *);
 void func_8002DAC8(f32 *, f32 *);
 void func_8002DB6C(void *, void *, f32);
@@ -48,7 +48,7 @@ extern Vec3i gPlatformMinOffsets[];
 
     if (tickActorTimer(platform) != 0) {
         platform->unk64 = randomRange(100, 500);
-        func_8002ADFC(D_800B8398[platform->unk78], 3000, platform);
+        playSpatialSound(D_800B8398[platform->unk78], 3000, platform);
     }
     if (stepSplinePath(platform, platform->unk70) != 0) {
         if (platform->parent != NULL) {

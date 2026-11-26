@@ -1703,7 +1703,7 @@
 <g><title>func_8002ADC8: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002ADFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>playSpatialSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002AFC0: {&#x27;matched&#x27;: 1}</title>
@@ -3626,10 +3626,10 @@
 <g><title>func_8006776C: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800677F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRisingSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8006788C: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnRisingSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80067B50: {&#x27;matched&#x27;: 1}</title>

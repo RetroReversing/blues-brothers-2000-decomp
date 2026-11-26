@@ -1,4 +1,4 @@
-s32 func_8002ADFC(s32, s32, void *);
+s32 playSpatialSound(s32, s32, void *);
 extern f64 D_80009400;
 extern f64 D_80009408;
 extern f64 D_80009410;
@@ -27,7 +27,7 @@ void func_8007A2E8(void *arg0) {
         var_v1 += 1;
     }
     if (var_v1 != 0) {
-        func_8002ADFC(0xC0, 0x2BC, *(void **)((s8 *)arg0 + 0xA8));
+        playSpatialSound(0xC0, 0x2BC, *(void **)((s8 *)arg0 + 0xA8));
     }
 }
 

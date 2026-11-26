@@ -1,4 +1,4 @@
-void func_8002ADFC(s32, s32, void *, void *);
+void playSpatialSound(s32, s32, void *, void *);
 extern s32 gCamSpeedScale;
 typedef struct { s32 id; f32 t; s32 val; s32 pad; } E;
 typedef struct { s32 x0; s32 n; s32 x8; E *e; } L;
@@ -19,7 +19,7 @@ s32 fireActorEvents(A *arg0) {
             if (!(b <= a)) goto off;
             if (!(a <= b + (f32)gCamSpeedScale)) goto off;
             if (arg0->on == 0) {
-                func_8002ADFC(e->val, l->x8, arg0, l);
+                playSpatialSound(e->val, l->x8, arg0, l);
                 arg0->on = 1;
                 return 1;
             }

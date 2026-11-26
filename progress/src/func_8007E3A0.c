@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8002ADFC();
+s32 playSpatialSound();
 s32 func_8002D3E4();
 s32 tickActorTimer();
 s32 syncActorPrevPos();
@@ -41,7 +41,7 @@ s32 func_8007E3A0(void *arg0) {
     func_8007DFAC(arg0);
     x = M2C_FIELD(arg0, f32 *, 0xDC);
     if (((2.0f <= x) && (x < 4.0f)) || ((18.0f <= x) && (x < 20.0f))) {
-        func_8002ADFC(0xD9, 0x1770, arg0);
+        playSpatialSound(0xD9, 0x1770, arg0);
     }
     if (tickActorTimer(arg0) != 0) {
         return 1;

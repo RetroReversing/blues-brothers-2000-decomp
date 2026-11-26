@@ -15,7 +15,7 @@ typedef struct Obj {
     /* 0xDC */ f32 fDC;
 } Obj;
 void sendCommand(s32, s32);
-void func_8002ADFC(s32, s32, Obj *);
+void playSpatialSound(s32, s32, Obj *);
 s32 tickActorTimer(Obj *);
 f32 func_8002DD60(f32);
 s32 isTargetVulnerable(Obj *, s32, s32, s32);
@@ -62,7 +62,7 @@ extern s32 D_80140200[];
         }
         func_80043328(enemy, 0x74, 0x100);
         if (animDone != 0) {
-            func_8002ADFC(0x4A, 0x3E8, enemy);
+            playSpatialSound(0x4A, 0x3E8, enemy);
         }
         if (tickActorTimer(enemy) == 0) {
             break;

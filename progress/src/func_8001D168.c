@@ -17,7 +17,7 @@ s32 spawnSparkle();
 s32 func_80017F78();
 s32 func_8001B990();
 s32 packDrawFlags();
-s32 func_8002ADFC();
+s32 playSpatialSound();
 f32 getCameraTargetDist();
 void *func_800510F4();
 extern s32 func_8000DA34;
@@ -43,7 +43,7 @@ void func_8001D168(void *arg0) {
         M2C_FIELD(temp_v0, s32 *, 0x5C) = 0xFF;
         M2C_FIELD(temp_v0, s32 *, 0x58) = packDrawFlags(1, 1, 1, 3, 0, 0, 1, 0);
         M2C_FIELD(temp_v0, s32 *, 0x68) = 0xE;
-        func_8002ADFC(0xA, 0x3E8, arg0);
+        playSpatialSound(0xA, 0x3E8, arg0);
         if (func_8001B990(0x100, M2C_FIELD(arg0, s32 *, 0x70)) == 0) {
             func_8001B990(0x200, M2C_FIELD(arg0, s32 *, 0x70));
             func_80017F78(0xB);

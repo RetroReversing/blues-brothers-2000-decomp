@@ -1,5 +1,5 @@
 s32 packDrawFlags(s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_8002ADFC(s32, s32, void *);
+s32 playSpatialSound(s32, s32, void *);
 void *func_8002E374(s32);
 extern s32 D_800B81D0;
 extern s32 func_80013038;
@@ -22,7 +22,7 @@ q = (((Field_s32 *) (((char *) temp_s1) + 0x94))->v) / 3;
   (((Field_f32 *) (((char *) temp_s1) + 0xC))->v) = (((Field_f32 *) (((char *) arg0) + 0xC))->v);
   (((Field_s32 *) (((char *) temp_s1) + 0x94))->v) = q;
   if (D_800B81D0 == 0) {
-    func_8002ADFC(0x22, 0x1F4, temp_s1);
+    playSpatialSound(0x22, 0x1F4, temp_s1);
   }
   (((Field_s32 *) (((char *) temp_s1) + 0x9C))->v) = (s32) &func_80013038;
   (((Field_s32 *) (((char *) temp_s1) + 0))->v) = k;

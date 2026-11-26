@@ -1,7 +1,7 @@
 s16 coss(u16);
 s16 sins(u16);
 s32 packDrawFlags(s32, s32, s32, s32, s32, s32, s32, s32);
-void func_8002ADFC(s32, s32, void *);
+void playSpatialSound(s32, s32, void *);
 void func_8002D604(void *);
 f32 func_8002DD60(f32);
 f32 sqrtf(f32);
@@ -69,7 +69,7 @@ void func_80011D30(Obj *arg0) {
                 arg0->x8 += D_80000780;
                 return;
             }
-            func_8002ADFC(1, 1000, arg0);
+            playSpatialSound(1, 1000, arg0);
             arg0->fnA0(arg0);
             return;
         }

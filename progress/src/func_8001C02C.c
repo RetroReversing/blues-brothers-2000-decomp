@@ -16,7 +16,7 @@ s32 func_8001B990(M2C_UNK, s32);                    /* extern */
 s32 func_8001BF08(s32);                             /* extern */
 s32 packDrawFlags(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 s32 func_80023E3C(s32);                             /* extern */
-M2C_UNK func_8002ADFC(M2C_UNK, M2C_UNK, void *);    /* extern */
+M2C_UNK playSpatialSound(M2C_UNK, M2C_UNK, void *);    /* extern */
 M2C_UNK func_8002D604(void *);                      /* extern */
 f32 getCameraTargetDist(void *, M2C_UNK, M2C_UNK);        /* extern */
 extern M2C_UNK drawRotatingActor;
@@ -34,7 +34,7 @@ void func_8001C02C(void *arg0) {
     if (func_8001B990(0x100, M2C_FIELD(arg0, s32 *, 0x70)) == 0) {
         func_8002D604(arg0);
         if ((s32) getCameraTargetDist(arg0, 0x42C80000, 0) < 0x64) {
-            func_8002ADFC(0xB, 0x3E8, arg0);
+            playSpatialSound(0xB, 0x3E8, arg0);
             func_8001B990(0x200, M2C_FIELD(arg0, s32 *, 0x70));
             goto block_5;
         }

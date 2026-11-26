@@ -13,7 +13,7 @@ extern Obj *gCameraRig;
 extern Obj *gCameraTarget;
 extern s32 D_800B2B60[];
 
-void func_8002ADFC(s32 ch, s32 range, Obj *src) {
+void playSpatialSound(s32 ch, s32 range, Obj *src) {
     s32 ang;
     s32 dist;
     s32 dx, dy, dz;

@@ -1,7 +1,7 @@
 int abs(int);
 extern void *gCameraTarget;
 extern void func_8000E468();
-extern void func_8002ADFC();
+extern void playSpatialSound();
 void func_8000E4AC(void *arg0) {
     s32 dx, dz, t;
     f32 fx, fz;
@@ -16,7 +16,7 @@ void func_8000E4AC(void *arg0) {
         if (t < 0x4A39 && dx * dx + dz * dz <= 0x270FFF) {
             *(void **)((s8 *)arg0 + 0x9C) = func_8000E468;
             *(s32 *)((s8 *)arg0 + 0x64) = 0x64;
-            func_8002ADFC(0x23, 0xFA0, arg0);
+            playSpatialSound(0x23, 0xFA0, arg0);
         }
     }
 }

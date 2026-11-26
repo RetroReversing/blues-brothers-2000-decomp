@@ -26,7 +26,7 @@ struct Obj8E {
 
 s16 coss(u16);
 s16 sins(u16);
-void func_8002ADFC(s32, s32, Obj8E *);
+void playSpatialSound(s32, s32, Obj8E *);
 void func_8003BF98(Obj8E *);
 s32 func_80043248(Obj8E *);
 void actorSetAnim(Obj8E *, s32, s32);
@@ -54,7 +54,7 @@ s32 func_8007E810(Obj8E *arg0) {
         return 1;
     }
     if (10.0f <= arg0->unkDC && arg0->unkDC < 12.0f) {
-        func_8002ADFC(0xC9, 0x1770, arg0);
+        playSpatialSound(0xC9, 0x1770, arg0);
     }
     if (arg0->unk88 == 0 && 10.0f < arg0->unkDC) {
         o = arg0->unk8C;

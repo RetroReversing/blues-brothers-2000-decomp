@@ -24,7 +24,7 @@ typedef struct Obj72DA4 {
 } Obj72DA4;
 
 s32 randomRange(s32, s32);
-void func_8002ADFC(s32, s32, Obj72DA4 *);
+void playSpatialSound(s32, s32, Obj72DA4 *);
 s32 tickActorTimer(Obj72DA4 *);
 void func_8002DAC8(f32 *, f32 *);
 void func_8002DB6C(void *, void *, f32);

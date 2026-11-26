@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8001B990(M2C_UNK, s32);                    /* extern */
-M2C_UNK func_8002ADFC(M2C_UNK, M2C_UNK, void *);    /* extern */
+M2C_UNK playSpatialSound(M2C_UNK, M2C_UNK, void *);    /* extern */
 f32 func_8002D858(void *, M2C_UNK);                 /* extern */
 extern f32 D_80000CD0;
 extern M2C_UNK func_8001CF9C;
@@ -23,12 +23,12 @@ void func_8001D048(void *arg0) {
     if (func_8001B990(0x100, M2C_FIELD(arg0, s32 *, 0x74)) != 0) {
         if (func_8002D858(arg0, 0) < D_80000CD0) {
             if (M2C_FIELD(arg0, s32 *, 0x90) == 0) {
-                func_8002ADFC(0x31, 0x7D0, arg0);
+                playSpatialSound(0x31, 0x7D0, arg0);
                 M2C_FIELD(arg0, M2C_UNK **, 0x9C) = &func_8001CF9C;
                 M2C_FIELD(arg0, s32 *, 0x90) = 1;
             }
         } else if (M2C_FIELD(arg0, s32 *, 0x90) != 0) {
-            func_8002ADFC(0x31, 0x7D0, arg0);
+            playSpatialSound(0x31, 0x7D0, arg0);
             M2C_FIELD(arg0, M2C_UNK **, 0x9C) = &func_8001CFF4;
             M2C_FIELD(arg0, s32 *, 0x90) = 0;
         }

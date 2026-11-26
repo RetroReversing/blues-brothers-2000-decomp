@@ -11,7 +11,7 @@ typedef struct O7855C {
     f32 fAC;
 } O7855C;
 s16 coss(u16);
-void func_8002ADFC(s32, s32, O7855C *);
+void playSpatialSound(s32, s32, O7855C *);
 s32 func_8002D260(s32);
 s32 func_80043248(O7855C *);
 
@@ -37,6 +37,6 @@ s32 func_8007855C(O7855C *arg0) {
         arg0->f70 = arg0->f70 - 1;
     }
     arg0->fAC = -arg0->fAC;
-    func_8002ADFC(0xC3, 2000, arg0);
+    playSpatialSound(0xC3, 2000, arg0);
     return 1;
 }

@@ -3,7 +3,7 @@ s16 sins(u16);
 void *func_8001B91C(void);
 s32 packDrawFlags(s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_80023E3C(s32);
-void func_8002ADFC(s32, s32, void *);
+void playSpatialSound(s32, s32, void *);
 void *func_8002B240(s32, s32, s32, s32, s32, s32);
 void func_8002D604(void *);
 f32 func_8002DD60(f32);
@@ -77,7 +77,7 @@ void updateProximityTrigger(Obj *self) {
     gTargetOffset[2] = offY = self->y - gCameraTarget->y;
     range = 180.0f;
     if (func_8002DD60(gTargetOffset[0]) < range && func_8002DD60(offY) < 360.0f && func_8002DD60(offZ) < range) {
-        func_8002ADFC(6, 1000, self);
+        playSpatialSound(6, 1000, self);
         if (gCameraTarget->f90 == 1) {
             gCameraTarget->fF0 = 0xFF;
             gCameraTarget->ang = gCameraRig->ang + 0x8000;

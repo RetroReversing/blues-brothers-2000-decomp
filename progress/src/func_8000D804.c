@@ -20,7 +20,7 @@ typedef struct ObjD {
 s16 func_800944B0(u16);
 s16 func_80095F60(u16);
 s32 tickActorTimer(ObjD *);
-void func_8002ADFC(s32, s32, ObjD *);
+void playSpatialSound(s32, s32, ObjD *);
 s32 func_8002D260(s32);
 f32 func_8002DD60(f32);
 void func_8003C140(ObjD *);
@@ -45,7 +45,7 @@ void func_8000D804(ObjD *arg0) {
             arg0->f64 = 20;
         }
     } else if (tickActorTimer(arg0) != 0) {
-        func_8002ADFC(0xBB, 2000, arg0);
+        playSpatialSound(0xBB, 2000, arg0);
         arg0->f84 = 0;
     }
     v = func_8002D260(arg0->f18);

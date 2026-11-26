@@ -19,7 +19,7 @@ s32 func_80043248();
 s32 func_80043328();
 s32 func_800660CC();
 s32 func_80066628();
-s32 func_8006788C();
+s32 spawnRisingSprite();
 extern s32 gFrameScale;
 extern s32 gCamSpeedScale;
 extern s32 *gCameraTarget;
@@ -50,10 +50,10 @@ void func_80065F84(void *arg0) {
                 ((__repair_record_arg0*)arg0)->field_7C = 0;
                 ((__repair_record_arg0*)arg0)->field_74 = 0;
                 *gCameraTarget = 3;
-                func_8006788C(arg0, 1);
+                spawnRisingSprite(arg0, 1);
             }
         } else {
-            func_8006788C(arg0, 1);
+            spawnRisingSprite(arg0, 1);
             ((__repair_record_arg0*)arg0)->field_88 = (s32) (((__repair_record_arg0*)arg0)->field_78 * 0x32);
             goto block_9;
         }

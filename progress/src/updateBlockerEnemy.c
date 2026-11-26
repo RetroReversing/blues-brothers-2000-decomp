@@ -19,7 +19,7 @@ typedef struct Obj {
 struct Obj *findActor(s32, struct Obj *);
 s32 randomRange(s32, s32);
 s32 func_8002492C(f32, f32);
-void func_8002ADFC(s32, s32, void *);
+void playSpatialSound(s32, s32, void *);
 s32 approachAngle(s32, s32, s32);
 s32 func_8002D260(s32);
 void func_8002D3E4(void *, s32);
@@ -63,7 +63,7 @@ extern u8 gCameraTarget[];
         target->xC -= dz * (pushAmount * 3 / 4) / distToTarget;
         if (abs(func_8002D260(angleToTarget - enemy->x10)) < 0x1000) {
             if (func_8005FD88(BD, enemy) != 0) {
-                func_8002ADFC(0x25, 500, enemy);
+                playSpatialSound(0x25, 500, enemy);
                 actorSetAnim(enemy, 0x56, 0x100);
                 enemy->x10 = angleToTarget;
             }

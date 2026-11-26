@@ -15,7 +15,7 @@ extern Actor *gCameraTarget;
 extern u8 D_800BCFB8[];
 extern s32 gCamSpeedScale;
 f32 approachF32(f32, f32, f32);
-void func_8002ADFC(s32, s32, Actor *);
+void playSpatialSound(s32, s32, Actor *);
 
 void func_8006A254(Actor *o)
 {
@@ -32,7 +32,7 @@ void func_8006A254(Actor *o)
             if (D_800BCFB8[2] != 0 && D_800BCFB8[3] != 0 && D_800BCFB8[4] != 0 && D_800BCFB8[5] != 0) {
                 o->y = approachF32(o->ground + 450.0f, o->y, gCamSpeedScale * 6);
                 if (o->sound == 0) {
-                    func_8002ADFC(0x45, 6000, o);
+                    playSpatialSound(0x45, 6000, o);
                     o->sound = 1;
                 }
             }
@@ -40,7 +40,7 @@ void func_8006A254(Actor *o)
             if (D_800BCFB8[2] != 0) {
                 o->y = approachF32(o->ground + 450.0f, o->y, gCamSpeedScale * 6);
                 if (o->sound == 0) {
-                    func_8002ADFC(0x45, 6000, o);
+                    playSpatialSound(0x45, 6000, o);
                     o->sound = 1;
                 }
             }
@@ -48,7 +48,7 @@ void func_8006A254(Actor *o)
             if (D_800BCFB8[3] != 0) {
                 o->y = approachF32(o->ground + 450.0f, o->y, gCamSpeedScale * 6);
                 if (o->sound == 0) {
-                    func_8002ADFC(0x45, 6000, o);
+                    playSpatialSound(0x45, 6000, o);
                     o->sound = 1;
                 }
             }
@@ -56,13 +56,13 @@ void func_8006A254(Actor *o)
             if (D_800BCFB8[4] != 0) {
                 o->y = approachF32(o->ground + 450.0f, o->y, gCamSpeedScale * 6);
                 if (o->sound == 0) {
-                    func_8002ADFC(0x45, 6000, o);
+                    playSpatialSound(0x45, 6000, o);
                     o->sound = 1;
                 }
             }
         } else {
             if (o->sound == 0) {
-                func_8002ADFC(0x45, 6000, o);
+                playSpatialSound(0x45, 6000, o);
                 o->sound = 1;
             }
             o->y = approachF32(o->ground + 450.0f, o->y, gCamSpeedScale * 6);
@@ -70,7 +70,7 @@ void func_8006A254(Actor *o)
     } else {
         o->y = approachF32(o->ground, o->y, gCamSpeedScale * 6);
         if (o->sound != 0) {
-            func_8002ADFC(0x45, 6000, o);
+            playSpatialSound(0x45, 6000, o);
             o->sound = 0;
         }
     }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002ADFC(M2C_UNK, M2C_UNK, void *);    /* extern */
+M2C_UNK playSpatialSound(M2C_UNK, M2C_UNK, void *);    /* extern */
 s32 animStepKeys();                          /* extern */
 s32 func_8007DDB8(void *, M2C_UNK *, M2C_UNK *);    /* extern */
 extern void *D_800B3964;
@@ -51,7 +51,7 @@ s32 func_8007E4B8(void *arg0) {
         ((__repair_record_arg0*)arg0)->field_88 = (s32) (temp_v0 + 1);
     }
     if (M2C_FIELD(D_800B3964, s32 *, 0x88) != 0) {
-        func_8002ADFC(0xC8, 0x1770, arg0);
+        playSpatialSound(0xC8, 0x1770, arg0);
         M2C_FIELD(D_800B3964, s32 *, 0x88) = 0;
         ((__repair_record_arg0*)arg0)->field_FC = (s32) (((__repair_record_arg0*)arg0)->field_FC - 1);
         M2C_FIELD(&D_800B86C0, s32 *, 0) = (s32) (M2C_FIELD(&D_800B86C0, s32 *, 0) - (M2C_FIELD(&D_800B86CC, s32 *, 0) * 2));

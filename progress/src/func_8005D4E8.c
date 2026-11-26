@@ -36,7 +36,7 @@ s32 func_8002444C(void);
 s32 isqrtS32(s32);
 s32 atan2S16(s32, s32);
 void sendCommand(s32, s32);
-void func_8002ADFC(s32, s32, Actor *);
+void playSpatialSound(s32, s32, Actor *);
 s32 approachAngle(s32, s32, s32);
 s32 func_8002D260();
 void func_8002D3E4(Actor *, s32);
@@ -109,7 +109,7 @@ void func_8005D4E8(Actor *arg0) {
             }
             if (18.0 <= arg0->unkDC && arg0->unkDC <= 22.0 && (func_8002444C() & 1)) {
                 func_8005ECE0(arg0);
-                func_8002ADFC(0x46, 0x44C, arg0);
+                playSpatialSound(0x46, 0x44C, arg0);
             }
             break;
         case 1:

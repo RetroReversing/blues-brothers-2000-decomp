@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795701254.4824839,
- "revision": 5697,
+ "saved_at": 1795701327.304925,
+ "revision": 5701,
  "title": "BLUES BROTHERS 2000",
  "platform": "n64",
  "game": {
@@ -8229,7 +8229,7 @@
   },
   "427000:2147907576": {
    "vram": 2147907576,
-   "function": "func_800677F8",
+   "function": "updateRisingSprite",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G8",
@@ -15008,7 +15008,7 @@
   },
   "178684:2147659260": {
    "vram": 2147659260,
-   "function": "func_8002ADFC",
+   "function": "playSpatialSound",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -16232,7 +16232,7 @@
   },
   "427148:2147907724": {
    "vram": 2147907724,
-   "function": "func_8006788C",
+   "function": "spawnRisingSprite",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -16811,8 +16811,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "60908:2147541484": {
    "vram": 2147541484,
@@ -17061,19 +17060,6 @@
     "-mhard-float",
     "-mfp32"
    ]
-  },
-  "640752:2148121328": {
-   "toolchain": "gcc-2.7.2-kmc",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-mgp32",
-    "-mfp32",
-    "-O2"
-   ],
-   "timeout": 20,
-   "function": "alSynNew",
-   "vram": 2148121328
   }
  },
  "instructions": "",
@@ -18012,8 +17998,7 @@
   "local_source_158913792183": "common_local_source_158913792183.h",
   "local_source_158913792184": "common_local_source_158913792184.h",
   "local_source_158913792189": "common_local_source_158913792189.h",
-  "local_source_158913792199": "common_local_source_158913792199.h",
-  "code_8008C378": "common_code_8008C378.h"
+  "local_source_158913792199": "common_local_source_158913792199.h"
  },
  "functions": {
   "func_8000AB80": {
@@ -20791,7 +20776,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8002ADFC": {
+  "playSpatialSound": {
    "vram": 2147659260,
    "matched_by": "manual-83d32b880ea94c1c",
    "readable": false
@@ -24076,15 +24061,15 @@
    "matched_by": "manual-6367a0fa9de642e8",
    "readable": false
   },
-  "func_800677F8": {
+  "updateRisingSprite": {
    "vram": 2147907576,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8006788C": {
+  "spawnRisingSprite": {
    "vram": 2147907724,
    "matched_by": "manual-57bb4eaaaa484af6",
-   "readable": false
+   "readable": true
   },
   "func_80067B50": {
    "vram": 2147908432,
@@ -28991,7 +28976,7 @@
   "func_8002ACFC": "local_source_158913790513",
   "func_8002AD4C": "local_source_158913790514",
   "func_8002AD9C": "local_source_158913790515",
-  "func_8002ADFC": "local_source_158913790517",
+  "playSpatialSound": "local_source_158913790517",
   "func_8002B390": "local_source_158913790523",
   "func_8002B410": "local_source_158913790524",
   "func_8002B744": "local_source_158913790529",
@@ -29321,7 +29306,7 @@
   "func_80067150": "local_source_158913791154",
   "func_800672A0": "local_source_158913791155",
   "func_800674E4": "local_source_158913791158",
-  "func_8006788C": "local_source_158913791161",
+  "spawnRisingSprite": "local_source_158913791161",
   "func_80067B50": "local_source_158913791162",
   "collideActorWithTarget": "local_source_158913791163",
   "func_80067FF4": "local_source_158913791165",
@@ -33109,7 +33094,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002ADFC",
+   "name": "playSpatialSound",
    "vram": 2147659260,
    "size": 452,
    "status": "open"
@@ -37069,13 +37054,13 @@
    "status": "open"
   },
   {
-   "name": "func_800677F8",
+   "name": "updateRisingSprite",
    "vram": 2147907576,
    "size": 148,
    "status": "open"
   },
   {
-   "name": "func_8006788C",
+   "name": "spawnRisingSprite",
    "vram": 2147907724,
    "size": 708,
    "status": "open"
@@ -43587,6 +43572,12 @@
    "kind": "func"
   },
   {
+   "name": "playSpatialSound",
+   "address": 2147659260,
+   "size": 452,
+   "kind": "func"
+  },
+  {
    "name": "loadTextureClamped",
    "address": 2147661952,
    "size": 1432,
@@ -44064,6 +44055,18 @@
    "name": "wardenChase",
    "address": 2147903332,
    "size": 992,
+   "kind": "func"
+  },
+  {
+   "name": "updateRisingSprite",
+   "address": 2147907576,
+   "size": 148,
+   "kind": "func"
+  },
+  {
+   "name": "spawnRisingSprite",
+   "address": 2147907724,
+   "size": 708,
    "kind": "func"
   },
   {
@@ -47715,7 +47718,7 @@
   },
   {
    "address": 2148257900,
-   "type": "Obj *",
+   "type": "s32 *",
    "source": "match"
   },
   {

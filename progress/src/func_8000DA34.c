@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002ADFC(M2C_UNK, M2C_UNK, void *);    /* extern */
+M2C_UNK playSpatialSound(M2C_UNK, M2C_UNK, void *);    /* extern */
 extern s32 gCamSpeedScale;
 
 void func_8000DA34(void *arg0) {
@@ -28,7 +28,7 @@ void func_8000DA34(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x5C) = temp_v1;
     if (temp_v1 <= 0) {
         M2C_FIELD(arg0, M2C_UNK (**)(void *), 0xA0)(arg0);
-        func_8002ADFC(7, 0x1F4, arg0);
+        playSpatialSound(7, 0x1F4, arg0);
         return;
     }
     temp_v1_2 = M2C_FIELD(arg0, s32 *, 0x34);
