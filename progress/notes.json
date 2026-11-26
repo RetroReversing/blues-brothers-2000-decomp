@@ -9588,15 +9588,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:6eb0351a977b3e6b239b955bdd7a73a40055bada703b36bb7c0d797fb0f757ea"
  },
  {
-  "function": "drawFlatSprite",
-  "text": "ap14: best 865 (default profile; 855 under -mfp32, not exact). Plain source: Obj/Vtx/Gfx structs, r/g/b as s32 extracted in place (b = col; r = b & 0xFF; g = b >> 8; b = b >> 16; g &= 0xFF; b &= 0xFF -- same pseudo for the shift and the mask, which gives the target saved-register order s2=b,s3=g,s4=size,s5=alpha,s6=r), sMax/tMax two locals (tMax = sMax) for the two 0x7C0 texture words (s7/fp), idx++ four times for the vertex slots (v0..v3 = &D_800BD6C8[idx++]), w1 = &D_800BD6C8[idx-4], func_8001EB18(idx - start, g1), sp38 as f32[14] for the 0x98 frame. Rows left: (1) the two constant sets (addiu s7,0x7c0; move fp,s7) sit before the second if (f74 == 0 && p[8] == 0x20) in the target with w = 0x10 in the bnez delay slot; ours sinks them after the call or puts a0 first (sched tie-break takes the later source statement first: tried every order of the three statements and w-forms). (2) idx kept in t2/t3 with the sll chain starting before the move; ours t3/t4 and one extra subu a0 position. Tried: statement/declaration permutations (all give 1042-1212 before the in-place b fix).",
-  "by": "manual-57bb4eaaaa484af6",
-  "created_at": 1795627445.409282,
-  "score_before": 8594,
-  "score_after": 865,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:54740fe850e65d4a8ed2d399afa151f6fb59bb4fa5b6349e67b7ddfc206fe8e2"
- },
- {
   "function": "func_80029738",
   "text": "op77 update: the `1 * n` is a variable yscale = 1 (a REG_EQUIV constant pseudo that reload rematerialises inside the loop): `D_80107890 += yscale * n;` 8397 -> 6317 (saved). Still open: case 32 preheader in the target hoists h<<2 (in place, then spilled to 0x2C) and the SetTile line word (spilled to 0x28); ours computes h<<2 inside the guarded strip recompute and has 2 fewer spills (frame 0x50 vs 0x58), so x1 lands in fp instead of y0. Likely another long-lived variable or a different strip expression in the original; func_800221C0 args 7/8 are probably scale variables too (t8 = t9 copy of 1).",
   "by": "manual-926f1561804549f8",
@@ -9613,15 +9604,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:2e44c275cefb8af26a543d31733b0189d1ca9c3197e71335582f3a48f02ed02d"
- },
- {
-  "function": "drawFlatSprite",
-  "text": "see note",
-  "by": "manual-57bb4eaaaa484af6",
-  "created_at": 1795627867.151144,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:54740fe850e65d4a8ed2d399afa151f6fb59bb4fa5b6349e67b7ddfc206fe8e2"
  },
  {
   "function": "func_800202BC",
@@ -9816,22 +9798,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:184f21ea1df66ec60cae823ea3602219bc82742bb08e2661bcb70f8bc405dd39"
- },
- {
-  "function": "drawFlatSprite",
-  "text": "ap21: not matched, saved best 865 stays (source = saved best; under -mfp32 it is 855 because the target uses $f2, so the profile is probably -mfp32 but not exact). Profile trials on the saved source: 0001/0001-as0004/0004/970404/kmc worse (2415-3135), 0006 875, 2.8.1-pm 1555, 281 -mfp64 865, 281 -mfp32 855. Remaining rows (49 regalloc, 4 reordered): (1) target has `addiu s7,0x7c0; move fp,s7` BEFORE the `bnez v0` of the second if with `li a0,0x10` (w) in the bnez delay slot; ours emits li a0 first, li s7, bnez with `move fp,s7` in the slot (single-set pseudos s7/fp are placed last by sched1, w is multi-set). Placing sMax/tMax in the right block (before `w = 0x10`, or after it, before the if) moves them there but keeps that order (915-920); at the top of the function they hoist into the prologue (795). Forms tried: st/ts/both/lit pairs x 5 positions, ternary and if/else w: none reach the order. (2) after func_8001EAD0 the target keeps idx in t2 and start in t3 (`move t3,t2` is the beq delay slot, then `sll v0,t2,4`), and `subu a0,t2,t3` (idx - start) comes after the 2nd vertex stores; ours has idx in t3, start in a0 and the subu early (before the 1st vertex stores). Naming the count in a local (n = idx - start) before g1 / after v3 / after g2, start assigned later, idx += 4 with +k offsets: no change or worse (const 4 instead: 730 but unfaithful, the target subtracts). Next: find why the subu is scheduled late in the target (sched1 priorities of the 4 `addiu idx,1` chain vs the stores) with cc1 -dS dumps; the sMax/tMax order needs the multi-set trick (a second set of sMax/tMax that is not dead).",
-  "by": "manual-fd202535700a4bdb",
-  "created_at": 1795632861.378774,
-  "score_before": 865,
-  "score_after": 865
- },
- {
-  "function": "drawFlatSprite",
-  "text": "[Released without compiling it once; notes not checked by a compile.] ap21: 865 stays, not matched. Tried sMax/tMax pair in 6 forms x 5 positions, ternary/if-else w, n = idx - start locals, idx+=4 offsets; none gives the target order (li s7; move fp; bnez; li a0 slot) or the late subu / idx t2 start t3 allocation. Profile -mfp32 is 855 (target uses $f2). See the function note for rows and next steps.",
-  "by": "manual-fd202535700a4bdb",
-  "created_at": 1795632933.0816,
-  "score_before": 865,
-  "score_after": 865
  },
  {
   "function": "updateCameraRig",
@@ -10213,14 +10179,6 @@
   "score_after": 310
  },
  {
-  "function": "drawFlatSprite",
-  "text": "[Released without compiling it once; notes not checked by a compile.] ap22: full compiler_experiments sweep on saved best (SN 2.7.2 0001/0001-as0004/0004/0006/970404 x -G0/-G8 x -mips2/-mips3 x fp default/-mfp32/-mfp64; KMC 2.7.2; sn-n64-281 -G0/-G8 fp32/fp64): best '855 d41467ca37aa4f1c3987 sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32'; no exact profile. (Released after the sweep only; no source edits tried by ap22.)",
-  "by": "manual-fa253f9ceee84c1b",
-  "created_at": 1795635887.8954492,
-  "score_before": 865,
-  "score_after": 865
- },
- {
   "function": "updateCameraRig",
   "text": "[Released without compiling it once; notes not checked by a compile.] ap22: full compiler_experiments sweep on saved best (SN 2.7.2 0001/0001-as0004/0004/0006/970404 x -G0/-G8 x -mips2/-mips3 x fp default/-mfp32/-mfp64; KMC 2.7.2; sn-n64-281 -G0/-G8 fp32/fp64): best '334 d6cd9b285f702da508e4 sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32'; no exact profile. (Released after the sweep only; no source edits tried by ap22.)",
   "by": "manual-fa253f9ceee84c1b",
@@ -10458,22 +10416,6 @@
   "created_at": 1795637726.113554,
   "score_before": 747,
   "score_after": 747
- },
- {
-  "function": "drawFlatSprite",
-  "text": "ap23: no new compile result (best stays 865 default / 855 -mfp32). Cross-function observation worth testing by whoever picks this up: in func_8001EBF4 (0xFF in a0), func_8007E280 (ori 0x8000) and here (`addiu s7,0x7c0; move fp,s7` before the second bnez) the TARGET has set-once constant pseudos placed early (before the use block) while cc1n64 -dS on every spelling gives them priority 7f000001 and sinks them next to their use; no flag (-O1..-O3, -fschedule-insns, -g, -mcpu variants, 60-profile sweep) or statement order changes that, so either the original had those constants as multi-set/global pseudos, or its scheduler (older SN build) did not boost them. Only a source shape that makes sMax/tMax multi-set (not two plain locals set once) is left to try here.",
-  "by": "manual-a654bc1d65be4021",
-  "created_at": 1795637740.892344,
-  "score_before": 865,
-  "score_after": 865
- },
- {
-  "function": "drawFlatSprite",
-  "text": "[Released without compiling it once; notes not checked by a compile.] ap23: see notes",
-  "by": "manual-a654bc1d65be4021",
-  "created_at": 1795637741.118805,
-  "score_before": 865,
-  "score_after": 865
  },
  {
   "function": "drawRotatedImage",
@@ -12680,5 +12622,63 @@
   "created_at": 1795700653.0427551,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "drawFlatSprite",
+  "text": "ap14: best 865 (default profile; 855 under -mfp32, not exact). Plain source: Obj/Vtx/Gfx structs, r/g/b as s32 extracted in place (b = col; r = b & 0xFF; g = b >> 8; b = b >> 16; g &= 0xFF; b &= 0xFF -- same pseudo for the shift and the mask, which gives the target saved-register order s2=b,s3=g,s4=size,s5=alpha,s6=r), sMax/tMax two locals (tMax = sMax) for the two 0x7C0 texture words (s7/fp), idx++ four times for the vertex slots (v0..v3 = &D_800BD6C8[idx++]), w1 = &D_800BD6C8[idx-4], func_8001EB18(idx - start, g1), sp38 as f32[14] for the 0x98 frame. Rows left: (1) the two constant sets (addiu s7,0x7c0; move fp,s7) sit before the second if (f74 == 0 && p[8] == 0x20) in the target with w = 0x10 in the bnez delay slot; ours sinks them after the call or puts a0 first (sched tie-break takes the later source statement first: tried every order of the three statements and w-forms). (2) idx kept in t2/t3 with the sll chain starting before the move; ours t3/t4 and one extra subu a0 position. Tried: statement/declaration permutations (all give 1042-1212 before the in-place b fix).",
+  "by": "manual-57bb4eaaaa484af6",
+  "created_at": 1795627445.409282,
+  "score_before": 8594,
+  "score_after": 865,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:54740fe850e65d4a8ed2d399afa151f6fb59bb4fa5b6349e67b7ddfc206fe8e2"
+ },
+ {
+  "function": "drawFlatSprite",
+  "text": "see note",
+  "by": "manual-57bb4eaaaa484af6",
+  "created_at": 1795627867.151144,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fca3b8b96ccce2f8063728cec9db934beb173180661afb8d33ea31fafbc44956:54740fe850e65d4a8ed2d399afa151f6fb59bb4fa5b6349e67b7ddfc206fe8e2"
+ },
+ {
+  "function": "drawFlatSprite",
+  "text": "ap21: not matched, saved best 865 stays (source = saved best; under -mfp32 it is 855 because the target uses $f2, so the profile is probably -mfp32 but not exact). Profile trials on the saved source: 0001/0001-as0004/0004/970404/kmc worse (2415-3135), 0006 875, 2.8.1-pm 1555, 281 -mfp64 865, 281 -mfp32 855. Remaining rows (49 regalloc, 4 reordered): (1) target has `addiu s7,0x7c0; move fp,s7` BEFORE the `bnez v0` of the second if with `li a0,0x10` (w) in the bnez delay slot; ours emits li a0 first, li s7, bnez with `move fp,s7` in the slot (single-set pseudos s7/fp are placed last by sched1, w is multi-set). Placing sMax/tMax in the right block (before `w = 0x10`, or after it, before the if) moves them there but keeps that order (915-920); at the top of the function they hoist into the prologue (795). Forms tried: st/ts/both/lit pairs x 5 positions, ternary and if/else w: none reach the order. (2) after func_8001EAD0 the target keeps idx in t2 and start in t3 (`move t3,t2` is the beq delay slot, then `sll v0,t2,4`), and `subu a0,t2,t3` (idx - start) comes after the 2nd vertex stores; ours has idx in t3, start in a0 and the subu early (before the 1st vertex stores). Naming the count in a local (n = idx - start) before g1 / after v3 / after g2, start assigned later, idx += 4 with +k offsets: no change or worse (const 4 instead: 730 but unfaithful, the target subtracts). Next: find why the subu is scheduled late in the target (sched1 priorities of the 4 `addiu idx,1` chain vs the stores) with cc1 -dS dumps; the sMax/tMax order needs the multi-set trick (a second set of sMax/tMax that is not dead).",
+  "by": "manual-fd202535700a4bdb",
+  "created_at": 1795632861.378774,
+  "score_before": 865,
+  "score_after": 865
+ },
+ {
+  "function": "drawFlatSprite",
+  "text": "[Released without compiling it once; notes not checked by a compile.] ap21: 865 stays, not matched. Tried sMax/tMax pair in 6 forms x 5 positions, ternary/if-else w, n = idx - start locals, idx+=4 offsets; none gives the target order (li s7; move fp; bnez; li a0 slot) or the late subu / idx t2 start t3 allocation. Profile -mfp32 is 855 (target uses $f2). See the function note for rows and next steps.",
+  "by": "manual-fd202535700a4bdb",
+  "created_at": 1795632933.0816,
+  "score_before": 865,
+  "score_after": 865
+ },
+ {
+  "function": "drawFlatSprite",
+  "text": "[Released without compiling it once; notes not checked by a compile.] ap22: full compiler_experiments sweep on saved best (SN 2.7.2 0001/0001-as0004/0004/0006/970404 x -G0/-G8 x -mips2/-mips3 x fp default/-mfp32/-mfp64; KMC 2.7.2; sn-n64-281 -G0/-G8 fp32/fp64): best '855 d41467ca37aa4f1c3987 sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp32'; no exact profile. (Released after the sweep only; no source edits tried by ap22.)",
+  "by": "manual-fa253f9ceee84c1b",
+  "created_at": 1795635887.8954492,
+  "score_before": 865,
+  "score_after": 865
+ },
+ {
+  "function": "drawFlatSprite",
+  "text": "ap23: no new compile result (best stays 865 default / 855 -mfp32). Cross-function observation worth testing by whoever picks this up: in func_8001EBF4 (0xFF in a0), func_8007E280 (ori 0x8000) and here (`addiu s7,0x7c0; move fp,s7` before the second bnez) the TARGET has set-once constant pseudos placed early (before the use block) while cc1n64 -dS on every spelling gives them priority 7f000001 and sinks them next to their use; no flag (-O1..-O3, -fschedule-insns, -g, -mcpu variants, 60-profile sweep) or statement order changes that, so either the original had those constants as multi-set/global pseudos, or its scheduler (older SN build) did not boost them. Only a source shape that makes sMax/tMax multi-set (not two plain locals set once) is left to try here.",
+  "by": "manual-a654bc1d65be4021",
+  "created_at": 1795637740.892344,
+  "score_before": 865,
+  "score_after": 865
+ },
+ {
+  "function": "drawFlatSprite",
+  "text": "[Released without compiling it once; notes not checked by a compile.] ap23: see notes",
+  "by": "manual-a654bc1d65be4021",
+  "created_at": 1795637741.118805,
+  "score_before": 865,
+  "score_after": 865
  }
 ]
