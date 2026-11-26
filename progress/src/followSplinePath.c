@@ -25,7 +25,7 @@ extern s32 gCamSpeedScale;
 extern s32 gSplinePointCount[];
 extern Pt *gSplineSrcPoints[];
 
-void func_8004FC60(Obj *arg0, s32 path) {
+/* Moves an object along a spline path: advances its segment and parameter (wrapping at the ends), sets its position and turns it towards the direction of travel. */ void followSplinePath(Obj *obj, s32 path) {
     f32 a[4];
     f32 b[4];
     f32 d[4];
@@ -38,7 +38,7 @@ void func_8004FC60(Obj *arg0, s32 path) {
     f32 dz;
     s32 ang;
 
-    i = arg0->f88;
+    i = obj->f88;
     pts = gSplineSrcPoints[path];
     if (gSplinePointCount[path] == 0) {
         debugPrintf(D_80007F84);
@@ -53,38 +53,38 @@ void func_8004FC60(Obj *arg0, s32 path) {
     b[0] = pts[j].x;
     b[1] = pts[j].y;
     b[2] = pts[j].z;
-    t = arg0->f84 * 0.00390625f;
+    t = obj->f84 * 0.00390625f;
     dx = b[0] - a[0];
     dz = b[2] - a[2];
     vec3Sub(d, b, a);
     func_8002E1CC(p, d, t);
     func_8002E234(p, p, a);
-    arg0->f84 += arg0->f90 * gCamSpeedScale / arg0->f8C;
-    if (arg0->f84 >= 256) {
-        arg0->f84 -= 256;
-        arg0->f88++;
-        if (arg0->f88 > gSplinePointCount[path] - 1) {
-            arg0->f88 = 0;
+    obj->f84 += obj->f90 * gCamSpeedScale / obj->f8C;
+    if (obj->f84 >= 256) {
+        obj->f84 -= 256;
+        obj->f88++;
+        if (obj->f88 > gSplinePointCount[path] - 1) {
+            obj->f88 = 0;
         }
     }
-    if (arg0->f84 < 0) {
-        arg0->f84 += 256;
-        arg0->f88--;
-        if (arg0->f88 < 0) {
-            arg0->f88 = gSplinePointCount[path] - 1;
+    if (obj->f84 < 0) {
+        obj->f84 += 256;
+        obj->f88--;
+        if (obj->f88 < 0) {
+            obj->f88 = gSplinePointCount[path] - 1;
         }
     }
-    arg0->x = p[0];
-    arg0->y = p[1];
-    arg0->z = p[2];
+    obj->x = p[0];
+    obj->y = p[1];
+    obj->z = p[2];
     ang = func_8002492C(dx, dz);
-    if (arg0->f6C == 0xB94598) {
-        arg0->ang = approachAngle(ang + (ang - arg0->ang) * 2, arg0->ang, gCamSpeedScale << 5);
+    if (obj->f6C == 0xB94598) {
+        obj->ang = approachAngle(ang + (ang - obj->ang) * 2, obj->ang, gCamSpeedScale << 5);
     }
-    if (arg0->f6C == 0xB8FD2A) {
-        arg0->ang = approachAngle(ang, arg0->ang, gCamSpeedScale << 8);
+    if (obj->f6C == 0xB8FD2A) {
+        obj->ang = approachAngle(ang, obj->ang, gCamSpeedScale << 8);
     } else {
-        arg0->ang = approachAngle(ang, arg0->ang, gCamSpeedScale << 6);
+        obj->ang = approachAngle(ang, obj->ang, gCamSpeedScale << 6);
     }
 }
 

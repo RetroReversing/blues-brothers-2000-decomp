@@ -1946,7 +1946,7 @@
 <g><title>drawBillboardSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002F604: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawFlatSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawImageSprite: {&#x27;matched&#x27;: 1}</title>
@@ -2714,7 +2714,7 @@
 <g><title>func_8004F9D0: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004FC60: {&#x27;matched&#x27;: 1}</title>
+<g><title>followSplinePath: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004FF2C: {&#x27;matched&#x27;: 1}</title>

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795700949.246801,
- "revision": 5689,
+ "saved_at": 1795701008.0853682,
+ "revision": 5692,
  "title": "BLUES BROTHERS 2000",
  "platform": "n64",
  "game": {
@@ -6848,8 +6848,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "83416:2147563992": {
    "vram": 2147563992,
@@ -14847,7 +14846,7 @@
   },
   "329824:2147810400": {
    "vram": 2147810400,
-   "function": "func_8004FC60",
+   "function": "followSplinePath",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -16801,7 +16800,7 @@
   },
   "197124:2147677700": {
    "vram": 2147677700,
-   "function": "func_8002F604",
+   "function": "drawFlatSprite",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -17999,8 +17998,7 @@
   "local_source_158913792183": "common_local_source_158913792183.h",
   "local_source_158913792184": "common_local_source_158913792184.h",
   "local_source_158913792189": "common_local_source_158913792189.h",
-  "local_source_158913792199": "common_local_source_158913792199.h",
-  "code_8008C378": "common_code_8008C378.h"
+  "local_source_158913792199": "common_local_source_158913792199.h"
  },
  "functions": {
   "func_8000AB80": {
@@ -21193,10 +21191,10 @@
    "matched_by": "manual-aeeb5be5af9d41ed",
    "readable": true
   },
-  "func_8002F604": {
+  "drawFlatSprite": {
    "vram": 2147677700,
    "matched_by": "manual-c49166d3e00442aa",
-   "readable": false
+   "readable": true
   },
   "drawImageSprite": {
    "vram": 2147678416,
@@ -22473,10 +22471,10 @@
    "matched_by": "manual-3572b8f795c14e2c",
    "readable": false
   },
-  "func_8004FC60": {
+  "followSplinePath": {
    "vram": 2147810400,
    "matched_by": "manual-83d32b880ea94c1c",
-   "readable": false
+   "readable": true
   },
   "func_8004FF2C": {
    "vram": 2147811116,
@@ -29009,7 +29007,7 @@
   "func_8002E7B8": "local_source_158913790589",
   "func_8002E944": "local_source_158913790591",
   "drawBillboardSprite": "local_source_158913790597",
-  "func_8002F604": "local_source_158913790598",
+  "drawFlatSprite": "local_source_158913790598",
   "drawImageSprite": "local_source_158913790599",
   "drawQuadSprite": "local_source_158913790600",
   "drawRingEffect": "local_source_158913790603",
@@ -29125,7 +29123,7 @@
   "func_8004EC20": "local_source_158913790849",
   "func_8004EC68": "local_source_158913790850",
   "func_8004F9D0": "local_source_158913790853",
-  "func_8004FC60": "local_source_158913790854",
+  "followSplinePath": "local_source_158913790854",
   "func_8004FF2C": "local_source_158913790855",
   "stepSplinePath": "local_source_158913790856",
   "func_80050430": "local_source_158913790857",
@@ -33594,7 +33592,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002F604",
+   "name": "drawFlatSprite",
    "vram": 2147677700,
    "size": 716,
    "status": "open"
@@ -35142,7 +35140,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004FC60",
+   "name": "followSplinePath",
    "vram": 2147810400,
    "size": 716,
    "status": "open"
@@ -43658,6 +43656,12 @@
    "kind": "func"
   },
   {
+   "name": "drawFlatSprite",
+   "address": 2147677700,
+   "size": 716,
+   "kind": "func"
+  },
+  {
    "name": "drawImageSprite",
    "address": 2147678416,
    "size": 752,
@@ -43889,6 +43893,12 @@
    "name": "applyActorArgs",
    "address": 2147808828,
    "size": 840,
+   "kind": "func"
+  },
+  {
+   "name": "followSplinePath",
+   "address": 2147810400,
+   "size": 716,
    "kind": "func"
   },
   {
@@ -46874,6 +46884,11 @@
    "source": "match"
   },
   {
+   "address": 2147516292,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2147516372,
    "type": "char[]",
    "source": "match"
@@ -47695,7 +47710,7 @@
   },
   {
    "address": 2148259528,
-   "type": "VtxW[]",
+   "type": "Vtx[]",
    "source": "match"
   },
   {
@@ -47805,7 +47820,7 @@
   },
   {
    "address": 2148837800,
-   "type": "Vec3i_812B4 *[]",
+   "type": "Pt *[]",
    "source": "match"
   },
   {

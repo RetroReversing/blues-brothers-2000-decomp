@@ -26,7 +26,7 @@ typedef struct Obj {
 s32 packDrawFlags(s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_80023D58(s32);
 void func_8002ADC8(s32);
-void func_8004FC60(Obj *, s32);
+void followSplinePath(Obj *, s32);
 void func_800741F8(void);
 void func_8007491C(Obj *);
 f32 sqrtf(f32);
@@ -47,7 +47,7 @@ void func_80074A28(Obj *o) {
         o->f0 = 0x123;
         o->f34 = 0x180;
         o->f3C = 0x180;
-        func_8004FC60(o, o->f70);
+        followSplinePath(o, o->f70);
     }
     dx = o->x - gCameraTarget->x;
     dx *= dx;
@@ -62,7 +62,7 @@ void func_80074A28(Obj *o) {
             D_800B83AC = 1;
             return;
         }
-        func_8004FC60(o, o->f70);
+        followSplinePath(o, o->f70);
         o->y = 15.0f;
     }
 }

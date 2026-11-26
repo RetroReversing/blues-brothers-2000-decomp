@@ -1,7 +1,7 @@
 s32 packDrawFlags(s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_800BD694;
 void func_8000DEB4(void);
-void func_8002F604(void);
+void drawFlatSprite(void);
 
 typedef struct {
     u8 pad0[0x58];
@@ -21,7 +21,7 @@ Obj *spawnPuffEffect(f32 *pos) {
     p = spawnEffectObj(0x101, pos[1], pos[2], pos[3]);
 g = D_800BD694;
 p->unk64 = 50;
-p->unk98 = func_8002F604;
+p->unk98 = drawFlatSprite;
 p->unk9C = func_8000DEB4;
 p->unk70 = 50;
 p->unk74 = 0;
