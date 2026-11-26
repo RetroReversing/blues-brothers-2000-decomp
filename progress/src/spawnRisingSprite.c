@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,13 +16,13 @@ s16 coss(u16);                                      /* extern */
 s32 packDrawFlags(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 void *spawnEffectObj(M2C_UNK, s32, s32, s32);        /* extern */
 s32 randomRange(M2C_UNK, M2C_UNK);                /* extern */
-M2C_UNK playSpatialSound(M2C_UNK, M2C_UNK, void *);    /* extern */
+M2C_UNK func_8002ADFC(M2C_UNK, M2C_UNK, void *);    /* extern */
 s16 sins(u16);                                      /* extern */
 extern s32 *gCameraTarget;
 extern s32 D_8014AB3C;
 extern s32 D_8014AB44;
 extern M2C_UNK drawImageSprite;
-extern M2C_UNK updateRisingSprite;
+extern M2C_UNK func_800677F8;
 typedef struct Obj {
     s32 id;
     f32 x;
@@ -55,7 +54,7 @@ typedef struct Obj {
     void *f98;
     void *f9C;
 } Obj;
-#define ANG (*(u16 *)((char *)arg0 + 0x12))
+#define OWNER_HEADING (*(u16 *)((char *)owner + 0x12))
 typedef struct Src {
     char pad0[0x30];
     f32 x;
@@ -63,26 +62,27 @@ typedef struct Src {
     f32 z;
 } Src;
 
-/* Spawns a rising sprite effect 250 units above the owner. Its position is the owner's position plus the attachment offset rotated by the owner's heading; arg1 selects the special variant. */ void *spawnRisingSprite(Obj *arg0, s32 arg1) {
+/* Spawns a rising sprite effect 250 units above the owner. Its position is the owner's position plus the attachment offset rotated by the owner's heading; special selects the variant with its own id and camera target. */
+void *spawnRisingSprite(Obj *owner, s32 special) {
     s32 srcPos[3];
     s32 rotPos[3];
     Obj *sprite;
     Src *src;
 
-    sprite = spawnEffectObj(1, (s32) arg0->x, (s32) (arg0->y + 250.0f), (s32) arg0->z);
+    sprite = spawnEffectObj(1, (s32) owner->x, (s32) (owner->y + 250.0f), (s32) owner->z);
     sprite->f64 = 0x3E8;
     sprite->f98 = &drawImageSprite;
-    src = (Src *) arg0->f8C;
+    src = (Src *) owner->f8C;
     srcPos[0] = (s32) src->x;
     srcPos[1] = (s32) src->y;
     srcPos[2] = (s32) (src->z + 150.0f);
-    rotPos[0] = ((srcPos[0] * coss(ANG)) >> 15) + ((srcPos[2] * sins(ANG)) >> 15);
-    rotPos[2] = -((srcPos[0] * sins(ANG)) >> 15) + ((srcPos[2] * coss(ANG)) >> 15);
+    rotPos[0] = ((srcPos[0] * coss(OWNER_HEADING)) >> 15) + ((srcPos[2] * sins(OWNER_HEADING)) >> 15);
+    rotPos[2] = -((srcPos[0] * sins(OWNER_HEADING)) >> 15) + ((srcPos[2] * coss(OWNER_HEADING)) >> 15);
     rotPos[1] = srcPos[1];
-    sprite->x = arg0->x + (f32) rotPos[0];
-    sprite->y = arg0->y + (f32) rotPos[1];
-    sprite->z = arg0->z + (f32) rotPos[2];
-    sprite->f9C = &updateRisingSprite;
+    sprite->x = owner->x + (f32) rotPos[0];
+    sprite->y = owner->y + (f32) rotPos[1];
+    sprite->z = owner->z + (f32) rotPos[2];
+    sprite->f9C = &func_800677F8;
     sprite->f70 = 0x64;
     sprite->f74 = 0;
     sprite->f78 = 0xFFFFFF;
@@ -92,12 +92,12 @@ typedef struct Src {
     sprite->f5C = 0xFF;
     sprite->f18 = 0xC000;
     sprite->f64 = 0xC8;
-    sprite->f10 = arg0->f10 + 0x8000;
+    sprite->f10 = owner->f10 + 0x8000;
     sprite->f84 = 3;
     sprite->f80 = -randomRange(0, 3);
-    sprite->f4C = arg0->f4C;
-    sprite->f54 = arg0->f54;
-    if (arg1 != 0) {
+    sprite->f4C = owner->f4C;
+    sprite->f54 = owner->f54;
+    if (special != 0) {
         sprite->id = 0x11F;
         sprite->f90 = 1;
         sprite->f60 = D_8014AB44;
@@ -108,6 +108,6 @@ typedef struct Src {
         sprite->f70 = 0x4B;
         sprite->f60 = D_8014AB3C;
     }
-    playSpatialSound(0xD5, 0x3E8, sprite);
+    func_8002ADFC(0xD5, 0x3E8, sprite);
     return sprite;
 }
