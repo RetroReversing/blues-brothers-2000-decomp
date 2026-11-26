@@ -1,6 +1,6 @@
 /* adapted from similar verified C in alSynNew in PENNY RACERS (matched), with its names changed by decompdecomp */
-/* identical to func_8008F9FC in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008F9FC in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to synthDriverInit in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to synthDriverInit in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3233,7 +3233,7 @@ typedef struct {
 
 } ALSynth;
 
-void    func_8008F9FC(ALSynth *s, ALSynConfig *config);
+void    synthDriverInit(ALSynth *s, ALSynConfig *config);
 void    alSynDelete(ALSynth *s);
 
 void    alSynAddPlayer(ALSynth *s, ALPlayer *client);
@@ -4231,14 +4231,12 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
 
 
 
-void func_8008F9FC(ALSynth *drvr, ALSynConfig *c)
+/* Initialises the audio synth driver from its config: sets the sample rate and voice counts, builds the aux and main buses, creates the physical voice pool and the param free list. */ void synthDriverInit(ALSynth *drvr, ALSynConfig *c)
 {
     s32         i;
-    ALVoice     *vv;
     PVoice      *pv;
-    ALVoice     *vvoices;
     PVoice      *pvoices;
-    ALHeap      *hp = c->heap;
+    ALHeap      *heap = c->heap;
     ALSave      *save;
     ALFilter    *sources;
     ALParam     *params;
@@ -4252,39 +4250,23 @@ void func_8008F9FC(ALSynth *drvr, ALSynConfig *c)
     drvr->maxOutSamples   = 160 ;
     drvr->dma             = (ALDMANew) c->dmaproc;
 
-    save = alHeapDBAlloc(0, 0,( hp ),(  1 ),(  sizeof(ALSave) )) ;
+    save = alHeapDBAlloc(0, 0,( heap ),(  1 ),(  sizeof(ALSave) )) ;
     alSaveNew(save);
     drvr->outputFilter = (ALFilter *)save;
 
-     
-
-
-
-    drvr->auxBus = alHeapDBAlloc(0, 0,( hp ),(  1 ),(  sizeof(ALAuxBus) )) ;
+    drvr->auxBus = alHeapDBAlloc(0, 0,( heap ),(  1 ),(  sizeof(ALAuxBus) )) ;
     drvr->maxAuxBusses = 1;
-    sources = alHeapDBAlloc(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
+    sources = alHeapDBAlloc(0, 0,( heap ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
     alAuxBusNew(drvr->auxBus, sources, c->maxPVoices);
 
-     
-
-
-    drvr->mainBus = alHeapDBAlloc(0, 0,( hp ),(  1 ),(  sizeof(ALMainBus) )) ;
-    sources = alHeapDBAlloc(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
+    drvr->mainBus = alHeapDBAlloc(0, 0,( heap ),(  1 ),(  sizeof(ALMainBus) )) ;
+    sources = alHeapDBAlloc(0, 0,( heap ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
     alMainBusNew(drvr->mainBus, sources, c->maxPVoices);
 
     if (c->fxType != 0 ){
-         
-
-
-        func_8008FCCC(drvr, 0, c, hp);
+        func_8008FCCC(drvr, 0, c, heap);
     } else
-         
-
-
     	func_8009AA20(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
-
-     
-
 
     drvr->pFreeList.next = 0;
     drvr->pFreeList.prev = 0;
@@ -4293,19 +4275,19 @@ void func_8008F9FC(ALSynth *drvr, ALSynConfig *c)
     drvr->pAllocList.next = 0;
     drvr->pAllocList.prev = 0;
 
-    pvoices = alHeapDBAlloc(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(PVoice) )) ;
+    pvoices = alHeapDBAlloc(0, 0,( heap ),(  c->maxPVoices ),(  sizeof(PVoice) )) ;
     for (i = 0; i < c->maxPVoices; i++) {
         pv = &pvoices[i];
         alLink((ALLink *)pv, &drvr->pFreeList);
         pv->vvoice = 0;
 
-        alLoadNew(&pv->decoder, drvr->dma, hp);
+        alLoadNew(&pv->decoder, drvr->dma, heap);
         alLoadParam(&pv->decoder, AL_FILTER_SET_SOURCE, 0);
 
-        alResampleNew(&pv->resampler, hp);
+        alResampleNew(&pv->resampler, heap);
         alResampleParam(&pv->resampler, AL_FILTER_SET_SOURCE, &pv->decoder);
 
-        alEnvmixerNew(&pv->envmixer, hp);
+        alEnvmixerNew(&pv->envmixer, heap);
         alEnvmixerParam(&pv->envmixer, AL_FILTER_SET_SOURCE, &pv->resampler);
 
         func_80099BDC(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
@@ -4315,10 +4297,7 @@ void func_8008F9FC(ALSynth *drvr, ALSynConfig *c)
 
     alSaveParam(save, AL_FILTER_SET_SOURCE, drvr->mainBus);
 
-     
-
-
-    params = alHeapDBAlloc(0, 0,( hp ),(  c->maxUpdates ),(  sizeof(ALParam) )) ;
+    params = alHeapDBAlloc(0, 0,( heap ),(  c->maxUpdates ),(  sizeof(ALParam) )) ;
     drvr->paramList = 0;
     for (i = 0; i < c->maxUpdates; i++) {
         paramPtr= &params[i];
@@ -4326,5 +4305,5 @@ void func_8008F9FC(ALSynth *drvr, ALSynConfig *c)
         drvr->paramList = paramPtr;
     }
 
-    drvr->heap = hp;
+    drvr->heap = heap;
 }

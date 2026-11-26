@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795700928.6764932,
- "revision": 5687,
+ "saved_at": 1795700949.246801,
+ "revision": 5689,
  "title": "BLUES BROTHERS 2000",
  "platform": "n64",
  "game": {
@@ -6839,7 +6839,7 @@
   },
   "591356:2148071932": {
    "vram": 2148071932,
-   "function": "func_8008F9FC",
+   "function": "synthDriverInit",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -14417,8 +14417,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp32"
-   ],
-   "timeout": 20
+   ]
   },
   "250720:2147731296": {
    "vram": 2147731296,
@@ -27217,10 +27216,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8008F9FC": {
+  "synthDriverInit": {
    "vram": 2148071932,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8008FCCC": {
    "vram": 2148072652,
@@ -40871,7 +40870,7 @@
    "status": "open"
   },
   {
-   "name": "func_8008F9FC",
+   "name": "synthDriverInit",
    "vram": 2148071932,
    "size": 720,
    "status": "open"
@@ -44326,6 +44325,12 @@
    "name": "playSeqChannelNote",
    "address": 2148065760,
    "size": 1124,
+   "kind": "func"
+  },
+  {
+   "name": "synthDriverInit",
+   "address": 2148071932,
+   "size": 720,
    "kind": "func"
   },
   {

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8008F9FC(s32, M2C_UNK);                /* extern */
+M2C_UNK synthDriverInit(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80090198(M2C_UNK);                     /* extern */
 extern s32 D_800BB530;
 extern s32 gFxSynth;
@@ -22,6 +22,6 @@ void func_8008F9A0(s32 arg0, M2C_UNK arg1) {
         D_800BB530 = arg0;
         func_80090198(arg1);
         gFxSynth = D_800BB530;
-        func_8008F9FC(D_800BB530, arg1);
+        synthDriverInit(D_800BB530, arg1);
     }
 }
