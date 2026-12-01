@@ -1,0 +1,30 @@
+#include "decompdecomp_sync_611b7aa17de2b4b021ea.h"
+#line 1 "func.c"
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK isPakFlagSet(s32);                         /* extern */
+M2C_UNK lockPakAccess();                            /* extern */
+M2C_UNK unlockPakAccess();                            /* extern */
+M2C_UNK osPfsIsPlug(M2C_UNK *, M2C_UNK *);          /* extern */
+extern M2C_UNK gPakFlags;
+extern M2C_UNK gPfsMesgQueue;
+
+/* Re-reads the controller pak plug state under the pak lock, then queries the status bit for the given slot (the result is not used here). */ /* Re-reads the controller pak plug state under the pak lock, then checks the status bit for the given slot. */ void func_800261D4(s32 slot) {
+    lockPakAccess();
+    osPfsIsPlug(&gPfsMesgQueue, &gPakFlags);
+    unlockPakAccess();
+    isPakFlagSet(slot);
+}
+
