@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 typedef struct { u32 w0; u32 w1; } Gfx;
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 
 /* Appends an F3D set-primitive-color command (0xFA) with RGBA packed into the second word to the display list. */ void func_80027060(s32 red, s32 green, s32 blue, s32 alpha) {
     Gfx *cmd;
 
-    cmd = D_80177E18++;
+    cmd = gDlCursor++;
     cmd->w0 = 0xFA000000;
     cmd->w1 = (u32) ((red << 0x18) | ((green & 0xFF) << 0x10) | ((blue & 0xFF) << 8) | (alpha & 0xFF));
 }

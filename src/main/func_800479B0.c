@@ -11,7 +11,7 @@ typedef struct {
     s16 pad6;
     Lights7 bufs[2];
 } LightState;
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 extern s32 gLightBufToggle;
 extern s32 D_800B9EB8;
 extern u8 D_800B7680[];
@@ -39,21 +39,21 @@ extern u8 D_800B7680[];
     if (lights->count > 0) {
         numLights = lights->count;
     }
-    lightCountCmd = D_80177E18++;
+    lightCountCmd = gDlCursor++;
     lightCountCmd->w0 = 0xDB020000;
     lightCountCmd->w1 = numLights * 24;
     if (lights->count > 0) {
         for (i = 0; i < lights->count; i++) {
-            lightCmd = D_80177E18++;
+            lightCmd = gDlCursor++;
             lightCmd->w0 = 0xDC08000A | ((((i + 1) * 3 + 3) & 0xFF) << 8);
             lightCmd->w1 = (u32) &lights->bufs[D_800B9EB8].l[i];
         }
     } else {
-        defaultLightCmd = D_80177E18++;
+        defaultLightCmd = gDlCursor++;
         defaultLightCmd->w0 = 0xDC08060A;
         defaultLightCmd->w1 = (u32) D_800B7680;
     }
-    ambientCmd = D_80177E18++;
+    ambientCmd = gDlCursor++;
     ambientCmd->w0 = 0xDC08000A | ((((numLights + 1) * 3 + 3) & 0xFF) << 8);
     ambientCmd->w1 = (u32) &lights->bufs[D_800B9EB8].a;
 }

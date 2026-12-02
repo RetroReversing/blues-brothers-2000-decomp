@@ -57,7 +57,7 @@ void loadTexture(s32, void *, s32, s32);
 void debugPrintf(char *);
 extern char D_80001230[];
 extern Vtx30600 spriteVerts[];
-extern GfxW30600 *D_80177E18;
+extern GfxW30600 *gDlCursor;
 
 /* Draws a ring-shaped effect around an object: loads its texture, builds a cylinder of vertices and quads, and submits it to the display list. */
 s32 func_80030600(Obj30600 *obj) {
@@ -97,7 +97,7 @@ s32 func_80030600(Obj30600 *obj) {
         return 0;
     }
     {
-        GfxW30600 *_g = D_80177E18++;
+        GfxW30600 *_g = gDlCursor++;
         _g->w0 = 0xE7000000;
         _g->w1 = 0;
     }
@@ -156,17 +156,17 @@ s32 func_80030600(Obj30600 *obj) {
         t += texStep;
     }
     {
-        GfxW30600 *_g = D_80177E18++;
+        GfxW30600 *_g = gDlCursor++;
         _g->w0 = 0x01000000 | ((segments * 2 + 2) << 12) | ((segments * 2 + 2) << 1);
         _g->w1 = (u32)&spriteVerts[vtxBase];
     }
     for (i = 0; i < segments * 2; i += 2) {
-        QUAD(D_80177E18++, i, i + 1, i + 3, i + 2, i);
-        QUAD(D_80177E18++, i, i + 2, i + 3, i + 1, i);
+        QUAD(gDlCursor++, i, i + 1, i + 3, i + 2, i);
+        QUAD(gDlCursor++, i, i + 2, i + 3, i + 1, i);
     }
     bumpVertexCount(vtxIdx - vtxBase);
     {
-        GfxW30600 *_g = D_80177E18++;
+        GfxW30600 *_g = gDlCursor++;
         _g->w0 = 0xE7000000;
         _g->w1 = 0;
     }

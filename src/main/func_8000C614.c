@@ -25,7 +25,7 @@ extern M2C_UNK D_80000478;
 extern M2C_UNK D_8000047C;
 extern s32 gPauseMenuActive;
 extern void *gPlayerActor;
-extern void *D_80177E18;
+extern void *gDlCursor;
 extern M2C_UNK updatePlayerControl;
 
 /* Shows the "too many objects" warning while the camera target is in play and the pause menu is closed: fades in over the timer, then draws the object counts. */ void func_8000C614(void *obj) {
@@ -59,7 +59,7 @@ extern M2C_UNK updatePlayerControl;
             drawText(buf);
             drawMessage(0x34);
         }
-        dlNext = D_80177E18; dl = dlNext; dlNext = (s8 *) dlNext + 8; D_80177E18 = dlNext;
+        dlNext = gDlCursor; dl = dlNext; dlNext = (s8 *) dlNext + 8; gDlCursor = dlNext;
         M2C_FIELD(dl, s32 *, 0) = 0xE7000000;
         M2C_FIELD(dl, s32 *, 4) = 0;
     }

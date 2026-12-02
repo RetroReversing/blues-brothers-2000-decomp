@@ -35,9 +35,12 @@ s16 fixedSin(u16);
 void releaseSoundObject(void *);
 extern Obj *gCameraRig;
 extern Obj *gPlayerActor;
-extern s32 D_800B2B60[];
+extern s32 sSoundChannelMaxVol[];
 
-void func_8002AFFC(Snd *o)
+/* Positional sound update: attenuates volume and sets stereo pan from the sound's
+ * distance and bearing relative to the camera, then sends the audio update. Once
+ * the listener leaves range the sound fades out and is released. */
+void func_8002AFFC(Snd *snd)
 {
     s32 ang;
     s32 dist;
@@ -47,15 +50,15 @@ void func_8002AFFC(Snd *o)
     s32 ch;
     s32 t;
 
-    o->unk68 = -1;
-    o->cb = (void *)releaseSoundObject;
-    ang = atan2S16(gCameraRig->x - o->x, gCameraRig->z - o->z);
-    dx = gPlayerActor->x - o->x;
-    dy = gPlayerActor->y - o->y;
-    dz = gPlayerActor->z - o->z;
+    snd->unk68 = -1;
+    snd->cb = (void *)releaseSoundObject;
+    ang = atan2S16(gCameraRig->x - snd->x, gCameraRig->z - snd->z);
+    dx = gPlayerActor->x - snd->x;
+    dy = gPlayerActor->y - snd->y;
+    dz = gPlayerActor->z - snd->z;
     dist = isqrtS32(dx * dx + dy * dy + dz * dz);
-    if (dist < o->range) {
-        o->active = 1;
+    if (dist < snd->range) {
+        snd->active = 1;
         pan = 0x80 - (fixedSin(gCameraRig->unk12 - ang) >> 8);
         if (pan < 0) {
             pan = 0;
@@ -63,24 +66,23 @@ void func_8002AFFC(Snd *o)
         if (pan > 256) {
             pan = 256;
         }
-        vol = ((o->range - dist) << 7) / o->range;
-        ch = o->ch;
-        o->unk84 = 0x80 - vol;
-        o->unk88 = 0;
-        o->pan = pan;
-        o->vol = ((o->range - dist) << 7) / o->range;
-        o->unk94 = ch;
-        t = D_800B2B60[ch] < o->vol;
+        vol = ((snd->range - dist) << 7) / snd->range;
+        ch = snd->ch;
+        snd->unk84 = 0x80 - vol;
+        snd->unk88 = 0;
+        snd->pan = pan;
+        snd->vol = ((snd->range - dist) << 7) / snd->range;
+        snd->unk94 = ch;
+        t = sSoundChannelMaxVol[ch] < snd->vol;
         if (t) {
-            o->vol = D_800B2B60[ch];
+            snd->vol = sSoundChannelMaxVol[ch];
         }
-        sendAudioCommand(0x11, o);
-    } else if (o->active != 0) {
-        o->unk94 = -1;
-        t = o->unk70 * 100;
-        o->unk64 = t;
-        sendAudioCommand(0x11, o);
-        o->active = 0;
+        sendAudioCommand(0x11, snd);
+    } else if (snd->active != 0) {
+        snd->unk94 = -1;
+        t = snd->unk70 * 100;
+        snd->unk64 = t;
+        sendAudioCommand(0x11, snd);
+        snd->active = 0;
     }
 }
-

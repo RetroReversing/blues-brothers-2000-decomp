@@ -45,7 +45,7 @@ extern s32 D_800B75F8;
 extern s32 D_800B9EB8;
 extern s32 D_801403B0;
 extern f32 gGroundHeight[];
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 extern s32 D_800B74F8;
 extern s32 gCollisionHitCount;
 extern ShadowTri gCollisionHits[];
@@ -53,7 +53,7 @@ extern ModelVtx *gObjVertBases[];
 extern u16 *gObjTriLists[];
 extern Vtx D_801403C0[][30];
 
-void func_80046310(f32 *pos, f32 size, s32 flags) {
+/* Draws a blob shadow on the ground under a point: projects the nearby ground triangles into the shadow texture's UVs and fades them with height above the ground. */ void func_80046310(f32 *pos, f32 size, s32 flags) {
     f32 a[3];
     f32 b[3];
     f32 d[3];
@@ -113,99 +113,99 @@ void func_80046310(f32 *pos, f32 size, s32 flags) {
         }
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xE7000000;
         _g->w1 = 0;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xD9D0F9FA;
         _g->w1 = 0;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xD9FFFFFF;
         _g->w1 = 0x200405;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xE3000C00;
         _g->w1 = 0x80000;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xD7000002;
         _g->w1 = 0xFFFFFFFF;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xE3000A01;
         _g->w1 = 0;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xD9F0FFFF;
         _g->w1 = 0;
     }
     if (!(flags & 1)) {
         {
-            Gfx *_g = D_80177E18++;
+            Gfx *_g = gDlCursor++;
             _g->w0 = 0xE200001C;
             _g->w1 = 0x504E50;
         }
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xFC121824;
         _g->w1 = 0xFF33FFFF;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xE2001E01;
         _g->w1 = 1;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xF9000000;
         _g->w1 = 0x8080800A;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xE3001001;
         _g->w1 = 0;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xFD900000;
         _g->w1 = (u32) &D_800B74F8;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xF5900000;
         _g->w1 = 0x07080200;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xE6000000;
         _g->w1 = 0;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xF3000000;
         _g->w1 = 0x0707F400;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xE7000000;
         _g->w1 = 0;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xF5880400;
         _g->w1 = 0x80200;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xF2000000;
         _g->w1 = 0x3C03C;
     }
@@ -222,7 +222,7 @@ void func_80046310(f32 *pos, f32 size, s32 flags) {
             yfl = gGroundHeight[0] - last->y;
             verts = gObjVertBases[last->model];
             {
-                Gfx *_g = D_80177E18++;
+                Gfx *_g = gDlCursor++;
                 _g->w0 = 0xDA380003;
                 _g->w1 = last->dl + 0x80000000;
             }
@@ -299,34 +299,34 @@ void func_80046310(f32 *pos, f32 size, s32 flags) {
             D_801403C0[D_800B9EB8][D_801403B0 + k].cn[3] = (u32) (al[k] * 120.0);
         }
         {
-            Gfx *_g = D_80177E18++;
+            Gfx *_g = gDlCursor++;
             _g->w0 = 0x01003006;
             _g->w1 = (u32) &D_801403C0[D_800B9EB8][D_801403B0];
         }
         {
-            Gfx *_g = D_80177E18++;
+            Gfx *_g = gDlCursor++;
             _g->w0 = 0x05000402;
             _g->w1 = 0;
         }
         D_801403B0 += 3;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xE7000000;
         _g->w1 = 0;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xFA000000;
         _g->w1 = 0;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xE3000A01;
         _g->w1 = 0;
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xD7000002;
         _g->w1 = 0x80008000;
     }

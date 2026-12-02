@@ -95,7 +95,7 @@ extern s32 gObjTriCounts[];
 extern s32 gImageEffectAssets[];
 extern s32 sceneNodeTypes[];
 extern Mtx *sceneNodeMtxs[];
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 
 /* Draws one image-effect object: culls it by distance and view depth, sets its render state and fade, updates its animation, and appends its bone matrices and display list to the frame. */
 void func_80041D18(Obj *obj) {
@@ -141,7 +141,7 @@ void func_80041D18(Obj *obj) {
         setDrawMode(drawFlags);
         gfxSetPrimColor(0xFF, 0xFF, 0xFF, alpha);
         {
-            Gfx *_g = D_80177E18++;
+            Gfx *_g = gDlCursor++;
             _g->w0 = 0xFC40B281;
             _g->w1 = 0xFF67FFFF;
         }
@@ -154,7 +154,7 @@ void func_80041D18(Obj *obj) {
             setDrawMode(drawFlags);
             gfxSetPrimColor(0xFF, 0xFF, 0xFF, alpha);
             {
-                Gfx *_g = D_80177E18++;
+                Gfx *_g = gDlCursor++;
                 _g->w0 = 0xFC40B281;
                 _g->w1 = 0xFF67FFFF;
             }
@@ -164,7 +164,7 @@ void func_80041D18(Obj *obj) {
             setDrawMode(drawFlags);
             gfxSetPrimColor(0xFF, 0xFF, 0xFF, obj->unkF0);
             {
-                Gfx *_g = D_80177E18++;
+                Gfx *_g = gDlCursor++;
                 _g->w0 = 0xFC35426A;
                 _g->w1 = 0x1184FE7F;
             }
@@ -234,7 +234,7 @@ void func_80041D18(Obj *obj) {
         guMtxCatL(&boneMtxs[boneCount * D_800B9EB8 + i], &viewMtx, &boneMtxs[boneCount * D_800B9EB8 + i]);
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xDB060004;
         _g->w1 = (u32)&boneMtxs[boneCount * D_800B9EB8] + 0x80000000;
     }
@@ -242,7 +242,7 @@ void func_80041D18(Obj *obj) {
         buildLightDisplayList(obj->unkE8);
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xDE000000;
         _g->w1 = obj->unkE4;
     }

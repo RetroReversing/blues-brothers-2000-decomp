@@ -92,7 +92,7 @@ extern s32 gObjTriCounts[];
 extern s32 gImageEffectAssets[];
 extern s32 sceneNodeTypes[];
 extern Mtx *sceneNodeMtxs[];
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 
 /* Draws one actor model: culls it against the camera range and view frustum, sets its render state and fade or flash colour, updates its animation, and appends its bone matrices and display list to the frame. */
 void func_800414D0(Obj *actor) {
@@ -145,7 +145,7 @@ void func_800414D0(Obj *actor) {
         setDrawMode(drawFlags);
         gfxSetPrimColor(0xFF, 0xFF, 0xFF, alpha);
         {
-            Gfx *_g = D_80177E18++;
+            Gfx *_g = gDlCursor++;
             _g->w0 = 0xFC40B281;
             _g->w1 = 0xFF67FFFF;
         }
@@ -158,7 +158,7 @@ void func_800414D0(Obj *actor) {
             setDrawMode(drawFlags);
             gfxSetPrimColor(0xFF, 0xFF, 0xFF, alpha);
             {
-                Gfx *_g = D_80177E18++;
+                Gfx *_g = gDlCursor++;
                 _g->w0 = 0xFC40B281;
                 _g->w1 = 0xFF67FFFF;
             }
@@ -166,7 +166,7 @@ void func_800414D0(Obj *actor) {
             drawFlags = packDrawFlags(1, 1, 2, 3, 0, 0, 1, 0);
             actor->unk68 = 3;
             {
-                Gfx *_g = D_80177E18++;
+                Gfx *_g = gDlCursor++;
                 _g->w0 = 0xE3000A01;
                 _g->w1 = 0;
             }
@@ -183,7 +183,7 @@ void func_800414D0(Obj *actor) {
                 gfxSetPrimColor(0xFF, 0xFF, 0xFF, actor->unkF0);
             }
             {
-                Gfx *_g = D_80177E18++;
+                Gfx *_g = gDlCursor++;
                 _g->w0 = 0xFC35426A;
                 _g->w1 = 0x1184FE7F;
             }
@@ -253,7 +253,7 @@ void func_800414D0(Obj *actor) {
         guMtxCatL(&boneMtxs[boneCount * D_800B9EB8 + i], &mtx, &boneMtxs[boneCount * D_800B9EB8 + i]);
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xDB060004;
         _g->w1 = (u32)&boneMtxs[boneCount * D_800B9EB8] + 0x80000000;
     }
@@ -261,7 +261,7 @@ void func_800414D0(Obj *actor) {
         buildLightDisplayList(actor->unkE8);
     }
     {
-        Gfx *_g = D_80177E18++;
+        Gfx *_g = gDlCursor++;
         _g->w0 = 0xDE000000;
         _g->w1 = actor->unkE4;
     }

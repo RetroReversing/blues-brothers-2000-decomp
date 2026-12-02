@@ -31,7 +31,7 @@ extern s32 D_801183E0;
 extern u8 D_801183F8[];
 extern u8 D_8011CAB0[];
 extern u8 gAudioMsgQueue[];
-extern s32 D_800B2B60[];
+extern s32 sSoundChannelMaxVol[];
 extern s32 D_800B2ED0[];
 extern s32 D_800B3818;
 extern s32 D_800B381C;
@@ -142,7 +142,7 @@ void emptyAudioTickHook(void);
         case 8:
             if (arg < 0xDC) {
                 setSoundBankValue(D_801078C0);
-                voiceHandle = playVoiceClip(arg, D_800B2B60[arg], D_801078B4, 0, -1);
+                voiceHandle = playVoiceClip(arg, sSoundChannelMaxVol[arg], D_801078B4, 0, -1);
                 setVoiceVolumeById(voiceHandle, D_800B2ED0[cameraGetMode()]);
                 if (arg == 3) {
                     D_800B3830 = voiceHandle;

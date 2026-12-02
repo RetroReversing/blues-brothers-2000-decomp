@@ -91,7 +91,7 @@ void emptyInitHook(s32);
 void sendAudioCommand(s32, s32);
 void syncActorPrevPos(Actor_C874 *);
 void setScreenFade(s32, s32);
-void func_80034E40(s32);
+void initPlayerCamera(s32);
 void loadLevelAssets(s32);
 void setCamSnapPoint(Actor_C874 *, s32);
 void setCameraRangeForMode(void);
@@ -242,7 +242,7 @@ void renderActorModel(void);
     }
     gPauseAllowed = 1;
     gFrameScale = 0;
-    func_80034E40(gCameraRig);
+    initPlayerCamera(gCameraRig);
     D_8013FFBC = 0;
     gGameState->unkC0 = 0;
     gGameState->unk9C = (void *)level->unk28;

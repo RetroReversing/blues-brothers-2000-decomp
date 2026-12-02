@@ -26,7 +26,7 @@ void gfxSetPrimColor(s32, s32, s32, s32);
 void setRenderState(s32);
 void mtxIdentity3(void *);
 extern s32 gWaveTextDrawFlags;
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 
 /* Moves the object by its velocity, culls it when it is outside its range, then emits its draw commands. */
 s32 func_8001F9A8(Obj *obj) {
@@ -48,7 +48,7 @@ s32 func_8001F9A8(Obj *obj) {
     }
     setSpriteRenderState(obj);
     if (gWaveTextDrawFlags == 1) {
-        GfxW *_g = (GfxW *)(D_80177E18++);
+        GfxW *_g = (GfxW *)(gDlCursor++);
         _g->w0 = 0xFC1217FF;
         _g->w1 = 0xFFFFFE38;
         gfxSetPrimColor(0xFF, 0xFF, 0xFF, 0x80);
@@ -58,17 +58,17 @@ s32 func_8001F9A8(Obj *obj) {
     {
         s32 x = obj->posX;
         s32 y = obj->posY;
-        GfxW *_g = (GfxW *)(D_80177E18++);
+        GfxW *_g = (GfxW *)(gDlCursor++);
         _g->w0 = 0xF2000000 | ((x & 0xFFF) << 12) | (y & 0xFFF);
         _g->w1 = (((x + 0x20) & 0xFFF) << 12) | ((y + 0x20) & 0xFFF);
     }
     {
-        GfxW *_g = (GfxW *)(D_80177E18++);
+        GfxW *_g = (GfxW *)(gDlCursor++);
         _g->w0 = 0xDE000000;
         _g->w1 = obj->dlPtr;
     }
     {
-        GfxW *_g = (GfxW *)(D_80177E18++);
+        GfxW *_g = (GfxW *)(gDlCursor++);
         _g->w0 = 0xE7000000;
         _g->w1 = 0;
     }

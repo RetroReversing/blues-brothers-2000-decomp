@@ -21,9 +21,9 @@ extern s32 gTextWaveTime;
 extern s32 D_80107650;
 extern s32 gTextPenX;
 extern s32 gTextPenY;
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 
-#define GFX(a, b) { Gfx *_g = D_80177E18++; _g->w0 = (a); _g->w1 = (b); }
+#define GFX(a, b) { Gfx *_g = gDlCursor++; _g->w0 = (a); _g->w1 = (b); }
 
 /* Draws one font character (or an icon for { ~ }) at the text pen and moves the pen right. */ void func_800289BC(s32 code, s32 isFirst)
 {

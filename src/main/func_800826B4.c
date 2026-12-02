@@ -37,7 +37,7 @@ s32 randomRange(s32 arg0, s32 arg1);
 void sendAudioCommand(s32, s32);
 void actorSetAnim(s32 arg0, s32 arg1, s32 arg2);
 void spawnComboEffect(s32);
-void func_80082990(void);
+void stepComboBeat(void);
 void tallyComboRound(void);
 void stepSplineActorPath(void);
 
@@ -54,7 +54,7 @@ void func_800826B4(Unk800826B4 *comboActor) {
         return;
     }
     latchCameraRigFields();
-    comboActor->unk9C = func_80082990;
+    comboActor->unk9C = stepComboBeat;
     if (gComboSlots[1].unk4 == gComboSlots[0].unk4) {
         if (randomRange(0, 100) >= 51) {
             gComboSlots[1].unk4++;

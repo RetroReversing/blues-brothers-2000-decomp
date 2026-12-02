@@ -21,7 +21,7 @@ extern s32 gCamSpeedScale;
 extern s32 D_800BD114;
 extern s32 D_800F7910[];
 extern s32 gObjTriCounts[];
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 
 typedef struct Act {
     char pad0[0x10];
@@ -89,7 +89,7 @@ s32 func_8001F5A4(Act *self) {
     setSpriteRenderState(self);
     gfxSetPrimColor(r, g, b, 0xFF);
     {
-        Gfx *g1 = D_80177E18++;
+        Gfx *g1 = gDlCursor++;
         g1->w1 = -0x805;
         g1->w0 = 0xFC11FE23;
     }
@@ -112,12 +112,12 @@ s32 func_8001F5A4(Act *self) {
         buildLightDisplayList(self->fE8);
     }
     {
-        Gfx *g2 = D_80177E18++;
+        Gfx *g2 = gDlCursor++;
         g2->w0 = 0xDE000000;
         g2->w1 = self->fE4;
     }
     {
-        Gfx *g3 = D_80177E18++;
+        Gfx *g3 = gDlCursor++;
         g3->w0 = 0xE7000000;
         g3->w1 = 0;
     }

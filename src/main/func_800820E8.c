@@ -25,7 +25,7 @@ extern s32 gComboWinCount;
 extern s32 gPauseMenuActive;
 extern s32 gComboBeat;
 typedef struct { u32 w0, w1; } GfxW;
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 
 Unk800820E8_fp *getComboSequence(s32, s32, s32);
 void setTextColor(s32, s32, s32, s32);
@@ -85,7 +85,7 @@ void func_800820E8(Unk800820E8 *meter) {
     setTextColor(colorR, colorG, colorB, alphaFade);
     drawImageIfValid(loadSoundEffect(0x20A), scale * (slotSpacing + baseX - 15), scale * (baseY - 6), 0);
     {
-        GfxW *gp = D_80177E18++;
+        GfxW *gp = gDlCursor++;
         gp->w0 = 0xE7000000;
         gp->w1 = 0;
     }

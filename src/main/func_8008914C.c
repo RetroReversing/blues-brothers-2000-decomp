@@ -40,7 +40,7 @@ typedef struct {
 #define GPACK_RGBA5551(r, g, b, a) ((((r) << 8) & 0xf800) | (((g) << 3) & 0x7c0) | (((b) >> 2) & 0x3e) | ((a) & 0x1))
 #define GPACK_ZDZ(z, dz) ((z) << 2 | (dz))
 
-void func_8001EBF4(s32);
+void resetFrameRenderState(s32);
 u32 osVirtualToPhysical(void *);
 void buildLightDisplayList(s32);
 s32 randomRange(s32, s32);
@@ -64,7 +64,7 @@ extern s32 gCrashSparkEffect;
 extern s32 D_80176728;
 extern s32 D_80176DB0;
 extern s32 D_801771C0;
-extern GfxW914C *D_80177E18;
+extern GfxW914C *gDlCursor;
 extern s32 gLightBufToggle;
 extern GfxW914C D_80177E58[];
 extern GfxW914C *gFrameDlStart;
@@ -82,53 +82,53 @@ void func_8008914C(s32 partialClear) {
     s32 one;
 
     D_80178238 = D_80177E58;
-    func_8001EBF4(D_800B9EB8);
+    resetFrameRenderState(D_800B9EB8);
     frame = D_800B9EB8;
     D_800B9EB8 = frame ^ 1;
     gFrameDlStart = gFrameBuffers[frame];
     D_80176728 = gFrameBufferLimits[frame];
-    D_80177E18 = gFrameDlStart;
-    gSPSegment(D_80177E18++, 0, 0);
-    gSPSegment(D_80177E18++, 1, osVirtualToPhysical(D_80178244));
+    gDlCursor = gFrameDlStart;
+    gSPSegment(gDlCursor++, 0, 0);
+    gSPSegment(gDlCursor++, 1, osVirtualToPhysical(D_80178244));
     gLightBufToggle = 1;
     one = 1;
-    gDPPipelineMode(D_80177E18++, 0);
-    gSPViewport(D_80177E18++, &viewportDims);
-    gSPDisplayList(D_80177E18++, D_800AC330);
-    gSPDisplayList(D_80177E18++, D_800AC2F8);
+    gDPPipelineMode(gDlCursor++, 0);
+    gSPViewport(gDlCursor++, &viewportDims);
+    gSPDisplayList(gDlCursor++, D_800AC330);
+    gSPDisplayList(gDlCursor++, D_800AC2F8);
     buildLightDisplayList(gCrashSparkEffect);
     D_800B9EF0.vtrans[0] = (gScreenWidth << one) + randomRange(-6, 6);
     D_800B9EF0.vtrans[1] = (gScreenHeight << one) + randomRange(-6, 6);
     if (D_80140228 != 0) {
-        gSPViewport(D_80177E18++, &D_800B9EF0);
+        gSPViewport(gDlCursor++, &D_800B9EF0);
     }
-    gSPClipRatio(D_80177E18++, 2);
-    gDPSetScissor(D_80177E18++, 0, 0, 0, gScreenWidth, gScreenHeight);
-    gSPSetGeometryMode(D_80177E18++, 1);
-    gDPSetTextureFilter(D_80177E18++, 0);
-    gDPLoadTLUT_pal256(D_80177E18++, D_800B9C84);
+    gSPClipRatio(gDlCursor++, 2);
+    gDPSetScissor(gDlCursor++, 0, 0, 0, gScreenWidth, gScreenHeight);
+    gSPSetGeometryMode(gDlCursor++, 1);
+    gDPSetTextureFilter(gDlCursor++, 0);
+    gDPLoadTLUT_pal256(gDlCursor++, D_800B9C84);
     zBufferAddr = 0x200000 - gScreenWidth * gScreenHeight * 2;
-    gDPSetDepthImage(D_80177E18++, zBufferAddr);
-    gDPSetCycleType(D_80177E18++, 0x300000);
-    gDPSetColorImage(D_80177E18++, 0, 2, gScreenWidth, zBufferAddr);
-    gDPSetFillColor(D_80177E18++, GPACK_ZDZ(0x3FFF, 0) << 16 | GPACK_ZDZ(0x3FFF, 0));
-    gDPFillRectangle(D_80177E18++, 0, 0, gScreenWidth - 1, gScreenHeight - 1);
-    gDPPipeSync(D_80177E18++);
-    gDPSetCycleType(D_80177E18++, 0x300000);
-    gDPSetColorImage(D_80177E18++, 0, 2, gScreenWidth, gFramebuffers[gFramebufferIdx] + 0x80000000);
+    gDPSetDepthImage(gDlCursor++, zBufferAddr);
+    gDPSetCycleType(gDlCursor++, 0x300000);
+    gDPSetColorImage(gDlCursor++, 0, 2, gScreenWidth, zBufferAddr);
+    gDPSetFillColor(gDlCursor++, GPACK_ZDZ(0x3FFF, 0) << 16 | GPACK_ZDZ(0x3FFF, 0));
+    gDPFillRectangle(gDlCursor++, 0, 0, gScreenWidth - 1, gScreenHeight - 1);
+    gDPPipeSync(gDlCursor++);
+    gDPSetCycleType(gDlCursor++, 0x300000);
+    gDPSetColorImage(gDlCursor++, 0, 2, gScreenWidth, gFramebuffers[gFramebufferIdx] + 0x80000000);
     D_801771C0 = GPACK_RGBA5551(gFogRed, gFogGreen, gFogBlue, 1) << 16 | GPACK_RGBA5551(gFogRed, gFogGreen, gFogBlue, 1);
-    gDPSetFillColor(D_80177E18++, D_801771C0);
+    gDPSetFillColor(gDlCursor++, D_801771C0);
     if (partialClear == 0) {
         if (D_800B9C70 != 0) {
-            gDPFillRectangle(D_80177E18++, 0, 0, gScreenWidth - 1, gScreenHeight - 1);
+            gDPFillRectangle(gDlCursor++, 0, 0, gScreenWidth - 1, gScreenHeight - 1);
         }
     } else {
-        gDPFillRectangle(D_80177E18++, 20, 10, gScreenWidth - 20, gScreenHeight / 4);
+        gDPFillRectangle(gDlCursor++, 20, 10, gScreenWidth - 20, gScreenHeight / 4);
     }
     D_80178178 = 0xFF;
     D_80176DB0 = 0xFF;
     D_80178288 = 0xFF;
-    gDPPipeSync(D_80177E18++);
-    gDPSetCycleType(D_80177E18++, 0);
+    gDPPipeSync(gDlCursor++);
+    gDPSetCycleType(gDlCursor++, 0);
 }
 

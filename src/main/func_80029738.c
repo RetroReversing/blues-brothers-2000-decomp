@@ -18,7 +18,7 @@ typedef struct {
     u8 pixels[1];
 } Image;
 
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 extern s32 gTextPenY;
 
 void dlAppendStateCmds(s32);
@@ -27,7 +27,7 @@ s32 packDrawFlags(s32, s32, s32, s32, s32, s32, s32, s32);
 void setRenderState(s32);
 void appendRdpSyncAndMode(void);
 
-#define G(a, b) { Gfx *_g = (Gfx *)(D_80177E18++); _g->words.w0 = (a); _g->words.w1 = (b); }
+#define G(a, b) { Gfx *_g = (Gfx *)(gDlCursor++); _g->words.w0 = (a); _g->words.w1 = (b); }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define TXL2WORDS(txls, b_txl) MAX(1, ((txls) * (b_txl) / 8))
 #define CALC_DXT(width, b_txl) (((1 << 11) + TXL2WORDS(width, b_txl) - 1) / TXL2WORDS(width, b_txl))

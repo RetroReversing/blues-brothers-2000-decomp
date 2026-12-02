@@ -35,9 +35,9 @@ s16 fixedSin(u16);
 s16 fixedCos(u16);
 
 extern Vtx gImageVtx[];
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 
-#define GFX(a, b) { GfxW *_g = D_80177E18++; _g->w0 = (a); _g->w1 = (b); }
+#define GFX(a, b) { GfxW *_g = gDlCursor++; _g->w0 = (a); _g->w1 = (b); }
 
 /* Draws a full-screen texture (img) as a rotating quad whose rotation and texture
    coordinates depend on zoom. Appends the RDP commands to the display list. */

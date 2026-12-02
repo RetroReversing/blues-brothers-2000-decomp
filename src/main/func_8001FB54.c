@@ -24,7 +24,7 @@ void buildRotMatrix(void *, void *, s32);
 void gfxSetPrimColor(s32, s32, s32, s32);
 void setRenderState(s32);
 void mtxIdentity3(void *);
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 
 /* Draw callback for an image effect: hidden once its radius is smaller than its extents, otherwise emits the sprite display list and advances its position */
 s32 func_8001FB54(Obj *effect) {
@@ -47,7 +47,7 @@ s32 func_8001FB54(Obj *effect) {
     setSpriteRenderState(effect);
     gfxSetPrimColor(0xFF, 0xFF, 0xFF, effect->x5C);
     {
-        GfxW *_g = D_80177E18++;
+        GfxW *_g = gDlCursor++;
         _g->w0 = 0xFC30B261;
         _g->w1 = 0xFF67FFFF;
     }
@@ -56,19 +56,19 @@ s32 func_8001FB54(Obj *effect) {
     posX = effect->x7C;
     posY = effect->x80;
     {
-        GfxW *_g = D_80177E18++;
+        GfxW *_g = gDlCursor++;
         _g->w0 = 0xF2000000 | ((posX & 0xFFF) << 12) | (posY & 0xFFF);
         _g->w1 = (((posX + 0x20) & 0xFFF) << 12) | ((posY + 0x20) & 0xFFF);
     }
     effect->x7C += effect->x74;
     effect->x80 += effect->x78;
     {
-        GfxW *_g = D_80177E18++;
+        GfxW *_g = gDlCursor++;
         _g->w0 = 0xDE000000;
         _g->w1 = effect->xE4;
     }
     {
-        GfxW *_g = D_80177E18++;
+        GfxW *_g = gDlCursor++;
         _g->w0 = 0xE7000000;
         _g->w1 = 0;
     }

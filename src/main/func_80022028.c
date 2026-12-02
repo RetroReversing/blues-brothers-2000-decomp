@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 void *spawnEffectObj(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 loadSoundEffect(M2C_UNK);                         /* extern */
 extern M2C_UNK updateParticleEmitter;
-extern M2C_UNK func_80021818;
+extern M2C_UNK drawSpriteEmitter;
 
 /* Spawns a trail emitter effect and loads its sound. Uses the given parameter block when present, otherwise default trail settings. */ void *func_80022028(void *params) {
     void *emitter;
 
     emitter = spawnEffectObj(0x101, 0, 0, 0);
-    M2C_FIELD(emitter, M2C_UNK **, 0x98) = &func_80021818;
+    M2C_FIELD(emitter, M2C_UNK **, 0x98) = &drawSpriteEmitter;
     M2C_FIELD(emitter, s32 *, 0x60) = loadSoundEffect(0x209);
     M2C_FIELD(emitter, M2C_UNK **, 0x9C) = &updateParticleEmitter;
     M2C_FIELD(emitter, s32 *, 0x88) = 0;

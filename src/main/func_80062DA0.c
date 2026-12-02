@@ -20,14 +20,14 @@ void renderActorModel(s32);
 void guMtxL2F(Mtx *m, MtxF mf);
 s32 isInDrawRange(void *, Mtx *);
 void copyObjectPos(Mtx *m, f32 *v);
-void func_80063010(f32 *a, f32 *b);
+void drawShadowSegment(f32 *a, f32 *b);
 extern s32 gSceneNodeCount;
 extern s32 D_800B76E0[];
 extern Scene *D_800B7FE0;
 extern s32 D_800B9EB8;
 extern s32 sceneNodeTypes[];
 extern MtxF *sceneNodeMtxs[];
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 
 /* Draw callback for the scene actor: registers its six nodes for the glow pass,
  * draws the actor, and adds the two glow strips when the view is in range. */
@@ -50,16 +50,16 @@ void func_80062DA0(s32 arg0) {
     guMtxL2F(&D_800B7FE0->mtx[4], nodeMf[4]);
     guMtxL2F(&D_800B7FE0->mtx[5], nodeMf[5]);
     if (isInDrawRange(D_800B76E0, &D_800B7FE0->view[D_800B9EB8]) != 0) {
-        { Gfx *_g = D_80177E18++; _g->w0 = 0xDA380003; _g->w1 = (u32)&D_800B7FE0->view[D_800B9EB8]; }
+        { Gfx *_g = gDlCursor++; _g->w0 = 0xDA380003; _g->w1 = (u32)&D_800B7FE0->view[D_800B9EB8]; }
         D_800B7FE0->unk3F0 = 0;
         copyObjectPos(&D_800B7FE0->mtx[2], a);
         copyObjectPos(&D_800B7FE0->mtx[3], b);
         b[1] = 0;
-        func_80063010(a, b);
+        drawShadowSegment(a, b);
         copyObjectPos(&D_800B7FE0->mtx[4], a);
         copyObjectPos(&D_800B7FE0->mtx[5], b);
         b[1] = 0;
-        func_80063010(a, b);
+        drawShadowSegment(a, b);
     }
 }
 

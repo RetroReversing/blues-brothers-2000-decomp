@@ -27,9 +27,9 @@ extern s32 gObjTriDirty;
 extern Tri *gObjTriLists[];
 extern s32 gObjTriCounts[];
 extern u8 *gObjVertBases[];
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 
-#define GFX(a, b) { GfxW *_g = D_80177E18++; _g->w0 = (a); _g->w1 = (b); }
+#define GFX(a, b) { GfxW *_g = gDlCursor++; _g->w0 = (a); _g->w1 = (b); }
 
 /* Builds the display list that tints the triangles of type-0x102 objects whose flags match flagMask, one colour per flag bit. */ void func_80048FF4(s32 flagMask) {
     Obj *obj;

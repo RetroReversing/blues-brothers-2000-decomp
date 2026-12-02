@@ -13,7 +13,7 @@ void sendAudioCommand(s32, s32);
 s16 fixedSin(u16);
 extern Obj *gCameraRig;
 extern Obj *gPlayerActor;
-extern s32 D_800B2B60[];
+extern s32 sSoundChannelMaxVol[];
 
 /* Plays a sound on a channel with volume and pan set from the distance and bearing between the camera and the source. */ void func_8002ADFC(s32 channel, s32 maxDist, Obj *source) {
     s32 bearing;
@@ -40,8 +40,8 @@ extern s32 D_800B2B60[];
         if (volume < 0) {
             volume = 0;
         }
-        if (D_800B2B60[channel] < volume) {
-            volume = D_800B2B60[channel];
+        if (sSoundChannelMaxVol[channel] < volume) {
+            volume = sSoundChannelMaxVol[channel];
         }
         sendAudioCommand(0xB, volume);
         sendAudioCommand(0xC, pan);

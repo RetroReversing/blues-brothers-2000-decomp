@@ -11,7 +11,7 @@ s32 waitForVideoMsgs(s32);
 void submitRspTask(Task *, Gfx_ *, s32, s32, s32);
 extern s32 D_800B9E98;
 extern s32 gFramebufferIdx;
-extern Gfx_ *D_80177E18;
+extern Gfx_ *gDlCursor;
 extern s32 gFrameDlSize;
 extern Gfx_ *gFrameDlStart;
 extern Task gRspTasks[];
@@ -29,10 +29,10 @@ extern u32 gFrameRenderMs;
 
     updateScreenWipe();
     emptyFrameFinishHook();
-    dl = D_80177E18++;
+    dl = gDlCursor++;
     dl->w0 = 0xE9000000;
     dl->w1 = 0;
-    dl = D_80177E18++;
+    dl = gDlCursor++;
     dl->w0 = 0xDF000000;
     dl->w1 = 0;
     osWritebackDCacheAll();
@@ -48,7 +48,7 @@ extern u32 gFrameRenderMs;
     gFrameTotalMs = nowMs - gPrevFrameEndMs;
     gPrevFrameEndMs = nowMs;
     gFrameRenderMs = nowMs - gFrameStartMs;
-    gFrameDlSize = (u32)D_80177E18 - (u32)gFrameDlStart;
+    gFrameDlSize = (u32)gDlCursor - (u32)gFrameDlStart;
     submitRspTask(&gRspTasks[gFramebufferIdx], gFrameDlStart, gFrameDlSize, 0, 0x40);
 }
 

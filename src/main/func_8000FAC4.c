@@ -69,401 +69,399 @@ extern Vec3i gPlatformMinOffsets[];
 extern s32 D_800F7910[];
 extern s32 padButtons;
 
-s32 func_8000FAC4(Obj *arg0) {
-    s32 *cursor;
-    s32 a[4];
-    s32 b[4];
-    Vec3i *v;
-    Rec *p;
-    Rec *end;
-    Rec *start;
+/* Tests the actor against nearby pool objects (moving platforms, walls, pushable blocks, hit triggers, camera zones) and pushes or lands it. Returns 1 when a contact handled the move, 0 when the player is blocked, otherwise whether a soft contact was resolved. */
+s32 func_8000FAC4(Obj *actor) {
+    s32 *cur;
+    s32 cornerSq[4];
+    s32 cornerSum[4];
+    Vec3i *corners;
+    Rec *other;
+    Rec *poolEnd;
+    Rec *poolStart;
     s32 d;
-    f32 savedY;
-    s32 ret;
-    s32 k;
+    f32 startY;
+    s32 hitSomething;
+    s32 code;
     s32 i;
-    s32 min;
-    s32 ax;
-    s32 az;
+    s32 minSum;
+    s32 absX;
+    s32 absZ;
     s32 sector;
     f32 dx;
     f32 dy;
     f32 dz;
-    f32 dy2;
-    f32 r;
-    f32 len;
-    f32 ty;
-    f32 t;
-    f32 y;
-    f32 qy;
-    f32 lo;
-    Vec3i *hi;
-    Vec3i *lp;
-    f32 y0;
+    f32 prevDy;
+    f32 radius;
+    f32 dist;
+    f32 topY;
+    f32 actorY;
+    f32 platY;
+    f32 platLow;
+    f32 platTop;
+    f32 rotX;
 
-    savedY = arg0->y;
-    ret = 0;
-    start = getObjPoolStart(0);
-    end = getObjPoolEnd(0);
-    p = findActorByKey(0x12D, 0);
-    if (p != 0 && p->key != -1) {
-        dx = arg0->x - p->x;
-        dz = arg0->z - p->z;
-        len = dx * dx + dz * dz;
-        y = arg0->y;
-        qy = p->y;
-        if (len <= 36100.0f) {
-            lo = qy + (f32)gPlatformMinOffsets[p->idx].y;
-            ty = qy + (f32)gPlatformMaxOffsets[p->idx].y;
-            if (rangesOverlap(y, arg0->py, lo, ty) != 0) {
-                len = sqrtf(len);
-                if (arg0->vy <= 0.0f) {
-                    arg0->y = ty + ((p->y + 20.0) - ty) * len / 190.0;
-                    arg0->vy = 0.0f;
-                    if (arg0->landed == 0) {
-                        handleActorHit(arg0, arg0->y, 0);
+    startY = actor->y;
+    hitSomething = 0;
+    poolStart = getObjPoolStart(0);
+    poolEnd = getObjPoolEnd(0);
+    other = findActorByKey(0x12D, 0);
+    if (other != 0 && other->key != -1) {
+        dx = actor->x - other->x;
+        dz = actor->z - other->z;
+        dist = dx * dx + dz * dz;
+        actorY = actor->y;
+        platY = other->y;
+        if (dist <= 36100.0f) {
+            platLow = platY + (f32)gPlatformMinOffsets[other->idx].y;
+            platTop = platY + (f32)gPlatformMaxOffsets[other->idx].y;
+            if (rangesOverlap(actorY, actor->py, platLow, platTop) != 0) {
+                dist = sqrtf(dist);
+                if (actor->vy <= 0.0f) {
+                    actor->y = platTop + ((other->y + 20.0) - platTop) * dist / 190.0;
+                    actor->vy = 0.0f;
+                    if (actor->landed == 0) {
+                        handleActorHit(actor, actor->y, 0);
                     }
-                    arg0->landed = 1;
+                    actor->landed = 1;
                     return 1;
                 }
             }
         }
     }
-    for (p = start; p <= end; p++) {
-        if (p->type == 0x12A) {
-            dx = arg0->x - p->x;
-            dy = arg0->y - p->y;
-            dz = arg0->z - p->z;
-            r = D_800F7910[p->idx] + 100.0;
-            if (r < absF32(dx)) continue;
-            if (r < absF32(dy)) continue;
-            if (r < absF32(dz)) continue;
-            len = sqrtf(dx * dx + dy * dy + dz * dz);
-            if (r < d) continue;
-            arg0->x = p->x + r * dx / len;
-            arg0->y = p->y + r * dy / len;
-            arg0->z = p->z + r * dz / len;
+    for (other = poolStart; other <= poolEnd; other++) {
+        if (other->type == 0x12A) {
+            dx = actor->x - other->x;
+            dy = actor->y - other->y;
+            dz = actor->z - other->z;
+            radius = D_800F7910[other->idx] + 100.0;
+            if (radius < absF32(dx)) continue;
+            if (radius < absF32(dy)) continue;
+            if (radius < absF32(dz)) continue;
+            dist = sqrtf(dx * dx + dy * dy + dz * dz);
+            if (radius < d) continue;
+            actor->x = other->x + radius * dx / dist;
+            actor->y = other->y + radius * dy / dist;
+            actor->z = other->z + radius * dz / dist;
         }
-        if (p->type == 0x12B) {
-            p->hit = 0;
-            sector = (p->angle + 0x2000) & 0xFFFF;
-            dx = p->x - arg0->x;
-            dz = p->z - arg0->z;
+        if (other->type == 0x12B) {
+            other->hit = 0;
+            sector = (other->angle + 0x2000) & 0xFFFF;
+            dx = other->x - actor->x;
+            dz = other->z - actor->z;
             sector /= 0x4000;
-            if (p->y < arg0->y) continue;
-            if (arg0->y + 300.0f < p->y) continue;
+            if (other->y < actor->y) continue;
+            if (actor->y + 300.0f < other->y) continue;
             switch (sector) {
             case 0:
-                if (absF32(dx) < 100.0f && arg0->z >= p->z && arg0->z <= p->z + 400.0f) {
-                    p->hit = 2;
+                if (absF32(dx) < 100.0f && actor->z >= other->z && actor->z <= other->z + 400.0f) {
+                    other->hit = 2;
                     continue;
                 }
                 break;
             case 1:
-                if (absF32(dz) < 100.0f && arg0->x >= p->x && arg0->x <= p->x + 400.0f) {
-                    p->hit = 2;
+                if (absF32(dz) < 100.0f && actor->x >= other->x && actor->x <= other->x + 400.0f) {
+                    other->hit = 2;
                     continue;
                 }
                 break;
             case 2:
-                if (absF32(dx) < 100.0f && arg0->z <= p->z && arg0->z >= p->z - 400.0f) {
-                    p->hit = 2;
+                if (absF32(dx) < 100.0f && actor->z <= other->z && actor->z >= other->z - 400.0f) {
+                    other->hit = 2;
                     continue;
                 }
                 break;
             case 3:
-                if (absF32(dz) < 100.0f && arg0->x <= p->x && arg0->x >= p->x - 400.0f) {
-                    p->hit = 2;
+                if (absF32(dz) < 100.0f && actor->x <= other->x && actor->x >= other->x - 400.0f) {
+                    other->hit = 2;
                     continue;
                 }
                 break;
             }
         }
-        if (p->type == 0x133 && collideActorWithPlatform(arg0, p, 1) != 0) continue;
-        if (p->type == 0x105 && collideActorWithPlatform(arg0, p, 0) != 0) {
-            arg0->landed = 1;
+        if (other->type == 0x133 && collideActorWithPlatform(actor, other, 1) != 0) continue;
+        if (other->type == 0x105 && collideActorWithPlatform(actor, other, 0) != 0) {
+            actor->landed = 1;
             return 1;
         }
-        if (p->type == 0x106 && collideActorWithPlatform(arg0, p, 0) != 0) {
-            arg0->landed = 1;
+        if (other->type == 0x106 && collideActorWithPlatform(actor, other, 0) != 0) {
+            actor->landed = 1;
             return 1;
         }
-        if (p->type == 0x129 && collideActorWithPlatform(arg0, p, 1) != 0) {
-            ret = 1;
-            if (arg0->y < savedY) {
-                arg0->y = savedY;
+        if (other->type == 0x129 && collideActorWithPlatform(actor, other, 1) != 0) {
+            hitSomething = 1;
+            if (actor->y < startY) {
+                actor->y = startY;
             } else {
-                savedY = arg0->y;
+                startY = actor->y;
             }
             continue;
         }
-        if ((p->type & 0x1000) && dispatchActorContact(arg0, p) != 0) return 1;
-        if (p->type == 0x10E) {
-            p->carrying = 0;
-            p->rider = 0;
-            dx = arg0->x - p->x;
-            dz = arg0->z - p->z;
+        if ((other->type & 0x1000) && dispatchActorContact(actor, other) != 0) return 1;
+        if (other->type == 0x10E) {
+            other->carrying = 0;
+            other->rider = 0;
+            dx = actor->x - other->x;
+            dz = actor->z - other->z;
             if (absF32(dx) > 8000.0f) {
-                p->state = 2;
+                other->state = 2;
                 continue;
             }
             if (absF32(dz) > 8000.0f) {
-                p->state = 2;
+                other->state = 2;
                 continue;
             }
-            if (p->angle & 0xFFFF) {
-                t = ((s32)(dx * func_800944B0(-(u16)p->angle)) >> 15) + ((s32)(dz * func_80095F60(-(u16)p->angle)) >> 15);
-                dz = -((s32)(dx * func_80095F60(-(u16)p->angle)) >> 15) + ((s32)(dz * func_800944B0(-(u16)p->angle)) >> 15);
-                dx = t;
+            if (other->angle & 0xFFFF) {
+                rotX = ((s32)(dx * func_800944B0(-(u16)other->angle)) >> 15) + ((s32)(dz * func_80095F60(-(u16)other->angle)) >> 15);
+                dz = -((s32)(dx * func_80095F60(-(u16)other->angle)) >> 15) + ((s32)(dz * func_800944B0(-(u16)other->angle)) >> 15);
+                dx = rotX;
             }
-            if (dx > 0.0f && dx > gPlatformMaxOffsets[p->idx].x) {
-                p->state = 2;
+            if (dx > 0.0f && dx > gPlatformMaxOffsets[other->idx].x) {
+                other->state = 2;
                 continue;
             }
-            if (dx <= 0.0f && dx < gPlatformMinOffsets[p->idx].x) {
-                p->state = 2;
+            if (dx <= 0.0f && dx < gPlatformMinOffsets[other->idx].x) {
+                other->state = 2;
                 continue;
             }
-            if (dz > 0.0f && dz > gPlatformMaxOffsets[p->idx].z) {
-                p->state = 2;
+            if (dz > 0.0f && dz > gPlatformMaxOffsets[other->idx].z) {
+                other->state = 2;
                 continue;
             }
-            if (dz <= 0.0f && dz < gPlatformMinOffsets[p->idx].z) {
-                p->state = 2;
+            if (dz <= 0.0f && dz < gPlatformMinOffsets[other->idx].z) {
+                other->state = 2;
                 continue;
             }
-            if (p->y + gPlatformMaxOffsets[p->idx].y < arg0->y) {
-                p->state = 0;
+            if (other->y + gPlatformMaxOffsets[other->idx].y < actor->y) {
+                other->state = 0;
                 continue;
             }
-            if (arg0->y + 300.0f < p->y + gPlatformMinOffsets[p->idx].y) {
-                p->state = 1;
+            if (actor->y + 300.0f < other->y + gPlatformMinOffsets[other->idx].y) {
+                other->state = 1;
                 continue;
             }
-            if (p->state == 2) {
-                arg0->x = arg0->px;
-                arg0->z = arg0->pz;
-                if (arg0->vy > 0.0f) {
-                    arg0->vy = 0.0f;
+            if (other->state == 2) {
+                actor->x = actor->px;
+                actor->z = actor->pz;
+                if (actor->vy > 0.0f) {
+                    actor->vy = 0.0f;
                 }
                 continue;
             }
-            if (p->state == 0 || p->state == 3) {
-                arg0->vy = 0.0f;
-                p->rider = arg0;
-                p->carrying = 1;
-                arg0->y = p->y + gPlatformMaxOffsets[p->idx].y;
-                handleActorHit(arg0, p->y + gPlatformMaxOffsets[p->idx].y, 0);
-                p->state = 3;
+            if (other->state == 0 || other->state == 3) {
+                actor->vy = 0.0f;
+                other->rider = actor;
+                other->carrying = 1;
+                actor->y = other->y + gPlatformMaxOffsets[other->idx].y;
+                handleActorHit(actor, other->y + gPlatformMaxOffsets[other->idx].y, 0);
+                other->state = 3;
                 return 1;
             }
-            if (arg0->vy > 0.0f) {
-                arg0->vy = 0.0f;
+            if (actor->vy > 0.0f) {
+                actor->vy = 0.0f;
             }
-            arg0->y = p->y + gPlatformMinOffsets[p->idx].y - 300.0f;
+            actor->y = other->y + gPlatformMinOffsets[other->idx].y - 300.0f;
         }
-        if (p->type == 0x142) {
-            p->carrying = 0;
-            p->rider = 0;
-            dx = arg0->x - p->x;
-            dz = arg0->z - p->z;
+        if (other->type == 0x142) {
+            other->carrying = 0;
+            other->rider = 0;
+            dx = actor->x - other->x;
+            dz = actor->z - other->z;
             if (absF32(dx) > 8000.0f) continue;
             if (absF32(dz) > 8000.0f) continue;
-            if (dx > gPlatformMaxOffsets[p->idx].x) continue;
-            if (dx < gPlatformMinOffsets[p->idx].x) continue;
-            if (dz > gPlatformMaxOffsets[p->idx].z) continue;
-            if (dz < gPlatformMinOffsets[p->idx].z) continue;
+            if (dx > gPlatformMaxOffsets[other->idx].x) continue;
+            if (dx < gPlatformMinOffsets[other->idx].x) continue;
+            if (dz > gPlatformMaxOffsets[other->idx].z) continue;
+            if (dz < gPlatformMinOffsets[other->idx].z) continue;
             {
-            f32 y0 = p->y;
-            dy = arg0->y - y0;
-            dy2 = arg0->py - y0;
+            f32 y0 = other->y;
+            dy = actor->y - y0;
+            prevDy = actor->py - y0;
             }
-            if (dy > 0.0f && dy > gPlatformMaxOffsets[p->idx].y) continue;
-            if (dy2 < 0.0f && dy2 + 75.0f < gPlatformMinOffsets[p->idx].y) continue;
-            p->rider = arg0;
-            p->carrying = 1;
-            arg0->vy = 0.0f;
-            arg0->y = p->y + gPlatformMaxOffsets[p->idx].y;
-            handleActorHit(arg0, p->y + gPlatformMaxOffsets[p->idx].y, 0);
+            if (dy > 0.0f && dy > gPlatformMaxOffsets[other->idx].y) continue;
+            if (prevDy < 0.0f && prevDy + 75.0f < gPlatformMinOffsets[other->idx].y) continue;
+            other->rider = actor;
+            other->carrying = 1;
+            actor->vy = 0.0f;
+            actor->y = other->y + gPlatformMaxOffsets[other->idx].y;
+            handleActorHit(actor, other->y + gPlatformMaxOffsets[other->idx].y, 0);
             return 1;
         }
-        if (p->type == 0x138) {
-            dx = arg0->x - p->x;
-            if (dx > 0.0f && dx > gPlatformMaxOffsets[p->idx].x) continue;
-            if (dx <= 0.0f && dx < gPlatformMinOffsets[p->idx].x) continue;
-            dz = arg0->z - p->z;
-            if (dz > 0.0f && dz > gPlatformMaxOffsets[p->idx].z) continue;
-            if (dz <= 0.0f && dz < gPlatformMinOffsets[p->idx].z) continue;
-            if (arg0->y <= p->y) {
+        if (other->type == 0x138) {
+            dx = actor->x - other->x;
+            if (dx > 0.0f && dx > gPlatformMaxOffsets[other->idx].x) continue;
+            if (dx <= 0.0f && dx < gPlatformMinOffsets[other->idx].x) continue;
+            dz = actor->z - other->z;
+            if (dz > 0.0f && dz > gPlatformMaxOffsets[other->idx].z) continue;
+            if (dz <= 0.0f && dz < gPlatformMinOffsets[other->idx].z) continue;
+            if (actor->y <= other->y) {
                 D_800BD0DC = 1;
             } else {
                 D_800BD0DC = 0;
             }
         }
-        if (p->type == 0x102A) {
-            k = checkActorPlayerContact(p);
-            if (k == 2) return 1;
-            if (k == 1) return 0;
+        if (other->type == 0x102A) {
+            code = checkActorPlayerContact(other);
+            if (code == 2) return 1;
+            if (code == 1) return 0;
         }
         if (cameraGetMode() < 0x10) continue;
-        if (p->type == 0x10D) {
-            k = checkActorPlayerContact(p);
-            if (k == 2) return 1;
-            if (k == 1) return 0;
+        if (other->type == 0x10D) {
+            code = checkActorPlayerContact(other);
+            if (code == 2) return 1;
+            if (code == 1) return 0;
         }
-        if (p->type == 0x128) {
-            k = pushPlayerOutOfPlatform(p);
-            if (k != 0) return 0;
+        if (other->type == 0x128) {
+            code = pushPlayerOutOfPlatform(other);
+            if (code != 0) return 0;
         }
-        if (p->type == 0x11D) {
-            dy = arg0->y - p->y;
+        if (other->type == 0x11D) {
+            dy = actor->y - other->y;
             if (abs((s32)dy) > 200) continue;
-            dx = arg0->x - p->x;
+            dx = actor->x - other->x;
             if (abs((s32)dx) > 200) continue;
-            dz = arg0->z - p->z;
+            dz = actor->z - other->z;
             if (abs((s32)dz) > 200) continue;
             d = dx * dx + dz * dz + dy;
             if (d > 40000) continue;
-            arg0->x = arg0->px;
-            arg0->z = arg0->pz;
+            actor->x = actor->px;
+            actor->z = actor->pz;
         }
-        if (p->type == 0x104) {
-            dy = arg0->y - p->y;
+        if (other->type == 0x104) {
+            dy = actor->y - other->y;
             if (abs((s32)dy) > 300) continue;
-            dx = arg0->x - p->x;
-            ax = abs((s32)dx);
-            if (ax > 300) continue;
-            dz = arg0->z - p->z;
-            az = abs((s32)dz);
-            if (az > 300) continue;
-            if (ax < 200 && az < 200 && dy > 100.0f && dy < 300.0f) {
-                arg0->y = p->y + 300.0f;
-                D_800BD10C = p;
+            dx = actor->x - other->x;
+            absX = abs((s32)dx);
+            if (absX > 300) continue;
+            dz = actor->z - other->z;
+            absZ = abs((s32)dz);
+            if (absZ > 300) continue;
+            if (absX < 200 && absZ < 200 && dy > 100.0f && dy < 300.0f) {
+                actor->y = other->y + 300.0f;
+                D_800BD10C = other;
                 return 1;
             }
             if (dy > 100.0f) return 0;
             if (padButtons & 0x4000) {
-                v = D_800AA1BC;
+                corners = D_800AA1BC;
                 for (i = 0; i < 4; i++) {
-                    f32 ex = arg0->x - (p->x + v[i].x);
-                    f32 ez = arg0->z - (p->z + v[i].z);
-                    a[i] = ex * ex + ez * ez;
+                    f32 ex = actor->x - (other->x + corners[i].x);
+                    f32 ez = actor->z - (other->z + corners[i].z);
+                    cornerSq[i] = ex * ex + ez * ez;
                 }
                 for (i = 0; i < 4; i++) {
-                    b[i] = a[i] + a[(i + 1) & 3];
+                    cornerSum[i] = cornerSq[i] + cornerSq[(i + 1) & 3];
                 }
-                min = 0x7FFFFFFF;
-                for (i = 0, cursor = b; i < 4; i++, cursor++) {
-                    if (*cursor < min) {
-                        min = *cursor;
-                        k = i;
+                minSum = 0x7FFFFFFF;
+                for (i = 0, cur = cornerSum; i < 4; i++, cur++) {
+                    if (*cur < minSum) {
+                        minSum = *cur;
+                        code = i;
                     }
                 }
-                dx = arg0->x - arg0->px;
-                dz = arg0->z - arg0->pz;
-                switch (k) {
+                dx = actor->x - actor->px;
+                dz = actor->z - actor->pz;
+                switch (code) {
                 case 3:
                     if (dx > 0.0f) {
-                        p->x += dx;
-                        arg0->z = arg0->pz;
+                        other->x += dx;
+                        actor->z = actor->pz;
                     }
                     break;
                 case 2:
                     if (dz < 0.0f) {
-                        p->z += dz;
-                        arg0->x = arg0->px;
+                        other->z += dz;
+                        actor->x = actor->px;
                     }
                     break;
                 case 1:
                     if (dx < 0.0f) {
-                        p->x += dx;
-                        arg0->z = arg0->pz;
+                        other->x += dx;
+                        actor->z = actor->pz;
                     }
                     break;
                 case 0:
                     if (dz > 0.0f) {
-                        p->z += dz;
-                        arg0->x = arg0->px;
+                        other->z += dz;
+                        actor->x = actor->px;
                     }
                     break;
                 }
             } else {
-                arg0->x = arg0->px;
-                arg0->z = arg0->pz;
+                actor->x = actor->px;
+                actor->z = actor->pz;
                 return 0;
             }
         }
-        if (p->type == 0x10A) {
-            dx = arg0->x - p->x;
-            if (dx > 0.0f && dx > gPlatformMaxOffsets[p->idx].x) continue;
-            if (dx <= 0.0f && dx < gPlatformMinOffsets[p->idx].x) continue;
-            dz = arg0->z - p->z;
-            if (dz > 0.0f && dz > gPlatformMaxOffsets[p->idx].z) continue;
-            if (dz <= 0.0f && dz < gPlatformMinOffsets[p->idx].z) continue;
+        if (other->type == 0x10A) {
+            dx = actor->x - other->x;
+            if (dx > 0.0f && dx > gPlatformMaxOffsets[other->idx].x) continue;
+            if (dx <= 0.0f && dx < gPlatformMinOffsets[other->idx].x) continue;
+            dz = actor->z - other->z;
+            if (dz > 0.0f && dz > gPlatformMaxOffsets[other->idx].z) continue;
+            if (dz <= 0.0f && dz < gPlatformMinOffsets[other->idx].z) continue;
             {
-            f32 y0 = p->y;
-            dy = arg0->y - y0;
-            dy2 = arg0->py - y0;
+            f32 y0 = other->y;
+            dy = actor->y - y0;
+            prevDy = actor->py - y0;
             }
-            if (dy > 0.0f && dy > gPlatformMaxOffsets[p->idx].y) continue;
-            if (dy2 < 0.0f && dy2 + 75.0f < gPlatformMinOffsets[p->idx].y) continue;
-            handleActorHit(arg0, p->y + gPlatformMaxOffsets[p->idx].y, 1);
-            do { cursor = (s32 *)gPlayerActor; ((Obj *)cursor)->vy = 3000.0f; } while (0);
-            actorSetAnim(arg0, 5, 0x100);
+            if (dy > 0.0f && dy > gPlatformMaxOffsets[other->idx].y) continue;
+            if (prevDy < 0.0f && prevDy + 75.0f < gPlatformMinOffsets[other->idx].y) continue;
+            handleActorHit(actor, other->y + gPlatformMaxOffsets[other->idx].y, 1);
+            do { cur = (s32 *)gPlayerActor; ((Obj *)cur)->vy = 3000.0f; } while (0);
+            actorSetAnim(actor, 5, 0x100);
             return 1;
         }
-        if (p->type == 0x132) {
-            dx = arg0->x - p->x;
-            if (dx > 0.0f && dx > gPlatformMaxOffsets[p->idx].x) continue;
-            if (dx <= 0.0f && dx < gPlatformMinOffsets[p->idx].x) continue;
-            dz = arg0->z - p->z;
-            if (dz > 0.0f && dz > gPlatformMaxOffsets[p->idx].z) continue;
-            if (dz <= 0.0f && dz < gPlatformMinOffsets[p->idx].z) continue;
+        if (other->type == 0x132) {
+            dx = actor->x - other->x;
+            if (dx > 0.0f && dx > gPlatformMaxOffsets[other->idx].x) continue;
+            if (dx <= 0.0f && dx < gPlatformMinOffsets[other->idx].x) continue;
+            dz = actor->z - other->z;
+            if (dz > 0.0f && dz > gPlatformMaxOffsets[other->idx].z) continue;
+            if (dz <= 0.0f && dz < gPlatformMinOffsets[other->idx].z) continue;
             {
-            f32 y0 = p->y;
-            dy = arg0->y - y0;
-            dy2 = arg0->py - y0;
+            f32 y0 = other->y;
+            dy = actor->y - y0;
+            prevDy = actor->py - y0;
             }
-            if (dy > 0.0f && dy > gPlatformMaxOffsets[p->idx].y) continue;
-            if (dy2 < 0.0f && dy2 + 75.0f < gPlatformMinOffsets[p->idx].y) continue;
-            handleActorHit(arg0, p->y + gPlatformMaxOffsets[p->idx].y, 1);
+            if (dy > 0.0f && dy > gPlatformMaxOffsets[other->idx].y) continue;
+            if (prevDy < 0.0f && prevDy + 75.0f < gPlatformMinOffsets[other->idx].y) continue;
+            handleActorHit(actor, other->y + gPlatformMaxOffsets[other->idx].y, 1);
             gPlayerActor->vy *= 5.75f;
-            actorSetAnim(arg0, 5, 0x100);
+            actorSetAnim(actor, 5, 0x100);
             return 1;
         }
-        if (p->type == 0x119) {
-            dx = arg0->x - p->x;
-            if (dx > 0.0f && dx > gPlatformMaxOffsets[p->idx].x) continue;
-            if (dx <= 0.0f && dx < gPlatformMinOffsets[p->idx].x) continue;
-            dz = arg0->z - p->z;
-            if (dz > 0.0f && dz > gPlatformMaxOffsets[p->idx].z) continue;
-            if (dz <= 0.0f && dz < gPlatformMinOffsets[p->idx].z) continue;
-            if (arg0->y + 400.0f < p->y) {
-                actorBeginCameraFollow(arg0);
+        if (other->type == 0x119) {
+            dx = actor->x - other->x;
+            if (dx > 0.0f && dx > gPlatformMaxOffsets[other->idx].x) continue;
+            if (dx <= 0.0f && dx < gPlatformMinOffsets[other->idx].x) continue;
+            dz = actor->z - other->z;
+            if (dz > 0.0f && dz > gPlatformMaxOffsets[other->idx].z) continue;
+            if (dz <= 0.0f && dz < gPlatformMinOffsets[other->idx].z) continue;
+            if (actor->y + 400.0f < other->y) {
+                actorBeginCameraFollow(actor);
                 return 1;
             }
         }
-        if (p->type == 0x11A) {
-            dx = arg0->x - p->x;
-            if (dx > 0.0f && dx > gPlatformMaxOffsets[p->idx].x) continue;
-            if (dx <= 0.0f && dx < gPlatformMinOffsets[p->idx].x) continue;
-            dz = arg0->z - p->z;
-            if (dz > 0.0f && dz > gPlatformMaxOffsets[p->idx].z) continue;
-            if (dz <= 0.0f && dz < gPlatformMinOffsets[p->idx].z) continue;
+        if (other->type == 0x11A) {
+            dx = actor->x - other->x;
+            if (dx > 0.0f && dx > gPlatformMaxOffsets[other->idx].x) continue;
+            if (dx <= 0.0f && dx < gPlatformMinOffsets[other->idx].x) continue;
+            dz = actor->z - other->z;
+            if (dz > 0.0f && dz > gPlatformMaxOffsets[other->idx].z) continue;
+            if (dz <= 0.0f && dz < gPlatformMinOffsets[other->idx].z) continue;
         }
-        if (p->type == 0x11C) {
-            dx = arg0->x - p->x;
-            if (dx > 0.0f && dx > gPlatformMaxOffsets[p->idx].x) continue;
-            if (dx <= 0.0f && dx < gPlatformMinOffsets[p->idx].x) continue;
-            dz = arg0->z - p->z;
-            if (dz > 0.0f && dz > gPlatformMaxOffsets[p->idx].z) continue;
-            if (dz <= 0.0f && dz < gPlatformMinOffsets[p->idx].z) continue;
-            if (abs((s32)(p->y - arg0->y)) < 100) {
-                playerTakeHit(arg0);
+        if (other->type == 0x11C) {
+            dx = actor->x - other->x;
+            if (dx > 0.0f && dx > gPlatformMaxOffsets[other->idx].x) continue;
+            if (dx <= 0.0f && dx < gPlatformMinOffsets[other->idx].x) continue;
+            dz = actor->z - other->z;
+            if (dz > 0.0f && dz > gPlatformMaxOffsets[other->idx].z) continue;
+            if (dz <= 0.0f && dz < gPlatformMinOffsets[other->idx].z) continue;
+            if (abs((s32)(other->y - actor->y)) < 100) {
+                playerTakeHit(actor);
                 return 1;
             }
         }
     }
-    return ret;
+    return hitSomething;
 }
-

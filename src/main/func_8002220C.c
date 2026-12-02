@@ -13,7 +13,7 @@ typedef struct Cfg220C {
 extern void appendRdpDrawState(Cfg220C *);
 extern s32 gRenderStateChanges[];
 extern u8 D_800CD0E4[];
-extern GfxW220C *D_80177E18;
+extern GfxW220C *gDlCursor;
 extern u8 D_800AB99E[];
 extern u8 D_800AB410[];
 extern GfxW220C D_800AB878[];
@@ -21,7 +21,7 @@ extern GfxW220C D_800AB8A8[];
 extern GfxW220C D_800AB8F8[];
 extern GfxW220C D_800AB920[];
 
-#define CMD(a, b) { GfxW220C *_g = D_80177E18++; _g->w0 = (a); _g->w1 = (b); }
+#define CMD(a, b) { GfxW220C *_g = gDlCursor++; _g->w0 = (a); _g->w1 = (b); }
 
 /* Sets up the RDP draw mode for a material from packed flags: combiner and blender modes, texture mode and z mode. Appends the needed display list commands and submits the combiner config. */
 void func_8002220C(s32 flags) {

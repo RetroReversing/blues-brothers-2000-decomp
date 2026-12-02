@@ -58,9 +58,9 @@ extern s32 gCollisionHitCount;
 extern u16 *gObjTriLists[];
 extern MVtx16 *gObjVertBases[];
 extern s32 D_80140140;
-extern s32 D_80140148;
-extern MVtx16 D_80140790[3];
-extern Vec3 D_80140FC8;
+extern s32 sShadeTintIndex;
+extern MVtx16 sShadeVerts[3];
+extern Vec3 sShadeLightPos;
 extern ShadowTri gCollisionHits[];
 
 /* Finds the ground height under a probe point by ray-casting down through nearby collision triangles, keeping the closest surface below and the best one above the probe. */ f32 func_800379C8(Probe *probe) {
@@ -242,12 +242,12 @@ extern ShadowTri gCollisionHits[];
                                       relPos.y = result - owner->y;
                                       bestDown = dd;
                                       relPos.z = hitPoint.z - owner->z;
-                                      D_80140790[0] = verts[tri[0]];
-                                      D_80140790[1] = verts[tri[1]];
+                                      sShadeVerts[0] = verts[tri[0]];
+                                      sShadeVerts[1] = verts[tri[1]];
                                       bestT = t;
-                                      D_80140790[2] = verts[tri[2]];
-                                      D_80140FC8 = relPos;
-                                      D_80140148 = ((u8 *) tri)[7];
+                                      sShadeVerts[2] = verts[tri[2]];
+                                      sShadeLightPos = relPos;
+                                      sShadeTintIndex = ((u8 *) tri)[7];
                                   }
                                   du = (hitPoint.y - probe->f44) - margin;
                                   if (du >= 0.0f && du < bestUp) {

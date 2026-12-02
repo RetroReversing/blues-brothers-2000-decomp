@@ -15,9 +15,9 @@ typedef struct {
 
 void setRenderState(s32);
 
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 
-#define GFX(a, b) { GfxW *_g = D_80177E18++; _g->w0 = (a); _g->w1 = (b); }
+#define GFX(a, b) { GfxW *_g = gDlCursor++; _g->w0 = (a); _g->w1 = (b); }
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define TXL2WORDS(txls, b_txl) MAX(1, ((txls) * (b_txl) / 8))

@@ -24,7 +24,7 @@ extern s32 gComboActorB;
 extern s32 gComboSlots[];
 extern s32 drawComboWindows;
 extern s32 drawComboMeter;
-extern s32 func_80082990;
+extern s32 stepComboBeat;
 
 /* Starts the combo HUD when the combo flag is set: sets the beat, animates the two combo actors, spawns the meter and window effects. */ void func_80082BE0(void *owner) {
     void *fx;
@@ -33,7 +33,7 @@ extern s32 func_80082990;
         gComboBeat = 0x24;
         actorSetAnim(gComboActorA, 0x17B, 0x100);
         actorSetAnim(gComboActorB, 0x18B, 0x100);
-        *(s32 **)((s8 *)owner + 0x9C) = &func_80082990;
+        *(s32 **)((s8 *)owner + 0x9C) = &stepComboBeat;
         memsetBytes(gComboSlots, 0, 0x50);
         fx = spawnEffectObj(0x141, 0xA, 0x28, 0);
         *(s32 **)((s8 *)fx + 0x98) = &drawComboMeter;

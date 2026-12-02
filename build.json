@@ -31003,6 +31003,118 @@
    "timeout": 20,
    "vram": 2148176880,
    "function": "func_800A93F0"
+  },
+  "129012:2147609588": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "vram": 2147609588,
+   "function": "func_8001EBF4"
+  },
+  "134844:2147615420": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ],
+   "timeout": 20,
+   "vram": 2147615420,
+   "function": "func_800202BC"
+  },
+  "140312:2147620888": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ],
+   "timeout": 20,
+   "vram": 2147620888,
+   "function": "func_80021818"
+  },
+  "219712:2147700288": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ],
+   "timeout": 20,
+   "vram": 2147700288,
+   "function": "func_80034E40"
+  },
+  "228708:2147709284": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ],
+   "timeout": 20,
+   "vram": 2147709284,
+   "function": "func_80037164"
+  },
+  "296756:2147777332": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ],
+   "timeout": 20,
+   "vram": 2147777332,
+   "function": "func_80047B34"
+  },
+  "538000:2148018576": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp32"
+   ],
+   "timeout": 20,
+   "vram": 2148018576,
+   "function": "func_80082990"
   }
  },
  "gp": 0,
@@ -34530,7 +34642,9 @@
    "seg": "main",
    "vram": 2147609588,
    "rom": 129012,
-   "asm": "asm/nonmatchings/main/func_8001EBF4.s"
+   "asm": "asm/nonmatchings/main/func_8001EBF4.s",
+   "c": "src/main/func_8001EBF4.c",
+   "own": {}
   },
   {
    "name": "func_8001EC88",
@@ -34663,7 +34777,9 @@
    "seg": "main",
    "vram": 2147615420,
    "rom": 134844,
-   "asm": "asm/nonmatchings/main/func_800202BC.s"
+   "asm": "asm/nonmatchings/main/func_800202BC.s",
+   "c": "src/main/func_800202BC.c",
+   "own": {}
   },
   {
    "name": "func_80020B3C",
@@ -34733,7 +34849,11 @@
    "seg": "main",
    "vram": 2147620888,
    "rom": 140312,
-   "asm": "asm/nonmatchings/main/func_80021818.s"
+   "asm": "asm/nonmatchings/main/func_80021818.s",
+   "c": "src/main/func_80021818.c",
+   "own": {
+    ".rdata": 2147487360
+   }
   },
   {
    "name": "func_80022028",
@@ -37803,7 +37923,9 @@
    "seg": "main",
    "vram": 2147700288,
    "rom": 219712,
-   "asm": "asm/nonmatchings/main/func_80034E40.s"
+   "asm": "asm/nonmatchings/main/func_80034E40.s",
+   "c": "src/main/func_80034E40.c",
+   "own": {}
   },
   {
    "name": "func_80034F1C",
@@ -38027,7 +38149,10 @@
    "seg": "main",
    "vram": 2147709284,
    "rom": 228708,
-   "asm": "asm/nonmatchings/main/func_80037164.s"
+   "asm": "asm/nonmatchings/main/func_80037164.s",
+   "c": "src/main/func_80037164.c",
+   "own": {},
+   "entry_only": true
   },
   {
    "name": "func_800379C8",
@@ -39056,7 +39181,10 @@
    "seg": "main",
    "vram": 2147777332,
    "rom": 296756,
-   "asm": "asm/nonmatchings/main/func_80047B34.s"
+   "asm": "asm/nonmatchings/main/func_80047B34.s",
+   "c": "src/main/func_80047B34.c",
+   "own": {},
+   "entry_only": true
   },
   {
    "name": "func_8004811C",
@@ -46536,7 +46664,9 @@
    "seg": "main",
    "vram": 2148018576,
    "rom": 538000,
-   "asm": "asm/nonmatchings/main/func_80082990.s"
+   "asm": "asm/nonmatchings/main/func_80082990.s",
+   "c": "src/main/func_80082990.c",
+   "own": {}
   },
   {
    "name": "func_80082BE0",
@@ -57411,7 +57541,23 @@
   "rmonSavedDmem2": 2149078032,
   "rmonSavedDmem3": 2149078036,
   "gRmonEventFlags": 2149078048,
-  "rscData": 2953564640
+  "rscData": 2953564640,
+  "collideActorWithWorld": 2147547844,
+  "resetFrameRenderState": 2147609588,
+  "drawSpriteEmitter": 2147620888,
+  "updateSpatialSound": 2147659772,
+  "initPlayerCamera": 2147700288,
+  "slidePlayerAlongWalls": 2147709284,
+  "drawActorShadow": 2147771152,
+  "emitTriangleShade": 2147777332,
+  "drawShadowSegment": 2147889168,
+  "stepComboBeat": 2148018576,
+  "sShadeTintTable": 2148177024,
+  "sSoundChannelMaxVol": 2148215648,
+  "sShadeTintIndex": 2148794696,
+  "sShadeVerts": 2148796304,
+  "sShadeLightPos": 2148798408,
+  "gDlCursor": 2149023256
  },
  "tools": {
   "gcc-2.7.2-kmc": {

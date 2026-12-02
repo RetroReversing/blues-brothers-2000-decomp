@@ -9,7 +9,7 @@ typedef struct Obj {
     u8 pad9C[0x6C];
 } Obj;
 
-void func_80046310(void *, f32, s32);
+void drawActorShadow(void *, f32, s32);
 extern Obj *gActorPoolStart;
 extern Obj *gActorPoolEnd;
 extern u8 *gPlayerActor;
@@ -22,7 +22,7 @@ extern s32 gDrawRecordCount;
     for (group = 0; group < 16; group++) {
         if (group == 13 && gPlayerActor != NULL && *(s32 *)(gPlayerActor + 0x68) != -1 && *(s32 *)gPlayerActor == 3 &&
             !(*(s32 *)(gPlayerActor + 0xF8) & 0x40)) {
-            func_80046310(gPlayerActor + 4, 125.0f, 0);
+            drawActorShadow(gPlayerActor + 4, 125.0f, 0);
             gDrawRecordCount = 0;
         }
         for (obj = gActorPoolStart; obj < gActorPoolEnd; obj++) {

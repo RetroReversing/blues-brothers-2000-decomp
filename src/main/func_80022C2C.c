@@ -27,7 +27,7 @@ extern s32 gRotMatCount;
 extern s32 D_800B9EB8;
 extern f32 gCameraMtx[3][3];
 extern Mtx4 D_800CD530[0x1A4][2];
-extern Gfx4 *D_80177E18;
+extern Gfx4 *gDlCursor;
 
 /* Builds the object's transform matrix from its scale, rotation and position, stores it in the rotation matrix pool, pushes it as a display-list load and returns its pool index. useBaseRot multiplies the rotation by the base rotation first. */ /* Builds the object's transform matrix from its scale, rotation and position, stores it in the rotation matrix pool, pushes it as a display-list load and returns its pool index. useBaseRot multiplies the rotation by the base rotation first. */ s32 func_80022C2C(Obj4 *arg0, f32 (*arg1)[3], s32 useBaseRot) {
     f32 combinedRot[3][3];
@@ -89,7 +89,7 @@ extern Gfx4 *D_80177E18;
     mtxF[3][3] = 1.0f;
     guMtxF2L(mtxF, &D_800CD530[gRotMatCount][D_800B9EB8]);
     {
-        Gfx4 *gfx = D_80177E18++;
+        Gfx4 *gfx = gDlCursor++;
         gfx->w0 = 0xDA380003;
         gfx->w1 = (u32)&D_800CD530[gRotMatCount][D_800B9EB8] + 0x80000000;
     }

@@ -26,7 +26,7 @@ extern s32 gTextShortLine;
 extern s32 gMessageText;
 extern s32 D_8014AA8C;
 typedef struct { s32 w0; s32 w1; } CursorRec8;
-extern CursorRec8 *D_80177E18;
+extern CursorRec8 *gDlCursor;
 
 typedef struct { unsigned char pad_0[104]; int field_68; unsigned char pad_6C[24]; int field_84; int field_88; } __repair_record_arg0;
 /* Per-frame draw callback for a message box: positions the text pen, draws the wrapped message, and appends an end-of-display-list command. */ void func_800530C0(void *box) {
@@ -67,7 +67,7 @@ typedef struct { unsigned char pad_0[104]; int field_68; unsigned char pad_6C[24
     } else {
         debugPrintf(&D_80008160);
     }
-    dlCmd = D_80177E18++;
+    dlCmd = gDlCursor++;
     dlCmd->w0 = 0xE7000000;
     dlCmd->w1 = 0;
 }

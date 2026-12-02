@@ -27,7 +27,7 @@ M2C_UNK gfxSetPrimColor(s32, s32, s32, s32);
 M2C_UNK setRenderState(M2C_UNK, s32 *);
 extern s32 gTextWaveTime;
 typedef struct { u32 w0; u32 w1; } Gfx;
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 
 /* Draws an actor with a pulsing shade driven by gTextWaveTime: sets its colour and combine mode, its transform, then appends a display-list branch to its model. */ s32 func_8001FCF0(void *arg0) {
     char sp10[0x10];
@@ -41,7 +41,7 @@ extern Gfx *D_80177E18;
     setSpriteRenderState(arg0);
     shade = 0xFF - ((s32) (((s32) (fixedCos((gTextWaveTime * 0x190) & 0xFFF0) * 0x7F) >> 0xF) + 0x80) / 2);
     gfxSetPrimColor(shade, shade, shade, M2C_FIELD(arg0, const s32 *, 0x5C));
-    dl = D_80177E18++;
+    dl = gDlCursor++;
     dl->w0 = 0xFC30B261;
     dl->w1 = 0xFF67FFFF;
     calcObjectViewPos(arg0);
@@ -50,7 +50,7 @@ extern Gfx *D_80177E18;
     mat3RotateX(sp20, sp48, M2C_FIELD(arg0, const s32 *, 0x14));
     mat3RotateZ(sp48, sp20, M2C_FIELD(arg0, const s32 *, 0x18));
     buildObjectMatrix(arg0, sp48, 1);
-    branchCmd = D_80177E18++;
+    branchCmd = gDlCursor++;
     branchCmd->w0 = 0xDE000000;
     branchCmd->w1 = M2C_FIELD(arg0, const s32 *, 0xE4);
     setRenderState(-1, (s32 *)branchCmd);

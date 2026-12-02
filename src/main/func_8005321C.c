@@ -21,7 +21,7 @@ M2C_UNK drawFadingWrappedText(s32, void *);                 /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80008160;
 typedef struct { s32 w0; s32 w1; } CursorRec8;
-extern CursorRec8 *D_80177E18;
+extern CursorRec8 *gDlCursor;
 
 /* Draws the current message box text in the box's text color, or a debug placeholder when no text is set, then appends a pipe-sync command to the display list. */ void func_8005321C(void *box) {
     s32 text;
@@ -37,7 +37,7 @@ extern CursorRec8 *D_80177E18;
     } else {
         debugPrintf(&D_80008160);
     }
-    gfxCmd = D_80177E18++;
+    gfxCmd = gDlCursor++;
     gfxCmd->w0 = 0xE7000000;
     gfxCmd->w1 = 0;
 }

@@ -27,7 +27,7 @@ typedef struct {
 } Unk8002FBC0;
 
 extern VtxW spriteVerts[];
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 extern char D_80001230[];
 
 s32 isObjectInRange(void *arg0, s32 arg1);
@@ -154,23 +154,23 @@ s32 func_8002FBC0(Unk8002FBC0 *obj) {
     vtx3->tc[0] = 0;
     vtx3->tc[1] = texH;
     {
-        GfxW *gp = D_80177E18++;
+        GfxW *gp = gDlCursor++;
         gp->w0 = 0x01004008;
         gp->w1 = (u32)&spriteVerts[vtxIndex - 4];
     }
     {
-        GfxW *gp = D_80177E18++;
+        GfxW *gp = gDlCursor++;
         gp->w0 = 0x07000204;
         gp->w1 = 0x406;
     }
     {
-        GfxW *gp = D_80177E18++;
+        GfxW *gp = gDlCursor++;
         gp->w0 = 0x07000604;
         gp->w1 = 0x402;
     }
     bumpVertexCount(vtxIndex - firstSlot);
     {
-        GfxW *gp = D_80177E18++;
+        GfxW *gp = gDlCursor++;
         gp->w0 = 0xE7000000;
         gp->w1 = 0;
     }

@@ -18,7 +18,7 @@ typedef struct RState {
 
 extern RState gRdpStateCache;
 extern s32 gRenderStateChanges;
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 
 /* Updates the RDP render state from renderMode bits (-1 resets it). Compares the
  * requested state with gRdpStateCache and appends display-list commands only for
@@ -73,7 +73,7 @@ void func_80029F8C(s32 renderMode) {
     }
     if (want.x8 != gRdpStateCache.x8) {
         if (needSync) {
-            GfxW *_g = D_80177E18++;
+            GfxW *_g = gDlCursor++;
             _g->w0 = 0xE7000000;
             _g->w1 = 0;
             needSync = 0;
@@ -82,14 +82,14 @@ void func_80029F8C(s32 renderMode) {
         switch (want.x8) {
         case 0x40:
             {
-                GfxW *_g = D_80177E18++;
+                GfxW *_g = gDlCursor++;
                 _g->w0 = 0xD7000002;
                 _g->w1 = 0x80008000;
             }
             break;
         case 0x80:
             {
-                GfxW *_g = D_80177E18++;
+                GfxW *_g = gDlCursor++;
                 _g->w0 = 0xD7000000;
                 _g->w1 = 0x80008000;
             }
@@ -98,42 +98,42 @@ void func_80029F8C(s32 renderMode) {
     }
     if (want.x2C != gRdpStateCache.x2C) {
         if (needSync) {
-            GfxW *_g = D_80177E18++;
+            GfxW *_g = gDlCursor++;
             _g->w0 = 0xE7000000;
             _g->w1 = 0;
             needSync = 0;
         }
         gRdpStateCache.x2C = want.x2C;
         {
-            GfxW *_g = D_80177E18++;
+            GfxW *_g = gDlCursor++;
             _g->w0 = 0xE3001201;
             _g->w1 = want.x2C;
         }
     }
     if (want.x3C != gRdpStateCache.x3C) {
         if (needSync) {
-            GfxW *_g = D_80177E18++;
+            GfxW *_g = gDlCursor++;
             _g->w0 = 0xE7000000;
             _g->w1 = 0;
             needSync = 0;
         }
         gRdpStateCache.x3C = want.x3C;
         {
-            GfxW *_g = D_80177E18++;
+            GfxW *_g = gDlCursor++;
             _g->w0 = 0xE3000C00;
             _g->w1 = want.x3C;
         }
     }
     if (want.x30 != gRdpStateCache.x30) {
         if (needSync) {
-            GfxW *_g = D_80177E18++;
+            GfxW *_g = gDlCursor++;
             _g->w0 = 0xE7000000;
             _g->w1 = 0;
             needSync = 0;
         }
         gRdpStateCache.x30 = want.x30;
         {
-            GfxW *_g = D_80177E18++;
+            GfxW *_g = gDlCursor++;
             _g->w0 = 0xE3001001;
             _g->w1 = want.x30;
         }

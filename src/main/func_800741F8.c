@@ -24,7 +24,7 @@ void mat3Identity(void *);
 void setRenderState(s32);
 void loadTextureClamped(s32, s32, s32, s32);
 extern Vtx spriteVerts[];
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 
 /* Draws a flat 700x700 shadow quad on the ground (y = 0) under the object, textured with the shadow image and tinted by the object's alpha. */
 s32 func_800741F8(Obj *obj) {
@@ -80,13 +80,13 @@ s32 func_800741F8(Obj *obj) {
         spriteVerts[n + i].b = 0xFF;
         spriteVerts[n + i].a = obj->alpha;
     }
-    g = D_80177E18++;
+    g = gDlCursor++;
     g->w0 = 0x01004008;
     g->w1 = (u32)&spriteVerts[n];
-    g = D_80177E18++;
+    g = gDlCursor++;
     g->w0 = 0x07000604;
     g->w1 = 0x402;
-    g = D_80177E18++;
+    g = gDlCursor++;
     g->w0 = 0xE7000000;
     g->w1 = 0;
     setRenderState(-1);

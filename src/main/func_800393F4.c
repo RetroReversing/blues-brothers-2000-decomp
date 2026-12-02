@@ -18,7 +18,7 @@ s16 fixedCos(u16);                                      /* extern */
 s32 cameraGetMode();                                /* extern */
 M2C_UNK setPlayerDefaultTimer();                       /* extern */
 M2C_UNK clampCameraToBounds(void *);                      /* extern */
-s32 func_8000FAC4(void *);                          /* extern */
+s32 collideActorWithWorld(void *);                          /* extern */
 void *spawnSmokePuff(void *);                        /* extern */
 M2C_UNK spawnRandomEffect(void *);                      /* extern */
 s32 getImageEffectParam(M2C_UNK);                         /* extern */
@@ -36,7 +36,7 @@ s32 approachAngle16(s32, s32, M2C_UNK);               /* extern */
 M2C_UNK actorSetVelocityFromYaw(void *, M2C_UNK);             /* extern */
 M2C_UNK syncActorPrevPos(void *);                      /* extern */
 void *spawnImageEffect(M2C_UNK);                       /* extern */
-M2C_UNK func_80037164(void *, void *, void *);      /* extern */
+M2C_UNK slidePlayerAlongWalls(void *, void *, void *);      /* extern */
 M2C_UNK updateActorSpeedAnim(void *, s32);                 /* extern */
 s32 handleCancelButton(void *);                          /* extern */
 M2C_UNK handleActorHit(void *, f32, M2C_UNK);  /* extern */
@@ -426,7 +426,7 @@ block_102:
         arg0->f4C = (f32) (gFrameDeltaSec * arg0->f4C);
         arg0->f50 = (f32) (gFrameDeltaSec * arg0->f50);
         arg0->f54 = (f32) (gFrameDeltaSec * arg0->f54);
-        func_80037164(arg0, &arg0->f4, &arg0->f4C);
+        slidePlayerAlongWalls(arg0, &arg0->f4, &arg0->f4C);
         arg0->f4 += arg0->f4C;
         arg0->f4C /= gFrameDeltaSec;
         arg0->f8 += arg0->f50;
@@ -709,7 +709,7 @@ block_211:
         case 43:
             break;
         }
-        if (func_8000FAC4(arg0) == 0) {
+        if (collideActorWithWorld(arg0) == 0) {
             stepResult = updateGroundContact(arg0);
             arg0->f90 = stepResult;
             if (stepResult != 0) {

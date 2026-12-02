@@ -44,8 +44,8 @@ typedef struct Obj {
 
 extern char D_80001230[];
 extern Vtx spriteVerts[];
-extern u8 D_80177E18[];
-#define GP (*(GfxW **)D_80177E18)
+extern u8 gDlCursor[];
+#define GP (*(GfxW **)gDlCursor)
 
 /* Draws a textured, camera-facing quad for an object: returns 0 when it is out of range,
  * otherwise loads its texture, builds its transform, fills four vertices and emits the

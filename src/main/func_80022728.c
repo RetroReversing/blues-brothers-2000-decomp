@@ -19,7 +19,7 @@ extern char D_80000EC4[];
 extern s32 gRotMatCount;
 extern s32 D_800B9EB8;
 extern Mtx D_800CD530[][2];
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 extern s32 D_80177E28[];
 
 /* Builds the object's transform (rotation, scale, position) into the next pooled matrix, then queues it for the RSP. Returns the matrix index. */
@@ -111,7 +111,7 @@ s32 func_80022728(Obj *obj, s32 *rot, s32 mul)
     ip[14] = 0;
     ip[15] = 0;
     {
-        Gfx *g = D_80177E18++;
+        Gfx *g = gDlCursor++;
         mtx = &D_800CD530[gRotMatCount][D_800B9EB8];
         gRotMatCount++;
         g->w0 = 0xDA380003;

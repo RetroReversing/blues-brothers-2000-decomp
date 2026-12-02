@@ -34,7 +34,7 @@ extern s32 gTextWaveTime;
 extern f32 D_800B9EAC;
 extern f32 D_800B9EB0;
 extern f32 D_800B9EB4;
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 
 void guPerspective(MtxW *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 far, f32 scale);
 void guLookAtHilite(MtxW *m, LookAtW *l, HiliteW *h, f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt, f32 zAt,
@@ -68,27 +68,27 @@ void func_80089C18(void) {
     guLookAtReflectMtx(&D_80178238->refl[gFramebufferIdx], &D_80178238->reflLookAt[gFramebufferIdx], 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 100.0f, D_800B9EAC, D_800B9EB0, D_800B9EB4);
     {
-        GfxW *g = D_80177E18++;
+        GfxW *g = gDlCursor++;
         g->w0 = 0xDC08000A;
         g->w1 = (u32)&D_80178238->reflLookAt[gFramebufferIdx];
     }
     {
-        GfxW *g = D_80177E18++;
+        GfxW *g = gDlCursor++;
         g->w0 = 0xDC08030A;
         g->w1 = (u32)&D_80178238->reflLookAt[gFramebufferIdx] + 0x10;
     }
     {
-        GfxW *g = D_80177E18++;
+        GfxW *g = gDlCursor++;
         g->w0 = 0xDB0E0000;
         g->w1 = gPerspNorm;
     }
     {
-        GfxW *g = D_80177E18++;
+        GfxW *g = gDlCursor++;
         g->w0 = 0xDA380007;
         g->w1 = (u32)&D_80178238->proj[gFramebufferIdx] - 0x80000000;
     }
     {
-        GfxW *g = D_80177E18++;
+        GfxW *g = gDlCursor++;
         g->w0 = 0xDA380005;
         g->w1 = (u32)&D_80178238->view[gFramebufferIdx] - 0x80000000;
     }

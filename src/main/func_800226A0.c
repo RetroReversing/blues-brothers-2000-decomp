@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80177E18;
+extern void *gDlCursor;
 
 typedef struct { int field_0; int field_4; } __repair_record_temp_a2;
-/* Appends two RDP state commands to the display list at D_80177E18, using arg0 shifted into the upper half of the second word. */ void func_800226A0(s32 arg0) {
+/* Appends two RDP state commands to the display list at gDlCursor, using arg0 shifted into the upper half of the second word. */ void func_800226A0(s32 arg0) {
     void *temp_a2;
     void *temp_v1;
 
-    temp_v1 = D_80177E18;
+    temp_v1 = gDlCursor;
     temp_a2 = temp_v1;
     temp_v1 = temp_v1 + 8;
-    D_80177E18 = temp_v1;
+    gDlCursor = temp_v1;
     ((__repair_record_temp_a2*)temp_a2)->field_0 = 0xEE000000;
-    D_80177E18 = temp_v1 + 8;
+    gDlCursor = temp_v1 + 8;
     ((__repair_record_temp_a2*)temp_a2)->field_4 = arg0 << 0x10;
     M2C_FIELD(temp_v1, s32 *, 0) = 0xE2001D00;
     M2C_FIELD(temp_v1, s32 *, 4) = 4;

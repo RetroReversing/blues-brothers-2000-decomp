@@ -25,7 +25,7 @@ extern s32 gScreenWidth;
 extern s32 menuChoice;
 extern s32 D_8014AA98;
 typedef struct { s32 w0; s32 w1; } CursorRec8;
-extern CursorRec8 *D_80177E18;
+extern CursorRec8 *gDlCursor;
 
 /* Draws one line of the on-screen text box at the bottom of the screen, sized to fit the wrapped text, then calls the box's end callback once its timer has run out. */ void func_80088778(void *textBox) {
     s32 boxHeight = 0xC8;
@@ -50,10 +50,10 @@ extern CursorRec8 *D_80177E18;
     textIndex = (menuChoice * 0xB1) + M2C_FIELD(textBox, s32 *, 0x70);
     M2C_FIELD(textBox, s32 *, 0x64) = 0;
     drawWrappedText(gTextBoxMessages[textIndex], textBox);
-    dlPtr = D_80177E18;
+    dlPtr = gDlCursor;
     M2C_FIELD(textBox, s32 *, 0x64) = savedTimer;
     dlEntry = dlPtr++;
-    D_80177E18 = dlPtr;
+    gDlCursor = dlPtr;
     dlEntry->w0 = 0xE7000000;
     dlEntry->w1 = 0;
 }

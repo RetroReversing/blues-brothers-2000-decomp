@@ -46,7 +46,7 @@ s32 loadTextureClamped();
 s32 debugPrintf();
 extern char D_80001230[];
 extern Vtx spriteVerts[];
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 
 /* Draws one flat, horizontal textured quad for an object (used by puff effects). Checks range and
    height, loads the texture, builds the object matrix, takes four vertices from the sprite pool
@@ -157,10 +157,10 @@ s32 func_8002F604(Obj *obj) {
     vtx3->a = alpha;
     vtx3->s = 0;
     vtx3->t = tMax;
-    dl1 = D_80177E18++;
+    dl1 = gDlCursor++;
     dl1->w1 = (u32) &spriteVerts[vi - 4];
     dl1->w0 = 0x01004008;
-    dl2 = D_80177E18++;
+    dl2 = gDlCursor++;
     dl2->w0 = 0x07000204;
     dl2->w1 = 0x406;
     bumpVertexCount(vi - firstVert, dl1);

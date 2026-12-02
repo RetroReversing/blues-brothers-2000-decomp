@@ -15,7 +15,7 @@ s32 bumpVertexCount(s32);
 void debugPrintf(char *, ...);
 extern char D_80000E78[];
 extern Vtx_t spriteVerts[];
-extern Gwords *D_80177E18;
+extern Gwords *gDlCursor;
 
 /* Queues a white, textured screen rectangle: four vertices from the sprite pool,
  * then the display list commands that draw it as two triangles. */
@@ -73,17 +73,17 @@ void func_800200F0(s32 left, s32 top, s32 right, s32 bottom, s32 uMax, s32 vMax,
     vBottomLeft->tc[0] = 0;
     vBottomLeft->tc[1] = vMax;
     {
-        Gwords *g = D_80177E18++;
+        Gwords *g = gDlCursor++;
         g->w0 = 0x01004008;
         g->w1 = (u32)&spriteVerts[i - 4];
     }
     {
-        Gwords *g = D_80177E18++;
+        Gwords *g = gDlCursor++;
         g->w0 = 0x07000204;
         g->w1 = 0x406;
     }
     {
-        Gwords *g = D_80177E18++;
+        Gwords *g = gDlCursor++;
         g->w0 = 0x07000604;
         g->w1 = 0x402;
     }

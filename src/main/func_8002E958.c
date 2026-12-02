@@ -8,7 +8,7 @@ typedef struct {
 void setTextColor(s32, s32, s32, s32);
 void appendWipeOverlayGfx(void);
 void drawFadeOverlay(void);
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 extern s32 gWipeHeight;
 extern s32 gFadeState;
 extern s32 gWipeLine;
@@ -28,19 +28,19 @@ extern s32 gCamSpeedScale;
     gWipeLine = gWipeHeight;
     if (gWipeHeight != 0) {
         setTextColor(0, 0, 0, 0xFF);
-        g0 = D_80177E18++;
+        g0 = gDlCursor++;
         g0->w0 = 0xFCFFFFFF;
         g0->w1 = 0xFFFDF6FB;
-        g1 = D_80177E18++;
+        g1 = gDlCursor++;
         g1->w0 = 0xE200001C;
         g1->w1 = 0x00552230;
-        g2 = D_80177E18++;
+        g2 = gDlCursor++;
         g2->w0 = 0xF7000000;
         g2->w1 = 0xFF;
-        g3 = D_80177E18++;
+        g3 = gDlCursor++;
         g3->w0 = 0xF6000000 | (((gScreenWidth - 1) & 0x3FF) << 14) | ((gWipeLine & 0x3FF) << 2);
         g3->w1 = 0;
-        g4 = D_80177E18++;
+        g4 = gDlCursor++;
         g4->w0 = 0xF6000000 | (((gScreenWidth - 1) & 0x3FF) << 14) | (((gScreenHeight - 1) & 0x3FF) << 2);
         g4->w1 = ((gScreenHeight - gWipeLine) & 0x3FF) << 2;
     }

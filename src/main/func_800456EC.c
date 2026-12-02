@@ -25,14 +25,14 @@ typedef struct {
     u8 index;
 } TexRef;
 
-extern Gfx *D_80177E18;
+extern Gfx *gDlCursor;
 
 #define G(gfx, a, b) { Gfx *_g = (gfx)++; _g->w0 = (a); _g->w1 = (b); }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define TXL2WORDS(txls, b_txl) MAX(1, ((txls) * (b_txl) / 8))
 #define CALC_DXT(width, b_txl) (((1 << 11) + TXL2WORDS(width, b_txl) - 1) / TXL2WORDS(width, b_txl))
 
-/* Appends the RDP commands for a texture described by header (image, palette if the format has one, tile setup) to the global display list D_80177E18. */ void func_800456EC(TexHeader *header) {
+/* Appends the RDP commands for a texture described by header (image, palette if the format has one, tile setup) to the global display list gDlCursor. */ void func_800456EC(TexHeader *header) {
     Gfx *gfx;
     u8 *dataAddr;
     u8 *palAddr;
@@ -46,7 +46,7 @@ extern Gfx *D_80177E18;
 
     clampMirrorT = clampMirrorS = 0;
     dataAddr = (u8 *)header + 8;
-    gfx = D_80177E18;
+    gfx = gDlCursor;
     G(gfx, 0xE7000000, 0);
     npal = header->npal + 1;
     width = 1 << header->ws;
@@ -119,6 +119,6 @@ extern Gfx *D_80177E18;
     case 7:
         break;
     }
-    D_80177E18 = gfx;
+    gDlCursor = gfx;
 }
 

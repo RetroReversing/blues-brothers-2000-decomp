@@ -2,7 +2,7 @@
 #line 1 "func.c"
 s32 drawDebugChar(s32, s32);
 typedef struct { s32 w0; s32 w1; } CursorRec8;
-extern CursorRec8 *D_80177E18;
+extern CursorRec8 *gDlCursor;
 /* Draws a NUL-terminated debug string one character at a time, then appends a pipe-sync command to the debug display list. */ void func_8002889C(u8 *text)
 {
   s32 isFirstChar;
@@ -21,7 +21,7 @@ extern CursorRec8 *D_80177E18;
     isFirstChar = 0;
     goto loop_1;
   }
-  gfx = D_80177E18++;
+  gfx = gDlCursor++;
   gfx->w0 = 0xE7000000;
   gfx->w1 = 0;
 }

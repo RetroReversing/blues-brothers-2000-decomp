@@ -10,7 +10,7 @@ void mat3RotateZ(void *, void *, s32);
 void mat3Identity(void *);
 void gfxSetPrimColor(s32, s32, s32, s32);
 void setRenderState(s32, GfxW *);
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 
 typedef struct {
     u8 pad0[0x10];
@@ -33,11 +33,11 @@ s32 func_80020F50(ObjN *obj) {
     GfxW *g3;
 
     setSpriteRenderState();
-    g1 = D_80177E18++;
+    g1 = gDlCursor++;
     g1->w0 = 0xE7000000;
     g1->w1 = 0;
     gfxSetPrimColor(0xFF, 0xFF, 0xFF, obj->alpha);
-    g2 = D_80177E18++;
+    g2 = gDlCursor++;
     g2->w0 = 0xFCFFFFFF;
     g2->w1 = 0xFFFDF6FB;
     calcObjectViewPos(obj);
@@ -46,7 +46,7 @@ s32 func_80020F50(ObjN *obj) {
     mat3RotateX(tmpMtx, objMtx, obj->rotPitch);
     mat3RotateZ(objMtx, tmpMtx, obj->rotRoll);
     buildObjectMatrix(obj, objMtx, 1);
-    g3 = D_80177E18++;
+    g3 = gDlCursor++;
     g3->w0 = 0xDE000000;
     g3->w1 = obj->displayList;
     setRenderState(-1, g3);

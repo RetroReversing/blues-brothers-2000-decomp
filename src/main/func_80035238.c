@@ -22,7 +22,7 @@ typedef struct {
 extern CameraRig *gCameraRig;
 extern CameraTarget *gPlayerActor;
 s32 cameraGetMode(void);
-void func_80034E40(CameraRig *);
+void initPlayerCamera(CameraRig *);
 void updatePlayerCameraOrbit(void);
 void updateCameraNearSpline(void);
 void updateCameraNearSplineWide(void);
@@ -39,7 +39,7 @@ void func_80035238(void) {
     gCameraRig->unkC0 = 0;
     gPlayerActor->unk14 = 0;
     gCameraRig->unkD8 = 0;
-    func_80034E40(gCameraRig);
+    initPlayerCamera(gCameraRig);
     switch (cameraGetMode()) {
     case 0x21:
         gCameraRig->updateFn = cameraUpdateByMode;

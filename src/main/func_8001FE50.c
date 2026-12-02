@@ -9,7 +9,7 @@ s32 mat3Identity(s32 *);
 s32 setRenderState(s32, s32 *);
 s32 buildLightDisplayList(s32);
 typedef struct { s32 w0; s32 w1; } CursorRec8;
-extern CursorRec8 *D_80177E18;
+extern CursorRec8 *gDlCursor;
 typedef struct { s32 v; } Field_s32;
 /* Builds the object's transform matrix, adds its light list and render-mode commands when flagged, then appends a display-list call to the object's own list. */ s32 func_8001FE50(void *obj)
 {
@@ -56,11 +56,11 @@ typedef struct { s32 v; } Field_s32;
   }
   if ((((s32) ((((Field_s32 *) (((char *) obj) + 0x58))->v))) >> 2) & 1)
   {
-    modeCmd = D_80177E18++;
+    modeCmd = gDlCursor++;
     (modeCmd->w0) = 0xE200001C;
     (modeCmd->w1) = 0x552048;
   }
-  dl = D_80177E18++;
+  dl = gDlCursor++;
   (dl->w0) = 0xDE000000;
   (dl->w1) = (s32) ((((Field_s32 *) (((char *) obj) + 0xE4))->v));
   setRenderState(-1, dl);

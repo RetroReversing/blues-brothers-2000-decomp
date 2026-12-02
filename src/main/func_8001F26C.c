@@ -56,8 +56,8 @@ extern s32 gCamSpeedScale[];
 extern u8 D_800BD114[];
 extern s32 D_800F7910[];
 extern s32 gObjTriCounts[];
-extern u8 D_80177E18[];
-#define GP (*(GfxW **)D_80177E18)
+extern u8 gDlCursor[];
+#define GP (*(GfxW **)gDlCursor)
 
 /* Draws one object if it is on screen: builds its rotation, sets draw mode and a fade or flash, emits the display-list commands, and counts its triangles. */
 s32 func_8001F26C(Obj *obj) {

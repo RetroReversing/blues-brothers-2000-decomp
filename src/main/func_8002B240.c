@@ -3,7 +3,7 @@
 void *spawnEffectObj(s32, s32, s32, s32);
 s32 randomRange(s32, s32);
 extern s32 releaseSoundObject;
-extern s32 func_8002AFFC;
+extern s32 updateSpatialSound;
 
 typedef struct {
     char pad[0x70];
@@ -29,7 +29,7 @@ void *func_8002B240(s32 x, s32 y, s32 z, s32 kind, s32 scale, s32 life) {
     effect->size = scale;
     effect->frame = 0;
     effect->unk80 = 0;
-    effect->updateFn = &func_8002AFFC;
+    effect->updateFn = &updateSpatialSound;
     effect->drawFn = &releaseSoundObject;
     if (kind == 0xBA) {
         if (effect->life < 0xC8) {

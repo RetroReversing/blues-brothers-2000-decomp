@@ -82,7 +82,7 @@ typedef struct {
 }
 
 void setRenderState(s32);
-extern GfxW *D_80177E18;
+extern GfxW *gDlCursor;
 
 /* Emits the RDP commands that load a texture (and its palette, for 4- and 8-bit formats) from a
  * TexHeader, then sets the render state that matches its format. */
@@ -102,8 +102,8 @@ void func_8002C3B8(TexHeader *texHdr) {
     width = texHdr->width;
     type = texHdr->type;
     height = texHdr->height;
-    if (type == 4) { LTB4_A(D_80177E18++, imgData, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LTB4_B(D_80177E18++, imgData, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LoadTLUT(D_80177E18++, palData, 15); setRenderState(0x60); }
-    if (type == 8) { do { if (palData != NULL) { LTB_A(D_80177E18++, imgData, 2, 1, 2, 1, 1, 1, 1, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); do { LTB_B(D_80177E18++, imgData, 2, 1, 2, 1, 1, 1, 1, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LoadTLUT(D_80177E18++, palData, 255); setRenderState(0x60); } while (0); } else { LTB_A(D_80177E18++, imgData, 4, 1, 2, 1, 1, 1, 1, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LTB_B(D_80177E18++, imgData, 4, 1, 2, 1, 1, 1, 1, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); setRenderState(0x50); } } while (0); }
-    if (type == 16) { LTB_A(D_80177E18++, imgData, 0, 2, 2, 0, 0, 2, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LTB_B(D_80177E18++, imgData, 0, 2, 2, 0, 0, 2, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); setRenderState(0x50); }
-    if (type == 32) { LTB_A(D_80177E18++, imgData, 0, 3, 3, 0, 0, 4, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LTB_B(D_80177E18++, imgData, 0, 3, 3, 0, 0, 4, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); setRenderState(0x50); }
+    if (type == 4) { LTB4_A(gDlCursor++, imgData, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LTB4_B(gDlCursor++, imgData, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LoadTLUT(gDlCursor++, palData, 15); setRenderState(0x60); }
+    if (type == 8) { do { if (palData != NULL) { LTB_A(gDlCursor++, imgData, 2, 1, 2, 1, 1, 1, 1, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); do { LTB_B(gDlCursor++, imgData, 2, 1, 2, 1, 1, 1, 1, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LoadTLUT(gDlCursor++, palData, 255); setRenderState(0x60); } while (0); } else { LTB_A(gDlCursor++, imgData, 4, 1, 2, 1, 1, 1, 1, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LTB_B(gDlCursor++, imgData, 4, 1, 2, 1, 1, 1, 1, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); setRenderState(0x50); } } while (0); }
+    if (type == 16) { LTB_A(gDlCursor++, imgData, 0, 2, 2, 0, 0, 2, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LTB_B(gDlCursor++, imgData, 0, 2, 2, 0, 0, 2, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); setRenderState(0x50); }
+    if (type == 32) { LTB_A(gDlCursor++, imgData, 0, 3, 3, 0, 0, 4, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); LTB_B(gDlCursor++, imgData, 0, 3, 3, 0, 0, 4, 2, width, height, 0, clampMode, clampMode, wrapMask, wrapMask, 0, 0); setRenderState(0x50); }
 }
