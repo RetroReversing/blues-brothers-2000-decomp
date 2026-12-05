@@ -32130,7 +32130,154 @@
    "asm": "asm/nonmatchings/main/func_8000FAC4.s",
    "c": "src/main/func_8000FAC4.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     6340
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147485384
+     ],
+     [
+      3,
+      8,
+      2147485392
+     ],
+     [
+      3,
+      16,
+      2147485400
+     ],
+     [
+      3,
+      24,
+      2147485408
+     ],
+     [
+      3,
+      32,
+      2147485416
+     ],
+     [
+      3,
+      36,
+      2147485420
+     ],
+     [
+      3,
+      40,
+      2147485424
+     ],
+     [
+      3,
+      44,
+      2147485428
+     ],
+     [
+      3,
+      48,
+      2147485432
+     ],
+     [
+      3,
+      52,
+      2147485436
+     ],
+     [
+      3,
+      56,
+      2147485440
+     ],
+     [
+      3,
+      60,
+      2147485444
+     ],
+     [
+      3,
+      64,
+      2147485448
+     ],
+     [
+      3,
+      68,
+      2147485452
+     ],
+     [
+      3,
+      72,
+      2147485456
+     ],
+     [
+      3,
+      76,
+      2147485460
+     ],
+     [
+      3,
+      80,
+      2147485464
+     ],
+     [
+      3,
+      84,
+      2147485468
+     ],
+     [
+      3,
+      88,
+      2147485472
+     ],
+     [
+      3,
+      92,
+      2147485476
+     ],
+     [
+      3,
+      96,
+      2147485480
+     ],
+     [
+      3,
+      100,
+      2147485484
+     ],
+     [
+      3,
+      104,
+      2147485488
+     ],
+     [
+      3,
+      108,
+      2147485492
+     ],
+     [
+      3,
+      112,
+      2147485496
+     ],
+     [
+      3,
+      116,
+      2147485500
+     ],
+     [
+      3,
+      120,
+      2147485504
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80011388",
@@ -32207,7 +32354,18 @@
    "asm": "asm/nonmatchings/main/func_80011D30.s",
    "c": "src/main/func_80011D30.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     636
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80011FAC",
@@ -33228,7 +33386,49 @@
    "asm": "asm/nonmatchings/main/func_80016CF4.s",
    "c": "src/main/func_80016CF4.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     548
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147485888
+     ],
+     [
+      3,
+      8,
+      2147485896
+     ],
+     [
+      3,
+      16,
+      2147485904
+     ],
+     [
+      3,
+      20,
+      2147485908
+     ],
+     [
+      3,
+      24,
+      2147485912
+     ],
+     [
+      3,
+      28,
+      2147485916
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80016F18",
@@ -33727,7 +33927,84 @@
    "asm": "asm/nonmatchings/main/func_80019E3C.s",
    "c": "src/main/func_80019E3C.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     1952
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147486600
+     ],
+     [
+      3,
+      32,
+      2147486632
+     ],
+     [
+      3,
+      36,
+      2147486636
+     ],
+     [
+      3,
+      40,
+      2147486640
+     ],
+     [
+      3,
+      44,
+      2147486644
+     ],
+     [
+      3,
+      48,
+      2147486648
+     ],
+     [
+      3,
+      52,
+      2147486652
+     ],
+     [
+      3,
+      56,
+      2147486656
+     ],
+     [
+      3,
+      60,
+      2147486660
+     ],
+     [
+      3,
+      64,
+      2147486664
+     ],
+     [
+      3,
+      68,
+      2147486668
+     ],
+     [
+      3,
+      72,
+      2147486672
+     ],
+     [
+      3,
+      76,
+      2147486676
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8001A5DC",
@@ -33880,7 +34157,18 @@
    "asm": "asm/nonmatchings/main/func_8001B098.s",
    "c": "src/main/func_8001B098.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     980
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8001B46C",
@@ -34944,7 +35232,47 @@
    "asm": "asm/nonmatchings/main/func_80022C2C.s",
    "c": "src/main/func_80022C2C.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     3,
+     0,
+     688
+    ],
+    "own": [
+     [
+      2,
+      0,
+      2147487376
+     ],
+     [
+      2,
+      52,
+      2147487428
+     ],
+     [
+      2,
+      80,
+      2147487464
+     ],
+     [
+      2,
+      84,
+      2147487468
+     ],
+     [
+      2,
+      88,
+      2147487472
+     ],
+     [
+      2,
+      96,
+      2147487480
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80022EDC",
@@ -35400,7 +35728,18 @@
    "asm": "asm/nonmatchings/main/func_80024468.s",
    "c": "src/main/func_80024468.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     872
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_800247D0",
@@ -35441,7 +35780,39 @@
    "asm": "asm/nonmatchings/main/func_80024984.s",
    "c": "src/main/func_80024984.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     184
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147487752
+     ],
+     [
+      3,
+      8,
+      2147487760
+     ],
+     [
+      3,
+      16,
+      2147487768
+     ],
+     [
+      3,
+      24,
+      2147487776
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80024A3C",
@@ -35478,7 +35849,18 @@
    "asm": "asm/nonmatchings/main/func_80024B0C.s",
    "c": "src/main/func_80024B0C.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     76
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80024B58",
@@ -36428,7 +36810,22 @@
    "asm": "asm/nonmatchings/main/func_8002A3C8.s",
    "c": "src/main/func_8002A3C8.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     1940
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147488064
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_8002AB5C",
@@ -36697,7 +37094,22 @@
    "asm": "asm/nonmatchings/main/func_8002CEEC.s",
    "c": "src/main/func_8002CEEC.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     568
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147488208
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_8002D124",
@@ -36880,7 +37292,24 @@
    "asm": "asm/nonmatchings/main/func_8002D66C.s",
    "c": "src/main/func_8002D66C.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     272
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147488248
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8002D77C",
@@ -36890,7 +37319,18 @@
    "asm": "asm/nonmatchings/main/func_8002D77C.s",
    "c": "src/main/func_8002D77C.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     220
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8002D858",
@@ -36900,7 +37340,18 @@
    "asm": "asm/nonmatchings/main/func_8002D858.s",
    "c": "src/main/func_8002D858.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     156
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8002D8F4",
@@ -36910,7 +37361,18 @@
    "asm": "asm/nonmatchings/main/func_8002D8F4.s",
    "c": "src/main/func_8002D8F4.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     188
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8002D9B0",
@@ -37059,7 +37521,18 @@
    "asm": "asm/nonmatchings/main/func_8002E080.s",
    "c": "src/main/func_8002E080.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     80
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8002E0D0",
@@ -37078,7 +37551,29 @@
    "asm": "asm/nonmatchings/main/func_8002E100.s",
    "c": "src/main/func_8002E100.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     204
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147488280
+     ],
+     [
+      3,
+      8,
+      2147488288
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8002E1CC",
@@ -37955,7 +38450,29 @@
    "asm": "asm/nonmatchings/main/func_80034FEC.s",
    "c": "src/main/func_80034FEC.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     264
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147488480
+     ],
+     [
+      3,
+      8,
+      2147488488
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_800350F4",
@@ -38003,7 +38520,57 @@
    "asm": "asm/nonmatchings/main/func_80035364.s",
    "c": "src/main/func_80035364.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     1836
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147488716
+     ],
+     [
+      3,
+      4,
+      2147488720
+     ],
+     [
+      3,
+      8,
+      2147488724
+     ],
+     [
+      3,
+      12,
+      2147488728
+     ],
+     [
+      3,
+      16,
+      2147488732
+     ],
+     [
+      3,
+      24,
+      2147488736
+     ],
+     [
+      3,
+      32,
+      2147488744
+     ],
+     [
+      3,
+      40,
+      2147488752
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80035A90",
@@ -38035,7 +38602,18 @@
    "asm": "asm/nonmatchings/main/func_80036074.s",
    "c": "src/main/func_80036074.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     1084
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_800364B0",
@@ -38152,7 +38730,57 @@
    "asm": "asm/nonmatchings/main/func_80037164.s",
    "c": "src/main/func_80037164.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     2148
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147488896
+     ],
+     [
+      3,
+      8,
+      2147488904
+     ],
+     [
+      3,
+      16,
+      2147488912
+     ],
+     [
+      3,
+      24,
+      2147488920
+     ],
+     [
+      3,
+      32,
+      2147488928
+     ],
+     [
+      3,
+      40,
+      2147488936
+     ],
+     [
+      3,
+      48,
+      2147488944
+     ],
+     [
+      3,
+      56,
+      2147488952
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_800379C8",
@@ -38162,7 +38790,92 @@
    "asm": "asm/nonmatchings/main/func_800379C8.s",
    "c": "src/main/func_800379C8.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     3044
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147488956
+     ],
+     [
+      3,
+      4,
+      2147488960
+     ],
+     [
+      3,
+      8,
+      2147488964
+     ],
+     [
+      3,
+      12,
+      2147488968
+     ],
+     [
+      3,
+      16,
+      2147488972
+     ],
+     [
+      3,
+      20,
+      2147488976
+     ],
+     [
+      3,
+      24,
+      2147488984
+     ],
+     [
+      3,
+      32,
+      2147488992
+     ],
+     [
+      3,
+      40,
+      2147489000
+     ],
+     [
+      3,
+      48,
+      2147489008
+     ],
+     [
+      3,
+      56,
+      2147489016
+     ],
+     [
+      3,
+      64,
+      2147489024
+     ],
+     [
+      3,
+      72,
+      2147489032
+     ],
+     [
+      3,
+      80,
+      2147489040
+     ],
+     [
+      3,
+      88,
+      2147489048
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_800385AC",
@@ -38172,7 +38885,47 @@
    "asm": "asm/nonmatchings/main/func_800385AC.s",
    "c": "src/main/func_800385AC.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     1752
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147489052
+     ],
+     [
+      3,
+      4,
+      2147489056
+     ],
+     [
+      3,
+      8,
+      2147489064
+     ],
+     [
+      3,
+      16,
+      2147489072
+     ],
+     [
+      3,
+      24,
+      2147489080
+     ],
+     [
+      3,
+      28,
+      2147489084
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80038C84",
@@ -38191,7 +38944,18 @@
    "asm": "asm/nonmatchings/main/func_80038CF8.s",
    "c": "src/main/func_80038CF8.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     1152
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80039178",
@@ -38879,7 +39643,39 @@
    "asm": "asm/nonmatchings/main/func_800424FC.s",
    "c": "src/main/func_800424FC.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     3,
+     0,
+     2472
+    ],
+    "own": [
+     [
+      2,
+      0,
+      2147514640
+     ],
+     [
+      2,
+      20,
+      2147514660
+     ],
+     [
+      2,
+      36,
+      2147514676
+     ],
+     [
+      2,
+      48,
+      2147514688
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80042EA4",
@@ -39113,7 +39909,114 @@
    "asm": "asm/nonmatchings/main/func_80046F58.s",
    "c": "src/main/func_80046F58.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     1536
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147515072
+     ],
+     [
+      3,
+      8,
+      2147515080
+     ],
+     [
+      3,
+      16,
+      2147515088
+     ],
+     [
+      3,
+      20,
+      2147515092
+     ],
+     [
+      3,
+      24,
+      2147515096
+     ],
+     [
+      3,
+      32,
+      2147515104
+     ],
+     [
+      3,
+      40,
+      2147515112
+     ],
+     [
+      3,
+      48,
+      2147515120
+     ],
+     [
+      3,
+      56,
+      2147515128
+     ],
+     [
+      3,
+      64,
+      2147515136
+     ],
+     [
+      3,
+      72,
+      2147515144
+     ],
+     [
+      3,
+      80,
+      2147515152
+     ],
+     [
+      3,
+      88,
+      2147515160
+     ],
+     [
+      3,
+      96,
+      2147515168
+     ],
+     [
+      3,
+      104,
+      2147515176
+     ],
+     [
+      3,
+      108,
+      2147515180
+     ],
+     [
+      3,
+      112,
+      2147515184
+     ],
+     [
+      3,
+      116,
+      2147515188
+     ],
+     [
+      3,
+      120,
+      2147515192
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80047558",
@@ -39184,7 +40087,99 @@
    "asm": "asm/nonmatchings/main/func_80047B34.s",
    "c": "src/main/func_80047B34.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     1512
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147515256
+     ],
+     [
+      3,
+      8,
+      2147515264
+     ],
+     [
+      3,
+      16,
+      2147515272
+     ],
+     [
+      3,
+      24,
+      2147515280
+     ],
+     [
+      3,
+      32,
+      2147515288
+     ],
+     [
+      3,
+      40,
+      2147515296
+     ],
+     [
+      3,
+      44,
+      2147515300
+     ],
+     [
+      3,
+      48,
+      2147515304
+     ],
+     [
+      3,
+      56,
+      2147515312
+     ],
+     [
+      3,
+      64,
+      2147515320
+     ],
+     [
+      3,
+      72,
+      2147515328
+     ],
+     [
+      3,
+      80,
+      2147515336
+     ],
+     [
+      3,
+      88,
+      2147515344
+     ],
+     [
+      3,
+      96,
+      2147515352
+     ],
+     [
+      3,
+      100,
+      2147515356
+     ],
+     [
+      3,
+      104,
+      2147515360
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8004811C",
@@ -39378,7 +40373,44 @@
    "asm": "asm/nonmatchings/main/func_800493A0.s",
    "c": "src/main/func_800493A0.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     3,
+     0,
+     3680
+    ],
+    "own": [
+     [
+      2,
+      0,
+      2147515668
+     ],
+     [
+      2,
+      32,
+      2147515700
+     ],
+     [
+      2,
+      36,
+      2147515704
+     ],
+     [
+      2,
+      40,
+      2147515708
+     ],
+     [
+      2,
+      48,
+      2147515712
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8004A200",
@@ -39388,7 +40420,49 @@
    "asm": "asm/nonmatchings/main/func_8004A200.s",
    "c": "src/main/func_8004A200.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     3,
+     0,
+     5168
+    ],
+    "own": [
+     [
+      2,
+      0,
+      2147515720
+     ],
+     [
+      2,
+      40,
+      2147515760
+     ],
+     [
+      2,
+      48,
+      2147515768
+     ],
+     [
+      2,
+      52,
+      2147515772
+     ],
+     [
+      2,
+      56,
+      2147515776
+     ],
+     [
+      2,
+      64,
+      2147515784
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8004B630",
@@ -39398,7 +40472,34 @@
    "asm": "asm/nonmatchings/main/func_8004B630.s",
    "c": "src/main/func_8004B630.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     1036
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147515792
+     ],
+     [
+      3,
+      8,
+      2147515800
+     ],
+     [
+      3,
+      16,
+      2147515808
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8004BA40",
@@ -39448,7 +40549,29 @@
    "asm": "asm/nonmatchings/main/func_8004BDCC.s",
    "c": "src/main/func_8004BDCC.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     568
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147515836
+     ],
+     [
+      3,
+      4,
+      2147515840
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8004C004",
@@ -39467,7 +40590,29 @@
    "asm": "asm/nonmatchings/main/func_8004C020.s",
    "c": "src/main/func_8004C020.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     1900
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147515876
+     ],
+     [
+      3,
+      4,
+      2147515880
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8004C78C",
@@ -39477,7 +40622,29 @@
    "asm": "asm/nonmatchings/main/func_8004C78C.s",
    "c": "src/main/func_8004C78C.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     1892
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147515884
+     ],
+     [
+      3,
+      4,
+      2147515888
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8004CEF0",
@@ -39487,7 +40654,27 @@
    "asm": "asm/nonmatchings/main/func_8004CEF0.s",
    "c": "src/main/func_8004CEF0.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     600
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147515892
+     ],
+     [
+      3,
+      8,
+      2147515896
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_8004D148",
@@ -40086,7 +41273,39 @@
    "asm": "asm/nonmatchings/main/func_800516F0.s",
    "c": "src/main/func_800516F0.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     3,
+     0,
+     616
+    ],
+    "own": [
+     [
+      2,
+      0,
+      2147516504
+     ],
+     [
+      2,
+      20,
+      2147516524
+     ],
+     [
+      2,
+      24,
+      2147516528
+     ],
+     [
+      2,
+      28,
+      2147516532
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80051958",
@@ -40638,7 +41857,47 @@
    "asm": "asm/nonmatchings/main/func_800549F8.s",
    "c": "src/main/func_800549F8.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     504
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147517076
+     ],
+     [
+      3,
+      4,
+      2147517080
+     ],
+     [
+      3,
+      8,
+      2147517088
+     ],
+     [
+      3,
+      16,
+      2147517096
+     ],
+     [
+      3,
+      20,
+      2147517100
+     ],
+     [
+      3,
+      24,
+      2147517104
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80054BF0",
@@ -40648,7 +41907,52 @@
    "asm": "asm/nonmatchings/main/func_80054BF0.s",
    "c": "src/main/func_80054BF0.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     564
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147517108
+     ],
+     [
+      3,
+      4,
+      2147517112
+     ],
+     [
+      3,
+      8,
+      2147517116
+     ],
+     [
+      3,
+      12,
+      2147517120
+     ],
+     [
+      3,
+      16,
+      2147517124
+     ],
+     [
+      3,
+      24,
+      2147517128
+     ],
+     [
+      3,
+      32,
+      2147517136
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80054E24",
@@ -41066,7 +42370,29 @@
    "asm": "asm/nonmatchings/main/func_8005738C.s",
    "c": "src/main/func_8005738C.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     332
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147517464
+     ],
+     [
+      3,
+      4,
+      2147517468
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_800574D8",
@@ -41076,7 +42402,29 @@
    "asm": "asm/nonmatchings/main/func_800574D8.s",
    "c": "src/main/func_800574D8.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     384
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147517472
+     ],
+     [
+      3,
+      4,
+      2147517476
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80057658",
@@ -41086,7 +42434,29 @@
    "asm": "asm/nonmatchings/main/func_80057658.s",
    "c": "src/main/func_80057658.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     512
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147517480
+     ],
+     [
+      3,
+      4,
+      2147517484
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80057858",
@@ -41096,7 +42466,24 @@
    "asm": "asm/nonmatchings/main/func_80057858.s",
    "c": "src/main/func_80057858.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     392
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147517488
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_800579E0",
@@ -41169,7 +42556,39 @@
    "asm": "asm/nonmatchings/main/func_80058820.s",
    "c": "src/main/func_80058820.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     420
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147517532
+     ],
+     [
+      3,
+      4,
+      2147517536
+     ],
+     [
+      3,
+      8,
+      2147517540
+     ],
+     [
+      3,
+      12,
+      2147517544
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_800589C4",
@@ -41798,7 +43217,32 @@
    "asm": "asm/nonmatchings/main/func_8005F4E0.s",
    "c": "src/main/func_8005F4E0.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     972
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147518536
+     ],
+     [
+      3,
+      20,
+      2147518556
+     ],
+     [
+      3,
+      24,
+      2147518568
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_8005F8AC",
@@ -41903,7 +43347,18 @@
    "asm": "asm/nonmatchings/main/func_8005FE74.s",
    "c": "src/main/func_8005FE74.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     928
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80060214",
@@ -41982,7 +43437,29 @@
    "asm": "asm/nonmatchings/main/func_80060C94.s",
    "c": "src/main/func_80060C94.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     432
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147518736
+     ],
+     [
+      3,
+      4,
+      2147518740
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80060E44",
@@ -42161,7 +43638,34 @@
    "asm": "asm/nonmatchings/main/func_80062A90.s",
    "c": "src/main/func_80062A90.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     724
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147519232
+     ],
+     [
+      3,
+      8,
+      2147519240
+     ],
+     [
+      3,
+      12,
+      2147519244
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80062D64",
@@ -42277,7 +43781,34 @@
    "asm": "asm/nonmatchings/main/func_80064024.s",
    "c": "src/main/func_80064024.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     268
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147519312
+     ],
+     [
+      3,
+      8,
+      2147519320
+     ],
+     [
+      3,
+      16,
+      2147519328
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80064130",
@@ -42465,7 +43996,16 @@
    "asm": "asm/nonmatchings/main/func_80065D68.s",
    "c": "src/main/func_80065D68.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     540
+    ],
+    "own": [],
+    "calls": {}
+   }
   },
   {
    "name": "func_80065F84",
@@ -42669,7 +44209,34 @@
    "asm": "asm/nonmatchings/main/func_80067C6C.s",
    "c": "src/main/func_80067C6C.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     840
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147519800
+     ],
+     [
+      3,
+      4,
+      2147519804
+     ],
+     [
+      3,
+      8,
+      2147519808
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80067FB4",
@@ -43081,7 +44648,39 @@
    "asm": "asm/nonmatchings/main/func_8006A254.s",
    "c": "src/main/func_8006A254.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     576
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147520108
+     ],
+     [
+      3,
+      4,
+      2147520112
+     ],
+     [
+      3,
+      8,
+      2147520116
+     ],
+     [
+      3,
+      12,
+      2147520120
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8006A494",
@@ -43261,7 +44860,18 @@
    "asm": "asm/nonmatchings/main/func_8006B244.s",
    "c": "src/main/func_8006B244.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     504
+    ],
+    "own": [],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8006B43C",
@@ -43847,7 +45457,47 @@
    "asm": "asm/nonmatchings/main/func_8006FABC.s",
    "c": "src/main/func_8006FABC.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     668
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147520548
+     ],
+     [
+      3,
+      4,
+      2147520552
+     ],
+     [
+      3,
+      8,
+      2147520556
+     ],
+     [
+      3,
+      16,
+      2147520560
+     ],
+     [
+      3,
+      24,
+      2147520568
+     ],
+     [
+      3,
+      32,
+      2147520576
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_8006FD58",
@@ -44230,7 +45880,29 @@
    "asm": "asm/nonmatchings/main/func_800721A8.s",
    "c": "src/main/func_800721A8.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     360
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147520660
+     ],
+     [
+      3,
+      4,
+      2147520664
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80072310",
@@ -44398,7 +46070,57 @@
    "asm": "asm/nonmatchings/main/func_80073644.s",
    "c": "src/main/func_80073644.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     912
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147520796
+     ],
+     [
+      3,
+      4,
+      2147520800
+     ],
+     [
+      3,
+      8,
+      2147520804
+     ],
+     [
+      3,
+      12,
+      2147520808
+     ],
+     [
+      3,
+      16,
+      2147520812
+     ],
+     [
+      3,
+      20,
+      2147520816
+     ],
+     [
+      3,
+      24,
+      2147520820
+     ],
+     [
+      3,
+      28,
+      2147520840
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_800739D4",
@@ -44515,7 +46237,29 @@
    "asm": "asm/nonmatchings/main/func_80074600.s",
    "c": "src/main/func_80074600.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     640
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147520932
+     ],
+     [
+      3,
+      4,
+      2147520936
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80074880",
@@ -44543,7 +46287,29 @@
    "asm": "asm/nonmatchings/main/func_80074A28.s",
    "c": "src/main/func_80074A28.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     388
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147520940
+     ],
+     [
+      3,
+      4,
+      2147520944
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80074BAC",
@@ -44580,7 +46346,32 @@
    "asm": "asm/nonmatchings/main/func_80074DDC.s",
    "c": "src/main/func_80074DDC.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     408
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147520948
+     ],
+     [
+      3,
+      4,
+      2147520952
+     ],
+     [
+      3,
+      8,
+      2147520960
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80074F74",
@@ -44608,7 +46399,29 @@
    "asm": "asm/nonmatchings/main/func_80075008.s",
    "c": "src/main/func_80075008.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     616
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147520968
+     ],
+     [
+      3,
+      4,
+      2147520972
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80075270",
@@ -44741,7 +46554,42 @@
    "asm": "asm/nonmatchings/main/func_80075A1C.s",
    "c": "src/main/func_80075A1C.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     1072
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147521036
+     ],
+     [
+      3,
+      8,
+      2147521040
+     ],
+     [
+      3,
+      28,
+      2147521060
+     ],
+     [
+      3,
+      32,
+      2147521064
+     ],
+     [
+      3,
+      40,
+      2147521072
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80075E4C",
@@ -44854,7 +46702,32 @@
    "asm": "asm/nonmatchings/main/func_800764B8.s",
    "c": "src/main/func_800764B8.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     684
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147521140
+     ],
+     [
+      3,
+      8,
+      2147521144
+     ],
+     [
+      3,
+      16,
+      2147521152
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80076764",
@@ -45019,7 +46892,29 @@
    "asm": "asm/nonmatchings/main/func_800772FC.s",
    "c": "src/main/func_800772FC.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     236
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147521184
+     ],
+     [
+      3,
+      8,
+      2147521192
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_800773E8",
@@ -45040,7 +46935,34 @@
    "asm": "asm/nonmatchings/main/func_8007756C.s",
    "c": "src/main/func_8007756C.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     356
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147521200
+     ],
+     [
+      3,
+      4,
+      2147521204
+     ],
+     [
+      3,
+      8,
+      2147521208
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_800776D0",
@@ -45305,7 +47227,27 @@
    "asm": "asm/nonmatchings/main/func_80078D94.s",
    "c": "src/main/func_80078D94.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     676
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147521404
+     ],
+     [
+      3,
+      8,
+      2147521408
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80079038",
@@ -45733,7 +47675,42 @@
    "asm": "asm/nonmatchings/main/func_8007B94C.s",
    "c": "src/main/func_8007B94C.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     728
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147521820
+     ],
+     [
+      3,
+      4,
+      2147521824
+     ],
+     [
+      3,
+      8,
+      2147521828
+     ],
+     [
+      3,
+      16,
+      2147521832
+     ],
+     [
+      3,
+      24,
+      2147521840
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_8007BC24",
@@ -45772,7 +47749,24 @@
    "asm": "asm/nonmatchings/main/func_8007BE98.s",
    "c": "src/main/func_8007BE98.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     816
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147521888
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8007C1C8",
@@ -46023,7 +48017,24 @@
    "asm": "asm/nonmatchings/main/func_8007DFAC.s",
    "c": "src/main/func_8007DFAC.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     132
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147522032
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8007E030",
@@ -46102,7 +48113,49 @@
    "asm": "asm/nonmatchings/main/func_8007E810.s",
    "c": "src/main/func_8007E810.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     692
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147522084
+     ],
+     [
+      3,
+      4,
+      2147522088
+     ],
+     [
+      3,
+      8,
+      2147522092
+     ],
+     [
+      3,
+      12,
+      2147522096
+     ],
+     [
+      3,
+      16,
+      2147522100
+     ],
+     [
+      3,
+      20,
+      2147522104
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8007EAC4",
@@ -46172,7 +48225,29 @@
    "asm": "asm/nonmatchings/main/func_8007F364.s",
    "c": "src/main/func_8007F364.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     1144
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147522168
+     ],
+     [
+      3,
+      28,
+      2147522224
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_8007F7DC",
@@ -46262,7 +48337,29 @@
    "asm": "asm/nonmatchings/main/func_8007FE90.s",
    "c": "src/main/func_8007FE90.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     536
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147522320
+     ],
+     [
+      3,
+      4,
+      2147522324
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_800800A8",
@@ -46377,7 +48474,32 @@
    "asm": "asm/nonmatchings/main/func_80080BAC.s",
    "c": "src/main/func_80080BAC.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     3,
+     0,
+     560
+    ],
+    "own": [
+     [
+      2,
+      0,
+      2147522356
+     ],
+     [
+      2,
+      32,
+      2147522428
+     ],
+     [
+      2,
+      64,
+      2147522460
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_80080DDC",
@@ -46479,7 +48601,24 @@
    "asm": "asm/nonmatchings/main/func_80081188.s",
    "c": "src/main/func_80081188.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     300
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147522492
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_800812B4",
@@ -46489,7 +48628,39 @@
    "asm": "asm/nonmatchings/main/func_800812B4.s",
    "c": "src/main/func_800812B4.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     724
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147522496
+     ],
+     [
+      3,
+      4,
+      2147522500
+     ],
+     [
+      3,
+      8,
+      2147522504
+     ],
+     [
+      3,
+      16,
+      2147522512
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80081588",
@@ -46804,7 +48975,29 @@
    "asm": "asm/nonmatchings/main/func_80083B04.s",
    "c": "src/main/func_80083B04.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     448
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147522960
+     ],
+     [
+      3,
+      4,
+      2147522964
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80083CC4",
@@ -46834,7 +49027,24 @@
    "asm": "asm/nonmatchings/main/func_80083EDC.s",
    "c": "src/main/func_80083EDC.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     292
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147522988
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80084000",
@@ -46844,7 +49054,32 @@
    "asm": "asm/nonmatchings/main/func_80084000.s",
    "c": "src/main/func_80084000.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     636
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147523028
+     ],
+     [
+      3,
+      4,
+      2147523032
+     ],
+     [
+      3,
+      8,
+      2147523040
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_8008427C",
@@ -46903,7 +49138,57 @@
    "asm": "asm/nonmatchings/main/func_80084CCC.s",
    "c": "src/main/func_80084CCC.c",
    "entry_only": true,
-   "own": {}
+   "own": {},
+   "links": {
+    "span": [
+     2,
+     0,
+     1292
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147523156
+     ],
+     [
+      3,
+      4,
+      2147523160
+     ],
+     [
+      3,
+      8,
+      2147523164
+     ],
+     [
+      3,
+      16,
+      2147523168
+     ],
+     [
+      3,
+      24,
+      2147523176
+     ],
+     [
+      3,
+      28,
+      2147523180
+     ],
+     [
+      3,
+      32,
+      2147523184
+     ],
+     [
+      3,
+      40,
+      2147523192
+     ]
+    ],
+    "calls": {}
+   }
   },
   {
    "name": "func_800851D8",
@@ -47007,7 +49292,24 @@
    "asm": "asm/nonmatchings/main/func_80085998.s",
    "c": "src/main/func_80085998.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     196
+    ],
+    "own": [
+     [
+      3,
+      0,
+      2147523276
+     ]
+    ],
+    "calls": {
+     "sqrtf": 2148090704
+    }
+   }
   },
   {
    "name": "func_80085A5C",
@@ -47427,7 +49729,18 @@
    "asm": "asm/nonmatchings/main/func_8008990C.s",
    "c": "src/main/func_8008990C.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     184
+    ],
+    "own": [],
+    "calls": {
+     "__udivdi3": 2148175248
+    }
+   }
   },
   {
    "name": "func_800899C4",
@@ -51213,7 +53526,18 @@
    "asm": "asm/nonmatchings/code_8008C378/func_800A3FBC.s",
    "c": "src/code_8008C378/func_800A3FBC.c",
    "own": {},
-   "entry_only": true
+   "entry_only": true,
+   "links": {
+    "span": [
+     2,
+     0,
+     44
+    ],
+    "own": [],
+    "calls": {
+     "__rmonStopUserThreads": 2148161420
+    }
+   }
   },
   {
    "name": "func_800A3FE8",
@@ -57613,7 +59937,8 @@
      "platforms": [
       "macos-arm64"
      ],
-     "build": "gcc-2.7.2-kmc"
+     "build": "gcc-2.7.2-kmc",
+     "recipe": 2
     },
     {
      "url": "https://codeload.github.com/decompals/mips-binutils-2.6/tar.gz/54514ded39ceb32165a125ddba04ca5b551773a2",
@@ -57626,6 +59951,469 @@
      "build": "binutils-2.6-kmc"
     }
    ]
+  },
+  "gcc-2.8.1-pm-sn-as": {
+   "name": "GCC 2.8.1 + SN ASN64 2.56",
+   "cc": [],
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "parts": [
+    {
+     "url": "https://github.com/pmret/gcc-papermario/releases/download/master/linux.tar.gz",
+     "sha256": "1156cf0d6a88a64c20e2a10fc9445d99cb9a38518f432b1669528dfa82ebb45f",
+     "file": "pm-gcc-linux.tar.gz",
+     "platforms": [
+      "linux-x86_64"
+     ]
+    },
+    {
+     "url": "https://github.com/pmret/gcc-papermario/releases/download/master/mac.tar.gz",
+     "sha256": "772efc8272a992401f9a9a3faef58ef2f4b6028e792afa0015d894de96fe584e",
+     "file": "pm-gcc-mac.tar.gz",
+     "platforms": [
+      "macos-x86_64"
+     ],
+     "rosetta": true
+    },
+    {
+     "url": "https://codeload.github.com/pmret/gcc-papermario/tar.gz/d97824ffc7517675646960442b3f512a473e4404",
+     "sha256": "9d8ce88450d2df774f28931b7dfa84588cfe50419753887d6130efe75260b2f3",
+     "file": "gcc-papermario-d97824ffc7517675646960442b3f512a473e4404.tar.gz",
+     "subdir": "gcc-papermario-d97824ffc7517675646960442b3f512a473e4404",
+     "platforms": [
+      "macos-arm64"
+     ],
+     "build": "gcc-papermario",
+     "recipe": 2
+    }
+   ],
+   "cmd": [
+    "{python}",
+    "{driver}",
+    "--gcc",
+    "{tc}/gcc",
+    "--assembler",
+    "{tc:sn-n64-272-0001}/asn64.exe",
+    "--converter",
+    "{tc:psyq-obj-parser}/psyq-obj-parser",
+    "--runner",
+    "{tc:wibo}/wibo",
+    "{src}",
+    "{obj}",
+    "{include}",
+    "{flags}"
+   ],
+   "driver": "sn64.py",
+   "requires": [
+    "sn-n64-272-0001",
+    "wibo",
+    "psyq-obj-parser"
+   ],
+   "license": "proprietary"
+  },
+  "sn-n64-272-0001": {
+   "name": "SN Systems N64 GCC 2.7.2 (0001)",
+   "cc": [],
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mhard-float"
+   ],
+   "parts": [
+    {
+     "url": "https://github.com/decompme/compilers/releases/download/compilers/n64_sn272_0001.tar.gz",
+     "sha256": "17c57ccd5f2305fe5445c576d4cc2c1fea681dd78b29dd3d1f15c5ca0fdf2cea",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ]
+    }
+   ],
+   "cmd": [
+    "{python}",
+    "{driver}",
+    "--cc",
+    "{tc}/cc1n64.exe",
+    "--cxx",
+    "{tc}/cc1pln64.exe",
+    "--cpp",
+    "{tc}/cppn64.exe",
+    "--native-cpp",
+    "{tc?:sn-n64-272-970404}/cpp",
+    "--assembler",
+    "{tc}/asn64.exe",
+    "--converter",
+    "{tc:psyq-obj-parser}/psyq-obj-parser",
+    "--runner",
+    "{tc:wibo}/wibo",
+    "{src}",
+    "{obj}",
+    "{include}",
+    "{flags}"
+   ],
+   "driver": "sn64.py",
+   "requires": [
+    "wibo",
+    "psyq-obj-parser"
+   ],
+   "license": "proprietary"
+  },
+  "wibo": {
+   "name": "wibo",
+   "cc": [],
+   "flags": [],
+   "parts": [
+    {
+     "url": "https://github.com/decompals/wibo/releases/download/1.2.0/wibo-x86_64",
+     "sha256": "13f86a2d618f0dbe67179d349625345eabf9b46450295cb4c904e49f6aff85af",
+     "platforms": [
+      "linux-x86_64"
+     ],
+     "binary": "wibo"
+    },
+    {
+     "url": "https://github.com/decompals/wibo/releases/download/1.2.0/wibo-macos",
+     "sha256": "2b3000ef6a7a490c24ccd71967735ae0005e218922e51806cca1b8d77fd3cf7c",
+     "platforms": [
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "rosetta": true,
+     "binary": "wibo"
+    }
+   ]
+  },
+  "psyq-obj-parser": {
+   "name": "PsyQ object to ELF converter",
+   "cc": [],
+   "flags": [],
+   "parts": [
+    {
+     "url": "https://codeload.github.com/grumpycoders/pcsx-redux/tar.gz/8a86b7ec1d246eb5ae9b213cac27aa2f7854a176",
+     "sha256": "bebf3b6c67315a33191d1c338ad04297d1a3e10a5e8049bb4409492d489372a7",
+     "file": "psyq-pcsx-8a86b7ec1d246eb5ae9b213cac27aa2f7854a176.tar.gz",
+     "subdir": "pcsx-redux-8a86b7ec1d246eb5ae9b213cac27aa2f7854a176",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "into": "source/pcsx"
+    },
+    {
+     "url": "https://codeload.github.com/fmtlib/fmt/tar.gz/407c905e45ad75fc29bf0f9bb7c5c2fd3475976f",
+     "sha256": "2bc1fe4a5b6d5d6a614239b4ca1d520e66e152a02d3d262684d26dfd6ab3438a",
+     "file": "psyq-fmt-407c905e45ad75fc29bf0f9bb7c5c2fd3475976f.tar.gz",
+     "subdir": "fmt-407c905e45ad75fc29bf0f9bb7c5c2fd3475976f",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "into": "source/fmt"
+    },
+    {
+     "url": "https://codeload.github.com/serge1/ELFIO/tar.gz/8ae6cec5d60495822ecd57d736f66149da9b1830",
+     "sha256": "71c1a72e3fac6c9db3d4126c8f9b84bbda902e8dfb563f6dfcbed454636fa1c5",
+     "file": "psyq-elfio-8ae6cec5d60495822ecd57d736f66149da9b1830.tar.gz",
+     "subdir": "ELFIO-8ae6cec5d60495822ecd57d736f66149da9b1830",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "into": "source/elfio"
+    },
+    {
+     "url": "https://codeload.github.com/Taywee/args/tar.gz/794f2dc7caa306984cf385cbb8e7176146514959",
+     "sha256": "009aad8e019da87322cea8feaee68f8b2d1d5434511b23743292bdf474cdd983",
+     "file": "psyq-args-794f2dc7caa306984cf385cbb8e7176146514959.tar.gz",
+     "subdir": "args-794f2dc7caa306984cf385cbb8e7176146514959",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "into": "source/args"
+    },
+    {
+     "url": "https://codeload.github.com/Neargye/magic_enum/tar.gz/e55b9b54d5cf61f8e117cafb17846d7d742dd3b4",
+     "sha256": "bdb15ee58b44988a493b514194ca7e770b7c69d8af0c93d4447bcfa5fc044e3a",
+     "file": "psyq-magic_enum-e55b9b54d5cf61f8e117cafb17846d7d742dd3b4.tar.gz",
+     "subdir": "magic_enum-e55b9b54d5cf61f8e117cafb17846d7d742dd3b4",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "into": "source/magic_enum"
+    }
+   ],
+   "build": "psyq-obj-parser"
+  },
+  "sn64.py": {
+   "name": "decompdecomp's sn64.py",
+   "parts": [],
+   "files": {
+    "sn64.py": "\"\"\"Original SN64 compiler + assembler, with a pinned PsyQ-to-ELF converter.\n\nInvoked as a standalone script inside the normal compiler sandbox. No game data,\ntool installation or executable lookup belongs here; every tool path is explicit.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport re\nimport subprocess\nimport sys\nfrom pathlib import Path\n\n# The cppn64.exe builds whose output the reconstructed SN64 GCC's native cpp (sn-n64-272-970404) reproduces byte for\n# byte once its LF line ends are made CRLF: build 0001's, compared on 3,290 C sources of an N64 game (matched,\n# saved, seeds and the latest attempts) with -P and the game's include folder. Under wibo on a Mac (Rosetta), each\n# Windows program costs about 0.07 s of processor just to start, which was all of cppn64's time and a fifth of a\n# compile's. Builds 0004 and 0006 ship other cppn64.exe files: they keep theirs until compared the same way.\nNATIVE_CPP = {'fbf093aef34cb064efab32ab7c1e897f5dc025bac0b6f95456f949f1316a36b7'}\n\n\ndef native_cpp(cpp: Path, native: Path | None) -> Path | None:\n    \"\"\"The native preprocessor to run instead of `cpp`, or None. Only on a Mac (wibo runs natively on Linux, where\n    starting it costs little), only for a cppn64.exe it was compared with, and only when it is installed.\"\"\"\n    if sys.platform != 'darwin' or native is None or not native.is_file():\n        return None\n    try:\n        verified = hashlib.sha256(cpp.read_bytes()).hexdigest() in NATIVE_CPP\n    except OSError:\n        return None\n    return native if verified else None\n\n\ndef assembler_input(text: str) -> str:\n    # SN's assembler predates GNU's ELF metadata directives. Function extent is\n    # recovered by the ELF reader from adjacent symbols after conversion.\n    text = re.sub(r\"^\\s*\\.(?:version|type|size)\\b[^\\n]*\", \"\", text, flags=re.M)\n    # PsyQ's object format encodes section names, not ELF flags. Its pinned converter recognizes\n    # .rdata as read-only data; GNU GCC emits the equivalent .rodata for jump tables/constants.\n    text = re.sub(r'(?m)^(\\s*\\.section\\s+)[\"\\']?\\.rodata[\"\\']?(?=\\s|,|$)', r'\\1.rdata', text)\n    text = re.sub(r'(?m)^\\s*\\.rodata\\s*$', '.rdata', text)\n    return text.replace(\"\\r\\n\", \"\\n\").replace(\"\\n\", \"\\r\\n\")\n\n\ndef compile_source(cc: Path, cpp: Path, assembler: Path, converter: Path, runner: Path,\n                   source: Path, output: Path, include: Path, flags: list[str], native: Path | None = None) -> None:\n    for tool in (cc, cpp, assembler, converter, runner):\n        if not tool.is_file():\n            raise ValueError(f'Missing {tool.name}: reinstall the SN64 toolchain and its converter in Compilers & tools.')\n    def run(argv):\n        subprocess.run([str(a) for a in argv], check=True, timeout=30)\n\n    # ASN under wibo misreads relative paths in exported repository builds.\n    source, output, include = source.resolve(), output.resolve(), include.resolve()\n    preprocessed = output.with_suffix('.sn.i')\n    assembly = output.with_suffix('.sn.s')\n    obj = output.with_suffix('.sn.obj')\n    defines = [f for f in flags if f.startswith(('-D', '-U', '-I'))]\n    compiler_flags = [f for f in flags if f not in defines]\n    cxx = source.suffix.lower() in ('.cpp', '.cc', '.cxx') and cc.name.lower() == 'cc1pln64.exe'\n    language = ['-D_LANGUAGE_C_PLUS_PLUS', '-D__cplusplus=1'] if cxx else ['-D_LANGUAGE_C']\n    arguments = ['-P', '-undef', '-nostdinc', *language, '-D__GNUC__=2',\n                 '-I' + str(include.resolve()), *defines, source, '-o', preprocessed]\n    # The native replacement was validated on C inputs, not C++; retain the original preprocessor for C++.\n    if (native := native_cpp(cpp, None if cxx else native)) is not None:\n        run([native, *arguments])\n        # cc1n64 reads what cppn64.exe would have written, line ends included.\n        preprocessed.write_bytes(preprocessed.read_bytes().replace(b'\\n', b'\\r\\n'))\n    else:\n        run([runner, cpp, *arguments])\n    run([runner, cc, '-quiet', *compiler_flags, preprocessed, '-o', assembly])\n    assembly.write_bytes(assembler_input(assembly.read_text(encoding='utf-8', errors='replace')).encode('utf-8'))\n    run([runner, assembler, '-mips3', '-I', include, '-o', obj, assembly])\n    run([converter, obj, '-o', output, '-b', '-n'])\n    if not output.is_file() or output.read_bytes()[:6] != b'\\x7fELF\\x01\\x02':\n        raise ValueError('The SN64 converter did not produce a big-endian ELF32 object.')\n\n\ndef compile_native_source(cc: Path, cpp: Path, assembler: Path, wrapper: Path,\n                          source: Path, output: Path, include: Path, flags: list[str]) -> None:\n    \"\"\"Reconstructed SN codegen with the separately pinned ASN compatibility pass.\"\"\"\n    for tool in (cc, cpp, assembler, wrapper):\n        if not tool.is_file():\n            raise ValueError(f'Missing {tool.name}: reinstall the reconstructed SN64 toolchain and dependencies.')\n    defines = [f for f in flags if f.startswith(('-D', '-U', '-I'))]\n    compiler_flags = [f for f in flags if f not in defines]\n    preprocessed, assembly = output.with_suffix('.sn.i'), output.with_suffix('.sn.s')\n    commands = [\n        [cpp, '-P', '-undef', '-nostdinc', '-D_LANGUAGE_C', '-D__GNUC__=2', '-I' + str(include),\n         *defines, source, '-o', preprocessed],\n        [cc, '-quiet', *compiler_flags, preprocessed, '-o', assembly],\n    ]\n    for argv in commands:\n        subprocess.run([str(a) for a in argv], check=True, timeout=30)\n    small = next((f for f in reversed(flags) if f.startswith('-G')), '-G0')\n    subprocess.run([sys.executable, str(wrapper), str(assembler), '-EB', '-mips3', small,\n                    '-I' + str(include), '-o', str(output), str(assembly)], check=True, timeout=30)\n    if not output.is_file() or output.read_bytes()[:6] != b'\\x7fELF\\x01\\x02':\n        raise ValueError('The SN64 compatibility assembler did not produce a big-endian ELF32 object.')\n\n\ndef compile_gcc_source(gcc: Path, assembler: Path, converter: Path, runner: Path,\n                       source: Path, output: Path, include: Path, flags: list[str]) -> None:\n    \"\"\"Keep GCC code generation and SN assembly separate; neither instruction stream is rewritten.\"\"\"\n    for tool in (gcc, assembler, converter, runner):\n        if not tool.is_file():\n            raise ValueError(f'Missing {tool.name}: reinstall the GCC/SN pairing and its dependencies.')\n    # ASN under wibo must receive absolute host/guest paths in exported relative builds.\n    source, output, include = source.resolve(), output.resolve(), include.resolve()\n    assembly, obj = output.with_suffix('.sn.s'), output.with_suffix('.sn.obj')\n    commands = [\n        [gcc, '-B' + str(gcc.parent) + '/', '-S', *flags, '-I' + str(include.resolve()), source, '-o', assembly],\n        [runner, assembler, '-mips3', '-I', include, '-o', obj, assembly],\n        [converter, obj, '-o', output, '-b', '-n'],\n    ]\n    for index, argv in enumerate(commands):\n        subprocess.run([str(a) for a in argv], check=True, timeout=30)\n        if index == 0:\n            assembly.write_bytes(assembler_input(assembly.read_text(encoding='utf-8')).encode('utf-8'))\n    if not output.is_file() or output.read_bytes()[:6] != b'\\x7fELF\\x01\\x02':\n        raise ValueError('The GCC/SN pairing did not produce a big-endian ELF32 object.')\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--gcc', type=Path)\n    for option in ('cc', 'cxx', 'cpp', 'assembler'):\n        parser.add_argument('--' + option, type=Path)\n    for option in ('converter', 'runner', 'wrapper'):\n        parser.add_argument('--' + option, type=Path)\n    parser.add_argument('--native', action='store_true')\n    # (empty when the reconstructed compiler isn't installed: toolchains.toml's `optional`)\n    parser.add_argument('--native-cpp', type=lambda value: Path(value) if value else None)\n    parser.add_argument('source', type=Path)\n    parser.add_argument('output', type=Path)\n    parser.add_argument('include', type=Path)\n    parser.add_argument('flags', nargs=argparse.REMAINDER)\n    args = parser.parse_args()\n    try:\n        if args.gcc:\n            if not all((args.assembler, args.converter, args.runner)):\n                raise ValueError('The GCC/SN pairing needs its assembler, converter and runner.')\n            compile_gcc_source(args.gcc, args.assembler, args.converter, args.runner,\n                               args.source, args.output, args.include, args.flags)\n        elif not all((args.cc, args.cpp, args.assembler)):\n            raise ValueError('The SN64 profile needs its compiler, preprocessor and assembler.')\n        elif args.native:\n            if args.wrapper is None:\n                raise ValueError('The reconstructed SN64 profile needs its pinned assembler wrapper.')\n            compile_native_source(args.cc, args.cpp, args.assembler, args.wrapper,\n                                  args.source, args.output, args.include, args.flags)\n        else:\n            if args.converter is None or args.runner is None:\n                raise ValueError('The original SN64 profile needs its converter and runner.')\n            frontend = args.cxx if args.cxx and args.source.suffix.lower() in ('.cpp', '.cc', '.cxx') else args.cc\n            compile_source(frontend, args.cpp, args.assembler, args.converter, args.runner,\n                           args.source, args.output, args.include, args.flags, args.native_cpp)\n    except (OSError, ValueError, subprocess.SubprocessError) as error:\n        parser.exit(1, f'SN64 compilation failed: {error}\\n')\n\n\nif __name__ == '__main__':\n    main()\n"
+   }
+  },
+  "sn-n64-272-0001-as0004": {
+   "name": "SN Systems N64 GCC 2.7.2 (0001 + 0004 assembler)",
+   "cc": [],
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mhard-float"
+   ],
+   "parts": [
+    {
+     "url": "https://github.com/decompme/compilers/releases/download/compilers/n64_sn272_0001.tar.gz",
+     "sha256": "17c57ccd5f2305fe5445c576d4cc2c1fea681dd78b29dd3d1f15c5ca0fdf2cea",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ]
+    },
+    {
+     "url": "https://github.com/Mr-Wiseguy/pcsx-redux/releases/download/n64/asn64.exe",
+     "sha256": "1e04e1195f6504fe711c3db67ad94eb50d47f2a0f21e87dbbe20cbac4d83db39",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "binary": "asn64-0004.exe"
+    }
+   ],
+   "cmd": [
+    "{python}",
+    "{driver}",
+    "--cc",
+    "{tc}/cc1n64.exe",
+    "--cxx",
+    "{tc}/cc1pln64.exe",
+    "--cpp",
+    "{tc}/cppn64.exe",
+    "--native-cpp",
+    "{tc?:sn-n64-272-970404}/cpp",
+    "--assembler",
+    "{tc}/asn64-0004.exe",
+    "--converter",
+    "{tc:psyq-obj-parser}/psyq-obj-parser",
+    "--runner",
+    "{tc:wibo}/wibo",
+    "{src}",
+    "{obj}",
+    "{include}",
+    "{flags}"
+   ],
+   "driver": "sn64.py",
+   "requires": [
+    "wibo",
+    "psyq-obj-parser"
+   ],
+   "license": "proprietary"
+  },
+  "sn-n64-272-0004": {
+   "name": "SN Systems N64 GCC 2.7.2 (0004)",
+   "cc": [],
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mhard-float"
+   ],
+   "parts": [
+    {
+     "url": "https://github.com/Mr-Wiseguy/pcsx-redux/releases/download/n64/cc1n64.exe",
+     "sha256": "17b0d9dc6a80b2aaec90f912bb442321ec8bc5cecaf7071f5bd187e1d6525d49",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "binary": "cc1n64.exe"
+    },
+    {
+     "url": "https://github.com/Mr-Wiseguy/pcsx-redux/releases/download/n64/asn64.exe",
+     "sha256": "1e04e1195f6504fe711c3db67ad94eb50d47f2a0f21e87dbbe20cbac4d83db39",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "binary": "asn64.exe"
+    },
+    {
+     "url": "https://github.com/marijnvdwerf/sn64/releases/download/1%2C0%2C0%2C2/cppn64.exe",
+     "sha256": "277f1db571ab963df68a07af8b128995493208776dd68a69979809e45d912595",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "binary": "cppn64.exe"
+    }
+   ],
+   "cmd": [
+    "{python}",
+    "{driver}",
+    "--cc",
+    "{tc}/cc1n64.exe",
+    "--cpp",
+    "{tc}/cppn64.exe",
+    "--assembler",
+    "{tc}/asn64.exe",
+    "--converter",
+    "{tc:psyq-obj-parser}/psyq-obj-parser",
+    "--runner",
+    "{tc:wibo}/wibo",
+    "{src}",
+    "{obj}",
+    "{include}",
+    "{flags}"
+   ],
+   "driver": "sn64.py",
+   "requires": [
+    "wibo",
+    "psyq-obj-parser"
+   ],
+   "license": "proprietary"
+  },
+  "sn-n64-272-0006": {
+   "name": "SN Systems N64 GCC 2.7.2 (0006)",
+   "cc": [],
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mhard-float"
+   ],
+   "parts": [
+    {
+     "url": "https://github.com/decompme/compilers/releases/download/compilers/n64_sn272_0006.tar.gz",
+     "sha256": "1a35a875278f38bfc285c2bd80b782cec38859dedfd925d8b8a2f1733ba9acad",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ]
+    }
+   ],
+   "cmd": [
+    "{python}",
+    "{driver}",
+    "--cc",
+    "{tc}/cc1n64.exe",
+    "--cxx",
+    "{tc}/cc1pln64.exe",
+    "--cpp",
+    "{tc}/cppn64.exe",
+    "--assembler",
+    "{tc}/asn64.exe",
+    "--converter",
+    "{tc:psyq-obj-parser}/psyq-obj-parser",
+    "--runner",
+    "{tc:wibo}/wibo",
+    "{src}",
+    "{obj}",
+    "{include}",
+    "{flags}"
+   ],
+   "driver": "sn64.py",
+   "requires": [
+    "wibo",
+    "psyq-obj-parser"
+   ],
+   "license": "proprietary"
+  },
+  "sn-n64-281": {
+   "name": "SN Systems N64 GCC 2.8.1",
+   "cc": [],
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "parts": [
+    {
+     "url": "https://github.com/marijnvdwerf/sn64/releases/download/1%2C0%2C0%2C2/cc1n64.exe",
+     "sha256": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "binary": "cc1n64.exe"
+    },
+    {
+     "url": "https://github.com/marijnvdwerf/sn64/releases/download/1%2C0%2C0%2C2/asn64.exe",
+     "sha256": "53e3a9f8b7b9a06c8f5a781f01074441df3469e6bbe2df5438ba4e2d8fcf3819",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "binary": "asn64.exe"
+    },
+    {
+     "url": "https://github.com/marijnvdwerf/sn64/releases/download/1%2C0%2C0%2C2/cppn64.exe",
+     "sha256": "277f1db571ab963df68a07af8b128995493208776dd68a69979809e45d912595",
+     "platforms": [
+      "linux-x86_64",
+      "macos-x86_64",
+      "macos-arm64"
+     ],
+     "binary": "cppn64.exe"
+    }
+   ],
+   "cmd": [
+    "{python}",
+    "{driver}",
+    "--cc",
+    "{tc}/cc1n64.exe",
+    "--cpp",
+    "{tc}/cppn64.exe",
+    "--assembler",
+    "{tc}/asn64.exe",
+    "--converter",
+    "{tc:psyq-obj-parser}/psyq-obj-parser",
+    "--runner",
+    "{tc:wibo}/wibo",
+    "{src}",
+    "{obj}",
+    "{include}",
+    "{flags}"
+   ],
+   "driver": "sn64.py",
+   "requires": [
+    "wibo",
+    "psyq-obj-parser"
+   ],
+   "license": "proprietary"
   },
   "binutils-mips": {
    "name": "GNU binutils for MIPS (decompals)",
@@ -57658,6 +60446,13 @@
      ]
     }
    ]
+  },
+  "recipes": {
+   "name": "decompdecomp's compiler recipes (AGPL-3.0)",
+   "parts": [],
+   "files": {
+    "decompdecomp_recipes.py": "\"\"\"decompdecomp's own recipes (toolchains.py) for compilers built from their pinned source, word for word.\"\"\"\nfrom __future__ import annotations\n\nimport os\nimport re\nimport shutil\nimport struct\nimport subprocess\nimport sys\nimport tempfile\nimport time\nfrom pathlib import Path\n\n\nclass ToolchainError(RuntimeError):\n    pass\n\n\nclass limits:\n    @staticmethod\n    def capped(argv, *_, **__):\n        return argv\n\n\n_extract = None  # build.py's checked unpacking\n\n\n_GCC_PM_VARARGS = \"\"\"\\\n#ifndef DECOMP_ARM64_VARARGS_H\n#define DECOMP_ARM64_VARARGS_H\n#if !defined (STANDARD_EXEC_PREFIX) && !defined (GCC_INCLUDE_DIR)\nunion tree_node; struct rtx_def;\nextern void error (char *, ...);\nextern void warning (char *, ...);\nextern void pedwarn (char *, ...);\nextern void fatal (char *, ...);\nextern void sorry (char *, ...);\nextern void really_sorry (char *, ...);\nextern void error_with_decl (union tree_node *, char *, ...);\nextern void warning_with_decl (union tree_node *, char *, ...);\nextern void pedwarn_with_decl (union tree_node *, char *, ...);\nextern void error_with_file_and_line (char *, int, char *, ...);\nextern void warning_with_file_and_line (char *, int, char *, ...);\nextern void pedwarn_with_file_and_line (char *, int, char *, ...);\nextern void error_for_asm (struct rtx_def *, char *, ...);\nextern void warning_for_asm (struct rtx_def *, char *, ...);\n#endif\n#endif\n\"\"\"\n\n\n_GCC_PM_DECLARATIONS = {\n    \"config/mips/mips.c\": (\"extern void   error ();\\n\", \"extern void   fatal ();\\n\", \"extern void   warning ();\\n\"),\n    \"cp/errfn.c\": (\"  extern errorfn error;\\n\", \"  extern errorfn warning;\\n\", \"  extern errorfn pedwarn;\\n\",\n                   \"  extern errorfn error_with_file_and_line;\\n\", \"  extern errorfn warning_with_file_and_line;\\n\",\n                   \"  extern errorfn pedwarn_with_file_and_line;\\n\"),\n}\n\n\ndef _build_gcc_papermario(archive: Path, dest: Path, subdir: str | None, log) -> None:\n    \"\"\"Build the checksum-pinned gcc-papermario (GCC 2.8.1) natively for Apple Silicon.\n\n    Its released Mac build is an Intel program: under Rosetta each launch costs 30-40 ms and one `gcc -S` about\n    230 ms, against 13 ms native, and the permuter and drafts start it thousands of times. Two things make the\n    native build produce the Intel build's bytes (docs/COMPILER_MATCHING_LEARNINGS.md has the comparison):\n    no optimisation of GCC itself, as upstream's CI builds it (clang -O2 miscompiles its float constant folding:\n    a 4294967296.0 came out as the wrong words), and the variadic prototypes above.\n    \"\"\"\n    if not shutil.which(\"/usr/bin/clang\") or not shutil.which(\"/usr/bin/make\"):\n        raise ToolchainError(\"Building GCC 2.8.1 (PM matching) needs Xcode Command Line Tools: \"\n                             \"run `xcode-select --install`, then try again.\")\n    with tempfile.TemporaryDirectory(prefix=\"decomp-gcc-pm-\") as tmp:\n        source = Path(tmp) / \"source\"\n        source.mkdir()\n        _extract(archive, source, subdir)\n        _edit_exactly(source, _GCC_PM_DECLARATIONS, _CONST_DOUBLE_EDITS, \"gcc-papermario\")\n        header = source / \"decomp-arm64-varargs.h\"\n        header.write_text(_GCC_PM_VARARGS, encoding=\"latin-1\")\n        # An archive gives every file one time, and make would then regenerate the shipped parsers with whatever\n        # bison the computer has (a modern one makes a different parser, which doesn't build). Sources older,\n        # the shipped generated files newer.\n        now = time.time()\n        for file in source.rglob(\"*\"):\n            if file.is_file():\n                os.utime(file, (now - 60, now - 60))\n        for name in (\"c-parse.c\", \"c-parse.h\", \"cexp.c\", \"cp/parse.c\", \"cp/parse.h\"):\n            if not (source / name).is_file():\n                raise ToolchainError(f\"The pinned gcc-papermario source has no generated {name}.\")\n            os.utime(source / name, (now, now))\n\n        quiet = (\"-std=gnu89 -Wno-return-type -Wno-error -Wno-error=implicit-function-declaration \"\n                 \"-Wno-implicit-function-declaration -Wno-implicit-int -Wno-int-conversion \"\n                 \"-Wno-incompatible-pointer-types -Wno-deprecated-non-prototype\")\n        env = {k: v for k, v in os.environ.items() if k not in (\"CC\", \"CXX\", \"CFLAGS\", \"CPPFLAGS\", \"LDFLAGS\")}\n        env[\"PATH\"] = \"/usr/bin:/bin:/usr/sbin:/sbin\"\n        commands = [\n            [\"./configure\", \"--target=mips-nintendo-nu64\", \"--prefix=/opt/cross\", \"--with-gnu-as\",\n             \"--disable-gprof\", \"--disable-gdb\", \"--disable-werror\",\n             \"--host=i386-apple-darwin\", \"--build=i386-apple-darwin\"],\n            [\"/usr/bin/make\", \"-j\" + str(min(6, os.cpu_count() or 1)), \"cpp\", \"cc1\", \"xgcc\", \"cc1plus\", \"g++\",\n             f\"CFLAGS={quiet} -include {header}\", f\"HOST_CFLAGS={quiet} -DHAVE_CONFIG_H -DNU64\"],\n        ]\n        for argv in commands:\n            log(\"  building native GCC 2.8.1 (PM matching) for Apple Silicon (first install only): \"\n                + Path(argv[0]).name)\n            try:\n                res = subprocess.run(limits.capped(argv), cwd=source, capture_output=True, text=True,\n                                     errors=\"replace\", timeout=900, env=dict(env, CC=\"/usr/bin/clang\", CFLAGS=quiet))\n            except (OSError, subprocess.TimeoutExpired) as error:\n                raise ToolchainError(f\"Couldn't build GCC 2.8.1 (PM matching): {error}. \"\n                                     \"Check Xcode Command Line Tools and try again.\") from error\n            if res.returncode:\n                raise ToolchainError(\"Couldn't build GCC 2.8.1 (PM matching). Check Xcode Command Line Tools \"\n                                     \"and try again.\\n\" + (res.stdout + res.stderr)[-4000:])\n        _check_gcc_papermario(source, Path(tmp))\n        for name, binary in {\"cpp\": \"cpp\", \"cc1\": \"cc1\", \"gcc\": \"xgcc\", \"cc1plus\": \"cc1plus\", \"g++\": \"g++\"}.items():\n            if not (source / binary).is_file():\n                raise ToolchainError(f\"The GCC 2.8.1 (PM matching) build did not produce {name} ({binary}).\")\n            shutil.copy2(source / binary, dest / name)\n            (dest / name).chmod(0o755)\n\n\ndef _check_gcc_papermario(build: Path, tmp: Path) -> None:\n    \"\"\"The two ways a native build went wrong, checked before it is installed: a float constant folded to the\n    wrong words, and a compile error that crashes instead of being reported.\"\"\"\n    _check_native_gcc(build, tmp, \"GCC 2.8.1 (PM matching)\")\n\n\ndef _check_native_gcc(build: Path, tmp: Path, name: str) -> None:\n    \"\"\"(_check_gcc_papermario, for any old GCC built natively for Apple Silicon.)\"\"\"\n    floats, broken = tmp / \"floats.c\", tmp / \"broken.c\"\n    floats.write_text(\"double f(unsigned int x) { return x; }\\ndouble g(double x) { return x * 1e300; }\\n\",\n                      encoding=\"utf-8\")\n    broken.write_text(\"int f(void) { return undeclared; }\\n\", encoding=\"utf-8\")\n    runs = {}\n    for src in (floats, broken):\n        try:\n            runs[src] = subprocess.run([str(build / \"cc1\"), \"-quiet\", \"-O2\", \"-G0\", \"-mips3\", str(src),\n                                        \"-o\", str(src.with_suffix(\".s\"))],\n                                       capture_output=True, text=True, errors=\"replace\", timeout=30)\n        except (OSError, subprocess.TimeoutExpired) as error:\n            raise ToolchainError(f\"The native {name} failed its check: {error}\") from error\n    asm = floats.with_suffix(\".s\").read_text(errors=\"replace\") if floats.with_suffix(\".s\").is_file() else \"\"\n    if runs[floats].returncode or not re.search(r\"li\\.d\\s+\\$f\\d+,4\\.29496729600000000000e9\", asm) or not all(\n            re.search(rf\"\\.word\\s+{word}\\b\", asm) for word in (\"0x7e37e43c\", \"0x8800759c\")):\n        raise ToolchainError(f\"The native {name} folds float constants wrongly; not installing it.\\n\"\n                             + runs[floats].stderr[-2000:] + asm[-2000:])\n    if runs[broken].returncode != 33 or \"undeclared\" not in runs[broken].stderr:\n        raise ToolchainError(f\"The native {name} doesn't report compile errors (exit \"\n                             f\"{runs[broken].returncode}); not installing it.\\n\" + runs[broken].stderr[-2000:])\n\n\n_SN64_CONST_DOUBLE = \"\"\"\n/* decompdecomp: copy a CONST_DOUBLE's value one HOST_WIDE_INT per operand slot, as a 32-bit host lays it out.  */\nstatic void decomp_cd_get (struct rtx_def *x, char *to, int size) __attribute__ ((unused));\nstatic void decomp_cd_put (struct rtx_def *x, char *from, int size) __attribute__ ((unused));\nstatic int decomp_cd_cmp (struct rtx_def *x, char *with, int size) __attribute__ ((unused));\nstatic void decomp_cd_get (struct rtx_def *x, char *to, int size)\n{ int i; for (i = 0; i * (int) sizeof (HOST_WIDE_INT) < size; i++)\n    bcopy ((char *) &XWINT (x, 2 + i), to + i * sizeof (HOST_WIDE_INT), sizeof (HOST_WIDE_INT)); }\nstatic void decomp_cd_put (struct rtx_def *x, char *from, int size)\n{ int i; for (i = 0; i * (int) sizeof (HOST_WIDE_INT) < size; i++)\n    bcopy (from + i * sizeof (HOST_WIDE_INT), (char *) &XWINT (x, 2 + i), sizeof (HOST_WIDE_INT)); }\nstatic int decomp_cd_cmp (struct rtx_def *x, char *with, int size)\n{ int i; for (i = 0; i * (int) sizeof (HOST_WIDE_INT) < size; i++)\n    if (bcmp ((char *) &XWINT (x, 2 + i), with + i * sizeof (HOST_WIDE_INT), sizeof (HOST_WIDE_INT))) return 1;\n  return 0; }\n\"\"\"\n\n\n_SN64_EDITS = (\n    (\"rtl.h\", \"extern int rtx_to_tree_code\\tPROTO((enum rtx_code));\\n\",\n     \"extern int rtx_to_tree_code\\tPROTO((enum rtx_code));\\n\" + _SN64_CONST_DOUBLE),\n    (\"real.h\", \"bcopy ((char *) &CONST_DOUBLE_LOW ((from)), (char *) &u, sizeof u);\",\n     \"decomp_cd_get ((from), (char *) &u, sizeof u);\"),\n    (\"emit-rtl.c\", \"bcopy ((char *) &u, (char *) &CONST_DOUBLE_LOW (tem), sizeof u);\",\n     \"decomp_cd_put (tem, (char *) &u, sizeof u);\"),\n    (\"dwarf2out.c\", \"bcopy ((char *) &CONST_DOUBLE_LOW (rtl), (char *) &u, sizeof u);\",\n     \"decomp_cd_get (rtl, (char *) &u, sizeof u);\"),\n    (\"varasm.c\", \"! bcmp ((char *) &CONST_DOUBLE_LOW (r), (char *) &u, sizeof u)\",\n     \"! decomp_cd_cmp (r, (char *) &u, sizeof u)\"),\n    (\"varasm.c\", \"bcopy ((char *) &u, (char *) &CONST_DOUBLE_LOW (r), sizeof u);\",\n     \"decomp_cd_put (r, (char *) &u, sizeof u);\"),\n    (\"varasm.c\", \"bcopy ((char *) &CONST_DOUBLE_LOW (x),\\n\\t\\t (char *) &value->un.du, sizeof value->un.du);\",\n     \"decomp_cd_get (x, (char *) &value->un.du, sizeof value->un.du);\"),\n    (\"varasm.c\", \"bcopy ((char *) &CONST_DOUBLE_LOW (x), (char *) &u, sizeof u);\\n\\t  assemble_real\",\n     \"decomp_cd_get (x, (char *) &u, sizeof u);\\n\\t  assemble_real\"),\n    (\"config/mips/mips.c\", \"extern void   error ();\\n\", \"\"),\n    (\"config/mips/mips.c\", \"extern void   fatal ();\\n\", \"\"),\n    (\"config/mips/mips.c\", \"extern void   warning ();\\n\", \"\"),\n    (\"profile.c\", '#include \"gcov-io.h\"\\n',\n     '#include \"gcov-io.h\"\\nextern void emit_library_call (struct rtx_def *, int, enum machine_mode, int, ...);\\n'),\n    (\"bc-optab.h\", \"extern struct increment_operator optab_postincrement_expr[];\\n\",\n     \"extern struct increment_operator optab_postincrement_expr[];\\n\"\n     \"extern void bc_emit_instruction (enum bytecode_opcode, ...);\\n\"),\n)\n\n\n_CONST_DOUBLE_EDITS = {\n    \"rtl.h\": tuple((old, new) for file, old, new in _SN64_EDITS if file == \"rtl.h\"),\n    \"varasm.c\": tuple((old, new) for file, old, new in _SN64_EDITS\n                      if file == \"varasm.c\" and \"CONST_DOUBLE_LOW (x)\" in old),\n}\n\n\n_GCC_KMC_DECLARATIONS = {\n    \"config/mips/mips.c\": (\"extern void   error ();\\n\", \"extern void   fatal ();\\n\", \"extern void   warning ();\\n\"),\n    \"cp/call.c\": (\"extern void sorry ();\\n\",),\n    \"cp/sig.c\": (\"extern void error ();\\n\", \"extern void sorry ();\\n\"),\n    \"cp/typeck.c\": (\"extern void error ();\\n\", \"extern void warning ();\\n\"),\n    \"cp/typeck2.c\": (\"extern void pedwarn (), error ();\\n\",),\n    \"cp/errfn.c\": _GCC_PM_DECLARATIONS[\"cp/errfn.c\"],\n}\n\n\n_GCC_KMC_EDITS = {\n    **_CONST_DOUBLE_EDITS,\n    \"cp/errfn.c\": (\n        (\"static void\\ncp_thing (\", \"extern errorfn compiler_error;\\n\\nstatic void\\ncp_thing (\"),\n        (\"      (*errfn) (file, line, fmt, ARGSLIST);\\n\",\n         \"      (*(void (*) (char *, int, char *, ...)) errfn) (file, line, fmt, ARGSLIST);\\n\"),\n        (\"  else\\n    (*errfn) (fmt, ARGSLIST);\\n\",\n         \"  else if (errfn == compiler_error)\\n    (*errfn) (fmt, ARGSLIST);\\n\"\n         \"  else\\n    (*(void (*) (char *, ...)) errfn) (fmt, ARGSLIST);\\n\"),\n    ),\n    \"cp/method.c\": (\n        (\"      error_with_decl (\\\"implementation-reserved name `%s' used\\\");\\n\",\n         \"      (*(void (*) ()) error_with_decl) (\\\"implementation-reserved name `%s' used\\\");\\n\"),\n        (\"    error (\\\"overloading function `%s' cannot be done in C language context\\\");\\n\",\n         \"    error (\\\"overloading function `%s' cannot be done in C language context\\\", (char *) 0);\\n\"),\n    ),\n    # Four diagnostics have a %s and no argument: Intel read whatever its register held (a transparent union\n    # warned \"cannot make `(null)'...\"), arm64 the stack, which crashed. A null pointer prints Intel's \"(null)\".\n    \"c-common.c\": ((\"\\t\\terror (\\\"unrecognized format specifier for `%s'\\\");\\n\",\n                    \"\\t\\terror (\\\"unrecognized format specifier for `%s'\\\", (char *) 0);\\n\"),),\n    \"c-decl.c\": ((\"      warning (\\\"cannot make `%s' a transparent union\\\");\\n\",\n                  \"      warning (\\\"cannot make `%s' a transparent union\\\", (char *) 0);\\n\"),),\n    \"cp/init.c\": ((\"multiple inheritance lattice\\\");\\n\", \"multiple inheritance lattice\\\", (char *) 0);\\n\"),),\n}\n\n\n_OLD_GNU_QUIET = (\"-DDARWIN -Wno-return-type -Wno-error -Wno-implicit-function-declaration -Wno-implicit-int \"\n                  \"-Wno-int-conversion -Wno-incompatible-pointer-types -Wno-deprecated-non-prototype\")\n\n\ndef _old_gnu_build(source: Path, commands: list[list[str]], quiet: str, what: str, log) -> None:\n    \"\"\"Run an old GNU package's configure and make with Xcode's clang and nothing else from PATH (a modern bison\n    makes parsers that don't build). The CFLAGS reach configure too: its probes fail under a newer clang's\n    errors otherwise (gas then decided `inline` doesn't exist and macOS's ctype.h defined its functions twice).\"\"\"\n    env = {k: v for k, v in os.environ.items() if k not in (\"CC\", \"CXX\", \"CFLAGS\", \"CPPFLAGS\", \"LDFLAGS\")}\n    env.update(PATH=\"/usr/bin:/bin:/usr/sbin:/sbin\", CC=\"/usr/bin/clang\", CFLAGS=quiet)\n    for argv in commands:\n        log(f\"  building native {what} for Apple Silicon (first install only): {Path(argv[0]).name} \"\n            + \" \".join(a for a in argv[1:] if not a.startswith(\"-\") and \"=\" not in a))\n        try:\n            res = subprocess.run(limits.capped(argv), cwd=source, capture_output=True, text=True,\n                                 errors=\"replace\", timeout=900, env=env)\n        except (OSError, subprocess.TimeoutExpired) as error:\n            raise ToolchainError(f\"Couldn't build {what}: {error}. Check Xcode Command Line Tools and try again.\") from error\n        if res.returncode:\n            raise ToolchainError(f\"Couldn't build {what}. Check Xcode Command Line Tools and try again.\\n\"\n                                 + (res.stdout + res.stderr)[-4000:])\n\n\ndef _edit_exactly(source: Path, removals: dict, edits: dict, what: str) -> None:\n    for name in dict.fromkeys([*removals, *edits]):\n        file = source / name\n        text = file.read_text(encoding=\"latin-1\") if file.is_file() else \"\"\n        for old, new in [(line, \"\") for line in removals.get(name, ())] + list(edits.get(name, ())):\n            if text.count(old) != 1:\n                raise ToolchainError(f\"The pinned {what} {name} no longer matches its arm64 fix.\")\n            text = text.replace(old, new, 1)\n        file.write_text(text, encoding=\"latin-1\")\n\n\ndef _date_generated(source: Path, generated: tuple[str, ...], what: str) -> None:\n    \"\"\"An archive gives every file one time: sources older, the shipped generated files (parsers) newer, so make\n    uses them rather than regenerating them.\"\"\"\n    now = time.time()\n    for file in source.rglob(\"*\"):\n        if file.is_file():\n            os.utime(file, (now - 60, now - 60))\n    for name in generated:\n        if not (source / name).is_file():\n            raise ToolchainError(f\"The pinned {what} source has no generated {name}.\")\n        os.utime(source / name, (now, now))\n\n\ndef _build_gcc_kmc(archive: Path, dest: Path, subdir: str | None, log) -> None:\n    \"\"\"Build the checksum-pinned decompals GCC 2.7.2 (the source of the KMC compiler's released Mac build) natively\n    for Apple Silicon, as _build_gcc_papermario does GCC 2.8.1: the released Intel build costs a Rosetta start on\n    every compile. Built as upstream's CI built it (unoptimised, -DDARWIN), with the variadic prototypes and the\n    edits above; wherever the Intel build compiles, the output is the same (docs/COMPILER_MATCHING_LEARNINGS.md\n    has the comparison, and the variable-length arrays only the Intel build crashes on).\"\"\"\n    what = \"GCC 2.7.2 (KMC)\"\n    if not shutil.which(\"/usr/bin/clang\") or not shutil.which(\"/usr/bin/make\"):\n        raise ToolchainError(f\"Building {what} needs Xcode Command Line Tools: run `xcode-select --install`, \"\n                             \"then try again.\")\n    with tempfile.TemporaryDirectory(prefix=\"decomp-gcc-kmc-\") as tmp:\n        source = Path(tmp) / \"source\"\n        source.mkdir()\n        _extract(archive, source, subdir)\n        _edit_exactly(source, _GCC_KMC_DECLARATIONS, _GCC_KMC_EDITS, what)\n        header = source / \"decomp-arm64-varargs.h\"\n        header.write_text(_GCC_PM_VARARGS, encoding=\"latin-1\")\n        _date_generated(source, (\"c-parse.c\", \"c-parse.h\", \"cexp.c\", \"cp/parse.c\", \"cp/parse.h\", \"bi-parser.c\",\n                                 \"bi-parser.h\"), what)\n        quiet = \"-std=gnu89 \" + _OLD_GNU_QUIET\n        jobs = \"-j\" + str(min(6, os.cpu_count() or 1))\n        _old_gnu_build(source, [\n            [\"./configure\", \"--target=mips-mips-gnu\", \"--prefix=/opt/cross\", \"--with-gnu-as\", \"--disable-gprof\",\n             \"--disable-gdb\", \"--disable-werror\", \"--host=i386-apple-darwin\", \"--build=i386-apple-darwin\"],\n            # The prototypes go into GCC's own files, not the generators (their static fatal()) ...\n            [\"/usr/bin/make\", jobs, \"xgcc\", \"cc1\", \"cc1plus\", \"cpp\", \"cccp\", \"CC=/usr/bin/clang\",\n             f\"CFLAGS={quiet} -include {header}\", f\"HOST_CFLAGS=$(INTERNAL_CFLAGS) $(X_CFLAGS) $(T_CFLAGS) {quiet}\"],\n            # ... nor the g++ driver, which has static error() and fatal() and no macro the header could test.\n            [\"/usr/bin/make\", \"g++\", \"CC=/usr/bin/clang\", f\"CFLAGS={quiet}\"],\n        ], quiet, what, log)\n        _check_native_gcc(source, Path(tmp), what)\n        for name, binary in {\"gcc\": \"xgcc\", \"cc1\": \"cc1\", \"cc1plus\": \"cc1plus\", \"cpp\": \"cpp\", \"cccp\": \"cccp\",\n                             \"g++\": \"g++\"}.items():\n            if not (source / binary).is_file():\n                raise ToolchainError(f\"The {what} build did not produce {name} ({binary}).\")\n            shutil.copy2(source / binary, dest / name)\n            (dest / name).chmod(0o755)\n\n\ndef _build_binutils_kmc(archive: Path, dest: Path, subdir: str | None, log) -> None:\n    \"\"\"Build the checksum-pinned decompals binutils 2.6 (the KMC compiler's assembler and tools) natively for Apple\n    Silicon, the programs upstream's release holds, from the same source and options.\"\"\"\n    what = \"binutils 2.6 (KMC)\"\n    if not shutil.which(\"/usr/bin/clang\") or not shutil.which(\"/usr/bin/make\"):\n        raise ToolchainError(f\"Building {what} needs Xcode Command Line Tools: run `xcode-select --install`, \"\n                             \"then try again.\")\n    with tempfile.TemporaryDirectory(prefix=\"decomp-binutils-kmc-\") as tmp:\n        source = Path(tmp) / \"source\"\n        source.mkdir()\n        _extract(archive, source, subdir)\n        _date_generated(source, (\"binutils/arparse.c\", \"binutils/arparse.h\", \"binutils/arlex.c\"), what)\n        quiet = \"-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 \" + _OLD_GNU_QUIET\n        _old_gnu_build(source, [\n            [\"./configure\", \"--target=mips-kmc-elf\", \"--prefix=/opt/cross\", \"--disable-gprof\", \"--disable-gdb\",\n             \"--disable-werror\", \"--host=i386-apple-darwin\", \"--build=i386-apple-darwin\"],\n            *[[\"/usr/bin/make\", \"-C\", folder, \"CC=/usr/bin/clang\", f\"CFLAGS={quiet}\"]\n              for folder in (\"bfd\", \"opcodes\", \"libiberty\", \"gas\", \"binutils\")],\n        ], quiet, what, log)\n        _check_kmc_as(source / \"gas\" / \"as.new\", Path(tmp))\n        for name, binary in {\"as\": \"gas/as.new\", \"ar\": \"binutils/ar\", \"strip\": \"binutils/strip.new\",\n                             \"objcopy\": \"binutils/objcopy\", \"c++filt\": \"binutils/c++filt\"}.items():\n            if not (source / binary).is_file():\n                raise ToolchainError(f\"The {what} build did not produce {name} ({binary}).\")\n            shutil.copy2(source / binary, dest / name)\n            (dest / name).chmod(0o755)\n\n\ndef _check_kmc_as(assembler: Path, tmp: Path) -> None:\n    \"\"\"A native assembler that assembles a MIPS III function to its known words and reports a bad opcode.\"\"\"\n    good, bad = tmp / \"good.s\", tmp / \"bad.s\"\n    good.write_text(\"\\t.set noreorder\\n\\t.text\\nf:\\n\\tdaddu $2,$4,$5\\n\\tjr $31\\n\\tnop\\n\", encoding=\"utf-8\")\n    bad.write_text(\"\\t.text\\n\\tnotanopcode $3\\n\", encoding=\"utf-8\")\n    runs = {}\n    for src in (good, bad):\n        try:\n            runs[src] = subprocess.run([str(assembler), \"-G0\", \"-mips3\", \"-o\", str(src.with_suffix(\".o\")), str(src)],\n                                       capture_output=True, text=True, errors=\"replace\", timeout=30)\n        except (OSError, subprocess.TimeoutExpired) as error:\n            raise ToolchainError(f\"The native binutils 2.6 (KMC) assembler failed its check: {error}\") from error\n    obj = good.with_suffix(\".o\").read_bytes() if good.with_suffix(\".o\").is_file() else b\"\"\n    if runs[good].returncode or not obj.startswith(b\"\\x7fELF\") or bytes.fromhex(\"0085102d03e00008\") not in obj:\n        raise ToolchainError(\"The native binutils 2.6 (KMC) assembler doesn't assemble MIPS correctly; not \"\n                             \"installing it.\\n\" + runs[good].stderr[-2000:])\n    if runs[bad].returncode != 1 or \"notanopcode\" not in runs[bad].stderr:\n        raise ToolchainError(\"The native binutils 2.6 (KMC) assembler doesn't report errors (exit \"\n                             f\"{runs[bad].returncode}); not installing it.\\n\" + runs[bad].stderr[-2000:])\n\n\nBUILDS = {'gcc-2.7.2-kmc': _build_gcc_kmc, 'binutils-2.6-kmc': _build_binutils_kmc, 'gcc-papermario': _build_gcc_papermario}\n"
+   }
   }
  }
 }
