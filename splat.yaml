@@ -47,8 +47,41 @@ segments:
   follows_vram: entry
   subsegments:
   - - 46928
+    - rodata
+    - main_data_B750
+  - - 46976
     - c
-    - main
+    - main_text_B780
+  - - 128720
+    - c
+    - main_text_B780_01F6D0
+  - - 128792
+    - c
+    - main_text_B780_01F718
+  - - 161612
+    - rodata
+    - main_data_2774C
+  - - 161616
+    - c
+    - main_text_27750
+  - - 341972
+    - c
+    - main_text_27750_0537D4
+  - - 342720
+    - c
+    - main_text_27750_053AC0
+  - - 466604
+    - rodata
+    - main_data_71EAC
+  - - 466608
+    - c
+    - main_text_71EB0
+  - - 518164
+    - rodata
+    - main_data_7E814
+  - - 518176
+    - c
+    - main_text_7E820
 - type: bin
   start: 568628
   follows_vram: main
@@ -60,6 +93,9 @@ segments:
   - - 577400
     - c
     - code_8008C378
+  - - 696348
+    - rodata
+    - code_8008C378_data_AA01C
 - type: bin
   start: 696352
 - - 16777216

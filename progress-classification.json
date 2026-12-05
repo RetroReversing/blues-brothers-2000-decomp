@@ -1,0 +1,62 @@
+{
+  "image_sha1": "ed0fe7c9a2e8015bdf8262d35065f53c6fcea60f",
+  "units": {
+    "main_text_27750/startStoryDialog": {
+      "kind": "linked-game",
+      "rom": 341796,
+      "vram": 2147822372,
+      "size": 924,
+      "sha256": "f932f66ac992147e0168effab64f2b550f2bda5f8323bd7eca3638a4dc9910e6",
+      "evidence": "The complete verified 924-byte compiled function replaces two historical split entries. The first objdiff target still ends at the old 176-byte split."
+    },
+    "main_text_7E820/audioUcodeBoot": {
+      "kind": "rsp",
+      "rom": 568532,
+      "vram": 2148049108,
+      "size": 96,
+      "sha256": "9c2a79367ee6b4e626537c51128ff03ac4942612563c1a2ba223cab625f86557",
+      "evidence": "The final 84 bytes are inside the recognized RSP boot image. The preceding 12 bytes are retained in Game code.",
+      "cpu_prefix": 12
+    },
+    "code_8008C378/setIntLevel": {
+      "kind": "sdk",
+      "rom": 617728,
+      "vram": 2148098304,
+      "size": 160,
+      "sha256": "b234689a2c737480433707e3affe29f5181cc4c1d7a1e01cbdd096a12da0c72d",
+      "evidence": "Libultra osSetIntMask. Saves the original SR and MI masks, updates them through the SDK interrupt mask table."
+    },
+    "code_8008C378/excVectorStub": {
+      "kind": "sdk",
+      "rom": 618192,
+      "vram": 2148098768,
+      "size": 2556,
+      "sha256": "02c0219544b46b7b8da6b8450d4276b79e87040dc742e77ccde09e217262438b",
+      "evidence": "Libultra exception preamble and exception handler through its last branch to the dispatcher. Saves thread context, reads CP0 cause, and dispatches OS interrupts."
+    },
+    "code_8008C378/func_80096CCC": {
+      "kind": "sdk",
+      "rom": 620748,
+      "vram": 2148101324,
+      "size": 240,
+      "sha256": "5599343733198af4631f63d327ec66c84ce79c1cc005a85aa6100f29ab7d138d",
+      "evidence": "Libultra send_mesg. Differences from a reviewed reference are event-table and scheduler addresses."
+    },
+    "code_8008C378/__osEnqueueAndYield": {
+      "kind": "sdk",
+      "rom": 620988,
+      "vram": 2148101564,
+      "size": 264,
+      "sha256": "5ba0bb2eafcd51dfb573920a291d91e1b4c7962c04201801a69c30a09e262c8e",
+      "evidence": "Libultra __osEnqueueAndYield. Context save and calls to the SDK queue and dispatch entries."
+    },
+    "code_8008C378/func_80096F1C": {
+      "kind": "sdk",
+      "rom": 621340,
+      "vram": 2148101916,
+      "size": 392,
+      "sha256": "89c17919f69b8488d76ffe9e1fb07bc271dc66ed50e52169a832a94094bba67f",
+      "evidence": "Libultra __osDispatchThread and cleanup tail. Only linked addresses differ from the other reviewed build."
+    }
+  }
+}
